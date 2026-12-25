@@ -1,0 +1,16 @@
+# Company facts (CEO fills these; agents must not invent them)
+- Studio name: Crown Studio
+- On-screen brand: THE TECH PROFESSOR (text wordmark, ice-white, letterspaced, amber ■ prefix; no mascot/crab logo)
+- Video languages: English (en-US)
+- Default format: 1080x1920, 30 fps
+- Currency and price per video: USD - internal production only, no client billing; CEO pays thousands of USD per video for production (revised 2026-12-25, replacing the earlier cap framing; OpenCode Go subscription + Speechify free tier remain the tooling subscriptions). Quality bar: broadcast-quality 2D/3D animation video worth that budget on every stage.
+- Asset licences: CC0 or CC-BY only ? nothing else (no NC/ND, no proprietary or paid-store licences, no free-but-not-CC assets), regardless of budget.
+- Deposit and payment terms: N/A (internal)
+- Revision rounds included: N/A (internal); pipeline maxRevisions: 3
+- Brand colors (60/30/10, navy base):
+  - 60% Navy: background #0A0F1C, panel #182741, border #2E4A6B
+  - 30% Ice-cyan: primary text #E8F6FA, muted text #9FC6D4, mid ice-cyan #67E8F9
+  - 10% Amber: accent #FBBF24, deep amber #F59E0B (large display words only)
+  - Rules: amber is the sole emphasis color (numbers, keywords, ■ bullet, CTA); ice-cyan is the default light content, including positive/info words; never amber on ice-cyan or vice versa (both sit on navy only); red/green are not brand colors (red only as a functional in-scene error color)
+- Fonts: Inter (headings/body) + Caveat (handwriting captions/annotations only); both OFL, free for commercial use
+- Logo file: none — text wordmark above (spec only)

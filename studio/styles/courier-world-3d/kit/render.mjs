@@ -1,0 +1,84 @@
+// Deterministic renderer (Node built-ins only): local server + headless Chrome over DevTools + FFmpeg pipe.
+// node render.mjs                              -> ../animation.mp4
+// node render.mjs --stills 0,135,276 --out DIR -> PNG stills (also prints hashes)
+// node render.mjs --from 620 --to 700 --video X.mp4
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
+import {spawn} from 'node:child_process';import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+
+const SRC=path.dirname(fileURLToPath(import.meta.url));
+const VOICE=path.join(SRC,'../../2b-voice');
+const arg=(n,d)=>{const i=process.argv.indexOf('--'+n);return i<0?d:process.argv[i+1];};
+const FPS=30;
+const stills=arg('stills')?.split(',').map(Number);
+const video=path.resolve(arg('video',path.join(SRC,'../animation.mp4')));
+const CHROME=process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
+
+const server=http.createServer((q,r)=>{
+ const p=decodeURIComponent(new URL(q.url,'http://x').pathname);
+ const file=p==='/voice.json'?path.join(VOICE,'voice.json'):path.join(SRC,p==='/'?'index.html':p);
+ if(p!=='/voice.json'&&!path.resolve(file).startsWith(SRC)){r.writeHead(403).end();return;}
+ fs.readFile(file,(e,b)=>{if(e){r.writeHead(404).end();return;}r.writeHead(200,{'content-type':MIME[path.extname(file)]||'application/octet-stream'}).end(b);});
+});
+await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+
+const profile=fs.mkdtempSync(path.join(os.tmpdir(),'animation-chrome-'));
+const chrome=spawn(CHROME,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,'--use-angle=d3d11','--ignore-gpu-blocklist',
+ '--force-device-scale-factor=1','--hide-scrollbars','--disable-background-networking','--enable-precise-memory-info','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws,send;const errors=[];
+try{
+ const portFile=path.join(profile,'DevToolsActivePort');
+ for(let i=0;i<200&&!fs.existsSync(portFile);i++)await sleep(100);
+ await sleep(200);
+ const port=fs.readFileSync(portFile,'utf8').split('\n')[0];
+ const tabs=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise((ok,no)=>{ws.onopen=ok;ws.onerror=no;});
+ let id=0;const wait=new Map();
+ ws.onmessage=m=>{const d=JSON.parse(m.data);
+  if(d.id){const w=wait.get(d.id);wait.delete(d.id);d.error?w.no(new Error(d.error.message)):w.ok(d.result);}
+  else if(d.method==='Runtime.exceptionThrown')errors.push(d.params.exceptionDetails.exception?.description||d.params.exceptionDetails.text);
+  else if(d.method==='Runtime.consoleAPICalled'&&/error|warn/.test(d.params.type))errors.push(d.params.args.map(a=>a.value??a.description).join(' ').slice(0,300));};
+ send=(method,params={})=>new Promise((ok,no)=>{const i=++id;wait.set(i,{ok,no});ws.send(JSON.stringify({id:i,method,params}));});
+ const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+  if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ await send('Runtime.enable');await send('Page.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:1080,height:1920,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
+ for(let i=0;i<300;i++){if(await evaluate('window.ready===true').catch(()=>false))break;await sleep(100);if(errors.length)throw new Error(errors.join('\n'));}
+ const info=await evaluate('window.init()');console.log('GPU:',info.gpu);
+ const FRAMES=info.frames,from=Number(arg('from',0)),to=Number(arg('to',FRAMES-1));
+ const shot=async f=>{const err=await evaluate(`window.seek(${f})`);if(err)errors.push('GL error '+err+' at f'+f);
+  return Buffer.from((await send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true})).data,'base64');};
+
+ if(stills){
+  const out=path.resolve(arg('out','stills'));fs.mkdirSync(out,{recursive:true});
+  for(const f of stills){const png=await shot(f);fs.writeFileSync(path.join(out,`f${String(f).padStart(4,'0')}.png`),png);
+   console.log('f'+f,createHash('sha256').update(png).digest('hex').slice(0,16));}
+  console.log('memory',JSON.stringify(await evaluate('window.memory()')));
+ }else{
+  const full=from===0&&to===FRAMES-1,dur=(to-from+1)/FPS;
+  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-c:v','png','-i','-',
+   '-ss',String(from/FPS),'-i',path.join(VOICE,'voice.wav'),
+   '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709','-af','apad','-t',dur.toFixed(4),
+   '-c:v','libx264','-crf','18','-preset','medium','-threads','4','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
+   '-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',video],{stdio:['pipe','inherit','inherit']});
+  const done=new Promise((ok,no)=>ff.on('close',c=>c?no(new Error('ffmpeg exit '+c)):ok()));
+  const t0=Date.now();let first;
+  for(let f=from;f<=to;f++){const png=await shot(f);
+   if(!ff.stdin.write(png))await new Promise(r=>ff.stdin.once('drain',r));
+   if(f===from)first=await evaluate('window.memory()');
+   if((f-from)%200===0)console.log('f'+f,((Date.now()-t0)/1000).toFixed(0)+'s',JSON.stringify(await evaluate('window.memory()')));}
+  ff.stdin.end();await done;
+  console.log('memory first',JSON.stringify(first),'last',JSON.stringify(await evaluate('window.memory()')));
+  console.log((full?'full render ':'range ')+video,((Date.now()-t0)/1000).toFixed(0)+'s');
+ }
+ if(errors.length){console.log('PAGE ERRORS:\n'+[...new Set(errors)].slice(0,20).join('\n'));process.exitCode=1;}
+}finally{
+ if(send)await send('Browser.close').catch(()=>{});
+ ws?.close();server.close();await sleep(800);
+ if(chrome.exitCode===null)chrome.kill();
+ try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300});}catch{}
+}

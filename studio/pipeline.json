@@ -1,0 +1,214 @@
+{
+  "maxRevisions": 3,
+  "stages": [
+    {
+      "id": "0-research",
+      "name": "Research",
+      "owners": [
+        {
+          "role": "researcher",
+          "outputs": [
+            "0-research/research.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "fact-checker"
+      ]
+    },
+    {
+      "id": "1-brief",
+      "name": "Brief and quote",
+      "owners": [
+        {
+          "role": "producer",
+          "outputs": [
+            "1-brief/brief.md",
+            "1-brief/quote.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "creative-director"
+      ],
+      "ceoGate": "Scope, price, revision rounds, deposit agreed"
+    },
+    {
+      "id": "2-script",
+      "name": "Concept and script",
+      "owners": [
+        {
+          "role": "scriptwriter",
+          "outputs": [
+            "2-script/script.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "fact-checker",
+        "creative-director"
+      ],
+      "ceoGate": "Script approved"
+    },
+    {
+      "id": "2b-voice",
+      "name": "Voice direction and Voice-over",
+      "owners": [
+        {
+          "role": "voice-director",
+          "outputs": [
+            "2b-voice/voice-lines.txt",
+            "2b-voice/voice-direction.md"
+          ]
+        },
+        {
+          "role": "sound-designer",
+          "outputs": [
+            "2b-voice/voice.wav",
+            "2b-voice/voice.json"
+          ]
+        }
+      ],
+      "reviewers": [
+        "senior-editor"
+      ],
+      "ceoGate": "Voice approved by ear"
+    },
+    {
+      "id": "3-storyboard",
+      "name": "Storyboard and style frames",
+      "owners": [
+        {
+          "role": "storyboard-artist",
+          "outputs": [
+            "3-storyboard/storyboard.md",
+            "3-storyboard/style.md",
+            "3-storyboard/styleframes.html"
+          ]
+        }
+      ],
+      "reviewers": [
+        "art-director"
+      ],
+      "ceoGate": "Look approved"
+    },
+    {
+      "id": "3b-assets",
+      "name": "Assets and 3D direction",
+      "owners": [
+        {
+          "role": "asset-designer",
+          "outputs": [
+            "3b-assets/assets.md"
+          ]
+        },
+        {
+          "role": "3d-artist",
+          "outputs": [
+            "3b-assets/3d-direction.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "art-director"
+      ]
+    },
+    {
+      "id": "3c-camera",
+      "name": "Camera direction",
+      "owners": [
+        {
+          "role": "cameraman",
+          "outputs": [
+            "3c-camera/camera.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "animation-director"
+      ]
+    },
+    {
+      "id": "4-animatic",
+      "name": "Animatic with scratch voice",
+      "owners": [
+        {
+          "role": "motion-designer",
+          "outputs": [
+            "4-animatic/animatic.mp4",
+            "4-animatic/notes.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "animation-director"
+      ],
+      "ceoGate": "Timing approved"
+    },
+    {
+      "id": "5-animation",
+      "name": "Animation",
+      "owners": [
+        {
+          "role": "motion-designer",
+          "outputs": [
+            "5-animation/animation.mp4",
+            "5-animation/notes.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "animation-director",
+        "creative-director",
+        "caption-artist"
+      ]
+    },
+    {
+      "id": "6-post",
+      "name": "Sound and compositing",
+      "owners": [
+        {
+          "role": "sound-designer",
+          "outputs": [
+            "6-post/mix.wav",
+            "6-post/sound-notes.md"
+          ]
+        },
+        {
+          "role": "video-editor",
+          "outputs": [
+            "6-post/final.mp4",
+            "6-post/edit-notes.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "senior-editor",
+        "qa-reviewer"
+      ],
+      "ceoGate": "Final cut approved"
+    },
+    {
+      "id": "7-delivery",
+      "name": "Delivery and archive",
+      "owners": [
+        {
+          "role": "producer",
+          "outputs": [
+            "7-delivery/delivery.md",
+            "7-delivery/invoice.md"
+          ]
+        },
+        {
+          "role": "packaging-designer",
+          "outputs": [
+            "7-delivery/packaging.md"
+          ]
+        }
+      ],
+      "reviewers": [
+        "senior-editor"
+      ]
+    }
+  ]
+}

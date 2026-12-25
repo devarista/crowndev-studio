@@ -1,0 +1,13 @@
+{
+  "env": { "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1" },
+  "permissions": {
+    "allow": ["Bash(node studio/studio.mjs next)", "Bash(node studio/studio.mjs status)", "Bash(node studio/studio.mjs done)", "Bash(node studio/tts.mjs)"],
+    "ask": ["Bash(node studio/studio.mjs approve:*)", "Bash(node studio/studio.mjs reject:*)", "Bash(node studio/studio.mjs unblock:*)", "Bash(node studio/studio.mjs cancel:*)"],
+    "deny": ["Edit(studio/jobs/*/state.json)", "Edit(studio/pipeline.json)", "Read(.env)", "Bash(node studio/hooks/claude-guard.mjs:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Agent|Task", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/studio/hooks/claude-guard.mjs\"" } ] }
+    ]
+  }
+}

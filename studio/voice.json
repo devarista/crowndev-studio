@@ -1,0 +1,9 @@
+{
+  "voice_id": "chase",
+  "model": "simba-3.2",
+  "language": "en-US",
+  "speed": 1.25,
+  "options": {
+    "text_normalization": true
+  }
+}
