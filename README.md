@@ -1,30 +1,112 @@
-# Crown Studio AI team (project scope)
+# crowndev-studio
+
+An AI video studio for short vertical videos (9:16, 1080x1920, 30 fps). You are the CEO. You give a topic, and a team of role agents takes it from research to a finished MP4, thumbnail and publishing text. Every stage is reviewed, and you approve at six gates.
+
+It runs inside [Claude Code](https://claude.com/claude-code) or opencode. The studio's own code is a small Node state machine that decides which agent may run next.
+
+## What a job produces
+
+Each job gets a folder in `studio/jobs/<date>-<title>/`:
+
+| Folder | Contents |
+|---|---|
+| `0-research` | Verified research pack with sources |
+| `1-brief` | Brief and internal quote |
+| `2-script` | Timed script |
+| `2b-voice` | Voice direction, `voice.wav`, word timings |
+| `3-storyboard` | Storyboard, style guide, style frames |
+| `3b-assets`, `3c-camera` | Asset list, 3D direction, camera plan |
+| `4-animatic`, `5-animation` | Rough timing cut, then the final animation |
+| `6-post` | SFX/music mix and `final.mp4` |
+| `7-delivery` | Delivery note, internal invoice, titles and thumbnail text |
+| `reviews/` | Every reviewer's verdict, one file per round |
 
 ## Setup
-1. Unzip into an empty project folder. If you already have `.claude/settings.json`, `CLAUDE.md` or `AGENTS.md`, merge them instead of overwriting.
-2. Install Node 22.19+ and FFmpeg, then run `node studio/studio.mjs doctor`.
-3. Recommended: `npx skills add heygen-com/hyperframes` (choose project scope, not global).
-4. Fill in `studio/company.md`.
-5. Voice: copy `.env.example` to `.env` and paste your Speechify API key (never share it in chat). `studio/voice.json` defaults: voice `chase`, model `simba-3.2`, language `en-US`, options `text_normalization: true`, `speed: 1.15` — forwarded by `studio/tts.mjs`.
+
+1. Install Node 22.19+, FFmpeg (with `ffprobe`) and Google Chrome. Chrome is only needed for the 3D style kit's renderer; set `CHROME` if it is not in the default Windows path.
+2. Run `node studio/studio.mjs doctor` to check Node and FFmpeg.
+3. Fill in `studio/company.md`: brand, colours, fonts, languages, licence rule. Agents must not invent these.
+4. Voice-over: copy `.env.example` to `.env` and add your Speechify API key. Never commit or paste it. `.env` is git-ignored.
+5. Open the folder in Claude Code or opencode and accept the workspace trust prompt and the project hooks.
 
 ## Run
-- Claude Code: open the folder, type `/studio Make a 60s video about ...`
-- opencode: open the folder, type `/studio Make a 60s video about ...`
-- Restart either app after unzipping so it loads the agents and hooks. Accept the workspace trust dialog and the project hooks when asked.
-- You can stop in one app and continue in the other (`/studio` with no text). Do not run both at once.
 
-## Order (36 steps: 30 agent runs and 6 CEO approvals)
-researcher > fact-checker | producer > creative director > CEO | scriptwriter > fact-checker > creative director > CEO |
-voice-director > sound designer (voice) > senior editor > CEO | storyboard artist > art director > CEO |
-asset designer > 3D artist > art director | cameraman > animation director |
-motion designer (animatic) > animation director > CEO | motion designer > animation director > creative director > caption artist |
-sound designer > video editor > senior editor > QA reviewer > CEO | producer > packaging designer > senior editor
+```
+/studio Make a 60s video about how DNS works
+```
 
-A REVISE verdict or CEO rejection sends the stage back to its first owner, and every reviewer checks again.
-After 3 rounds it escalates to you.
+Run `/studio` with no text to continue the current job. You can stop in one app and continue in the other, but do not run both at once.
+
+To use a saved look, name it: `/studio ... style courier-world-3d`.
+
+## The pipeline
+
+36 steps: 30 agent runs and 6 CEO gates. One agent runs at a time, in the order in `studio/pipeline.json`.
+
+```
+research        researcher > fact-checker
+brief           producer > creative director                          > CEO
+script          scriptwriter > fact-checker > creative director       > CEO
+voice           voice director > sound designer > senior editor       > CEO
+storyboard      storyboard artist > art director                      > CEO
+assets/camera   asset designer > 3D artist > art director
+                cameraman > animation director
+animatic        motion designer > animation director                  > CEO
+animation       motion designer > animation director > creative director > caption artist
+post            sound designer > video editor > senior editor > QA    > CEO
+delivery        producer > packaging designer > senior editor
+```
+
+A REVISE verdict or a CEO rejection sends the stage back to its owner, and every reviewer checks again. After 3 rounds the job escalates to you.
+
+## Commands
+
+`node studio/studio.mjs <command>`
+
+| Command | Does |
+|---|---|
+| `new "<title>"` | Open a job |
+| `next` | Say what is allowed now |
+| `status` | `next` plus recent history |
+| `done` | Close the finished step |
+| `approve` / `reject "<why>"` | CEO gate decisions |
+| `unblock "<guidance>"` | Continue after an escalation |
+| `release` / `cancel` | Free a stuck step / cancel the job |
+| `scan` | List global skills into `studio/skills-inventory.md` |
+| `doctor` | Check Node and FFmpeg |
+
+## Styles
+
+Saved looks live in `studio/styles/`. A style holds the look only (palette, type, characters, lighting, motion, a topic-free renderer kit), never a topic. See `studio/styles/README.md`.
+
+A job opts in with a `Style: <name>` line in its `request.md`. When a job that used a style is delivered, `studio/styles.mjs` records the CEO's comments and the reviewers' corrections in that style's `history.md`, and keeps the renderer as an example. The orchestrator then turns them into general rules in `lessons.md`, which the next job reads first.
+
+Current style: `courier-world-3d`.
+
+## Voice
+
+`studio/tts.mjs` calls Speechify using `studio/voice.json` (voice, model, language, `text_normalization`). Speechify has no speed option, so the `speed` value (default 1.25) is applied afterwards with FFmpeg `atempo`, and the word timings are scaled to match. It never runs outside the voice stage, and it skips the call when the script and settings are unchanged so no quota is spent.
+
+Check Speechify's terms before publishing: AI-voice disclosure is required, and commercial-use wording is not consistent across its pages.
+
+## Assets and licences
+
+`studio/assets/` holds music, sound effects and 3D props with a per-file ledger (`LICENSES.md`). Only CC0 and CC-BY assets are allowed, and CC-BY credits must be carried into the video description. Fonts are Inter and Caveat (OFL).
+
+## Repo layout
+
+```
+.claude/        Claude Code agents, skills and settings (hooks)
+.opencode/      opencode agents, command and plugin
+studio/         pipeline, state machine, voice tool, styles, assets
+studio/jobs/    your videos (git-ignored, local only)
+CLAUDE.md, AGENTS.md   project instructions
+```
 
 ## Limits
+
 - The guard blocks wrong, repeated, parallel and background agents. It cannot judge work quality.
-- It guards agent spawning. A model with shell access could still try to get around it, so read the permission prompts.
+- It guards agent spawning only. A model with shell access could still try to get around it, so read the permission prompts.
 - `done` needs real, non-empty, updated output files.
-- Commands: next, status, approve, reject, unblock, release, cancel, scan, doctor.
+- Reviewers read frames and measure audio but cannot watch or listen. Final cuts need a human playback on a phone.
+- Job folders are not in git. Back them up yourself.
