@@ -2,6 +2,7 @@
 name: studio-senior-editor
 description: Final technical and editorial quality control. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-senior-editor
 ---

@@ -2,6 +2,7 @@
 name: studio-animation-director
 description: Guards timing, movement and shot clarity. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-animation-director
 ---

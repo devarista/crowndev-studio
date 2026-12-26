@@ -2,6 +2,7 @@
 name: studio-creative-director
 description: Guards the concept, message and overall quality. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-creative-director
 ---

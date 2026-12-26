@@ -2,6 +2,7 @@
 name: studio-3d-artist
 description: 3d and dimensional visual artist. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: opus
 skills:
   - studio-3d-artist
 ---

@@ -2,6 +2,7 @@
 name: studio-voice-director
 description: Voice director (speechify). Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: haiku
 skills:
   - studio-voice-director
 ---

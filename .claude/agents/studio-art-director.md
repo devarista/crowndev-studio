@@ -2,6 +2,7 @@
 name: studio-art-director
 description: Guards visual consistency and readability. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-art-director
 ---

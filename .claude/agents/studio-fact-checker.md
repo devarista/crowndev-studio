@@ -2,6 +2,7 @@
 name: studio-fact-checker
 description: Verifies every claim in the script against primary sources. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-fact-checker
 ---

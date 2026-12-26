@@ -2,6 +2,7 @@
 name: studio-asset-designer
 description: Sources licence-clean CC0/CC-BY 3D assets for the storyboard. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-asset-designer
 ---

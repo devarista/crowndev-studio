@@ -2,6 +2,7 @@
 name: studio-video-editor
 description: Composites picture and sound into the final cut. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: haiku
 skills:
   - studio-video-editor
 ---

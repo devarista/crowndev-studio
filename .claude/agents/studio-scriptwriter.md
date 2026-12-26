@@ -2,6 +2,7 @@
 name: studio-scriptwriter
 description: Writes the concept and the timed script. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: opus
 skills:
   - studio-scriptwriter
 ---
