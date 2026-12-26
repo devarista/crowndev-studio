@@ -32,6 +32,7 @@ Design and sync kinetic subtitles as a deliberate visual layer that reinforces p
 
 ## Rules
 - Never overlap captions with hero objects or leader-line callout labels.
+- The motion designer draws the captions in the stage 5 render. Check that exactly one set is in animation.mp4; none, or two, is a REVISE.
 - As stage reviewer you verify the motion stage's caption implementation against this spec and the locked timestamps ? report verdicts in reviews/, never edit the owner's files.
 
 ## Finish

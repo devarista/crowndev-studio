@@ -23,7 +23,7 @@ Each job gets a folder in `studio/jobs/<date>-<title>/`:
 
 ## Setup
 
-1. Install Node 22.19+, FFmpeg (with `ffprobe`) and Google Chrome. Chrome is only needed for the 3D style kit's renderer; set `CHROME` if it is not in the default Windows path.
+1. Install Node 22.19+, FFmpeg (with `ffprobe`) and Google Chrome. Chrome is needed by the studio renderer; set `CHROME` if it is not in the default Windows path.
 2. Run `node studio/studio.mjs doctor` to check Node and FFmpeg.
 3. Fill in `studio/company.md`: brand, colours, fonts, languages, licence rule. Agents must not invent these.
 4. Voice-over: copy `.env.example` to `.env` and add your Speechify API key. Never commit or paste it. `.env` is git-ignored.
@@ -83,6 +83,12 @@ Saved looks live in `studio/styles/`. A style holds the look only (palette, type
 A job opts in with a `Style: <name>` line in its `request.md`. When a job that used a style is delivered, `studio/styles.mjs` records the CEO's comments and the reviewers' corrections in that style's `history.md`, and keeps the renderer as an example. The orchestrator then turns them into general rules in `lessons.md`, which the next job reads first.
 
 Current style: `courier-world-3d`.
+
+## Renderer and captions
+
+Each job states one renderer in its `request.md`. `Renderer: studio` is the default and works with any look, saved or new. `Renderer: hyperframes` is the alternative, for when you ask for it. `next` shows the choice at every agent step and flags a conflict.
+
+Captions are drawn once, by the motion designer in the animation stage. The video editor checks them but does not add any.
 
 ## Voice
 

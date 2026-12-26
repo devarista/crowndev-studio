@@ -1,6 +1,6 @@
 # Requests to the CEO
 Agents add one line per need. Starting list:
-- all | HyperFrames skills, project scope (`npx skills add heygen-com/hyperframes`) | rendering, voice, captions | github.com/heygen-com/hyperframes | Apache-2.0
+- all | HyperFrames skills, project scope (`npx skills add heygen-com/hyperframes`) | only for jobs with `Renderer: hyperframes` | github.com/heygen-com/hyperframes | Apache-2.0
 - all | Node 22.19+ and FFmpeg | required to render | nodejs.org, ffmpeg.org | free
 - sound-designer | RESOLVED 2026-12-25: Speechify key in .env; voice chase (en-US, simba-3.2, text_normalization on, speed 1.15) set in studio/voice.json | voice-over | speechify.ai | free tier
 - sound-designer | RESOLVED 2026-12-25: starter library in studio/assets/ — 8 CC-BY music tracks (Kevin MacLeod) + 6 CC0 SFX (Freesound), per-file ledger in studio/assets/LICENSES.md | sound for every job | incompetech.com, freesound.org | CC-BY with credit / CC0
