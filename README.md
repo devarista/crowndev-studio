@@ -57,7 +57,7 @@ post            sound designer > video editor > senior editor > QA    > CEO
 delivery        producer > packaging designer > senior editor
 ```
 
-A REVISE verdict or a CEO rejection sends the stage back to its owner, and every reviewer checks again. After 3 rounds the job escalates to you.
+A REVISE verdict or a CEO rejection sends the stage back to its owner, and every reviewer checks again. A CEO rejection can also name an earlier stage to redo, for example animation from the final cut gate; that stage and everything after it then run again, gates included. After 3 rounds the job escalates to you.
 
 ## Commands
 
@@ -70,6 +70,7 @@ A REVISE verdict or a CEO rejection sends the stage back to its owner, and every
 | `status` | `next` plus recent history |
 | `done` | Close the finished step |
 | `approve` / `reject "<why>"` | CEO gate decisions |
+| `reject --stage <stage id> "<why>"` | Reject and go back to an earlier stage, such as `5-animation` |
 | `unblock "<guidance>"` | Continue after an escalation |
 | `release` / `cancel` | Free a stuck step / cancel the job |
 | `scan` | List global skills into `studio/skills-inventory.md` |

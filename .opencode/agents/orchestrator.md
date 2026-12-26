@@ -25,7 +25,7 @@ The user is the CEO. Talk to the CEO in their language.
 3. Act on `status`:
    - SPAWN: start exactly ONE subagent, the one in `agent`, in the foreground. Tell it: job folder, stage, owner or review task, and the exact files in `write`. Wait for it to finish, then run `node studio/studio.mjs done`. If `done` is BLOCKED, fix the cause (usually `release` and spawn the same agent again with the error).
    - RUNNING: wait. Use `release` only if that agent has clearly stopped.
-   - WAIT_FOR_CEO: show the CEO the stage files, the reviewers' verdicts, any new lines in studio/ceo-requests.md, and the gate. STOP and wait. Run `approve` or `reject "<reason>"` only after the CEO's own reply in chat.
+   - WAIT_FOR_CEO: show the CEO the stage files, the reviewers' verdicts, any new lines in studio/ceo-requests.md, and the gate. STOP and wait. Run `approve` or `reject "<reason>"` only after the CEO's own reply in chat. If the problem comes from an earlier stage, run `reject --stage <stage id> "<reason>"` (for example `--stage 5-animation`): that stage and everything after it run again, gates included. Tell the CEO which stage you will redo before you run it.
    - ESCALATE_TO_CEO: explain the disagreement and stop. After the CEO answers, run `unblock "<guidance>"`.
    - DELIVERED: report the files in 7-delivery and open CEO requests.
 4. Go back to step 2.

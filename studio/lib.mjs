@@ -116,12 +116,16 @@ export function approve(root) {
   log(job, `CEO approved ${s.stage}`); job.state.step++; save(job);
   return next(root);
 }
-export function reject(root, reason) {
+// `stage` names an earlier stage to redo. Everything after it runs again, gates included.
+export function reject(root, reason, stage) {
   const job = need(root), s = steps(root)[job.state.step];
   if (!s || s.kind !== "ceo") throw new Error("Nothing is waiting for CEO approval.");
   if (!reason) throw new Error("Give the reason so the owner can fix it.");
-  fs.appendFileSync(path.join(job.dir, "reviews", `${s.stage}--ceo.md`), `\n- ${reason}\n`);
-  return revise(root, job, s, `CEO: ${reason}`);
+  const allowed = steps(root).slice(0, job.state.step);
+  const target = stage === undefined ? s : allowed.find((x) => x.stage === stage);
+  if (!target) throw new Error(`Cannot redo stage "${stage}" from this gate. Choose one of: ${[...new Set(allowed.map((x) => x.stage))].join(", ")}`);
+  fs.appendFileSync(path.join(job.dir, "reviews", `${target.stage}--ceo.md`), `\n- ${reason}\n`);
+  return revise(root, job, target, `CEO${target.stage === s.stage ? "" : ` at the ${s.stage} gate`}: ${reason}`);
 }
 export function unblock(root, guidance) {
   const job = need(root), s = steps(root)[job.state.step];
