@@ -18,20 +18,19 @@
     },
     {
       "id": "1-brief",
-      "name": "Brief and quote",
+      "name": "Brief",
       "owners": [
         {
           "role": "producer",
           "outputs": [
-            "1-brief/brief.md",
-            "1-brief/quote.md"
+            "1-brief/brief.md"
           ]
         }
       ],
       "reviewers": [
         "creative-director"
       ],
-      "ceoGate": "Scope, price, revision rounds, deposit agreed"
+      "ceoGate": "Goal, angle and scope approved"
     },
     {
       "id": "2-script",
@@ -94,7 +93,7 @@
     },
     {
       "id": "3b-assets",
-      "name": "Assets and 3D direction",
+      "name": "Assets, 3D and camera plan",
       "owners": [
         {
           "role": "asset-designer",
@@ -105,7 +104,8 @@
         {
           "role": "3d-artist",
           "outputs": [
-            "3b-assets/3d-direction.md"
+            "3b-assets/3d-direction.md",
+            "3b-assets/camera.md"
           ]
         }
       ],
@@ -114,23 +114,8 @@
       ]
     },
     {
-      "id": "3c-camera",
-      "name": "Camera direction",
-      "owners": [
-        {
-          "role": "cameraman",
-          "outputs": [
-            "3c-camera/camera.md"
-          ]
-        }
-      ],
-      "reviewers": [
-        "animation-director"
-      ]
-    },
-    {
       "id": "4-animatic",
-      "name": "Animatic with scratch voice",
+      "name": "Draft animatic",
       "owners": [
         {
           "role": "motion-designer",
@@ -158,9 +143,7 @@
         }
       ],
       "reviewers": [
-        "animation-director",
-        "creative-director",
-        "caption-artist"
+        "animation-director"
       ]
     },
     {
@@ -183,8 +166,7 @@
         }
       ],
       "reviewers": [
-        "senior-editor",
-        "qa-reviewer"
+        "senior-editor"
       ],
       "ceoGate": "Final cut approved"
     },
@@ -195,8 +177,7 @@
         {
           "role": "producer",
           "outputs": [
-            "7-delivery/delivery.md",
-            "7-delivery/invoice.md"
+            "7-delivery/delivery.md"
           ]
         },
         {

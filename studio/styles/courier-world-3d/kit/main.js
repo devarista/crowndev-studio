@@ -23,7 +23,7 @@ function seek(f){
  actor.set({cx:x,cy:1030,f,pose:POSE.carry,floor:1150});
  load.position.set((x-540)/100,(960-885)/100,0);
  S.renderer.render(S.world(),cam);
- ctx.clearRect(0,0,1080,1920);ctx.drawImage(S.renderer.domElement,0,0);
+ ctx.clearRect(0,0,1080,1920);ctx.drawImage(S.renderer.domElement,0,0,1080,1920);
  svg.innerHTML=words(f)+captions(chunks,f);
  return S.renderer.getContext().getError();
 }

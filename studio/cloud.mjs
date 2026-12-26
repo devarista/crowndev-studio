@@ -14,7 +14,8 @@ const jobs = path.join(root, "studio", "jobs"), pendingDir = path.join(jobs, ".r
 const WORKFLOW = ".github/workflows/studio-render.yml";
 const HELP = `Commands:
   stills <src folder> <frames, e.g. 0,90,200> [--out <folder>]   pictures of single frames
-  video  <src folder> [--out <file.mp4>] [--machines 12]         the whole video with voice.wav
+  video  <src folder> [--out <file.mp4>] [--machines 12] [--quality draft|full]
+                                                                 the whole video with voice.wav; stage 4 is a draft, the rest full
   page   <file.html> [--out <file.png>]                          a plain page, such as style frames
   collect                                                        download renders that were still running
   setup                                                          make the key, once
@@ -183,6 +184,9 @@ async function main() {
     if (!files.some((f) => f.name === "2b-voice/voice.wav")) throw new Error("2b-voice/voice.wav is missing.");
     machines = Number(opt.machines ?? 12);
     if (!Number.isInteger(machines) || machines < 1 || machines > 16) throw new Error("--machines must be 1 to 16.");
+    const quality = opt.quality ?? (name.startsWith("4-") ? "draft" : "full");
+    if (!["draft", "full"].includes(quality)) throw new Error("--quality must be draft or full.");
+    if (quality === "draft") task.draft = true;
     out ??= path.join(path.dirname(src), name.startsWith("4-") ? "animatic.mp4" : "animation.mp4");
   }
   return wait(submit(task, files, { machines, out, base: opt.base }), minutes);

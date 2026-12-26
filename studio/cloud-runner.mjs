@@ -37,7 +37,7 @@ function part(n) {
     fs.copyFileSync(path.join(here, "styles", "courier-world-3d", "kit", "render.mjs"), renderer); // the version that runs on Linux
     const args = { page: ["--page", path.join(src, task.page || ""), "--out", path.join(dir, "page.png")],
       stills: ["--stills", String(task.frames), "--out", dir],
-      video: ["--shard", `${n}/${meta.machines}`, "--video", path.join(dir, "part.mp4"), "--report", path.join(dir, "report.json")] }[task.kind];
+      video: ["--shard", `${n}/${meta.machines}`, "--video", path.join(dir, "part.mp4"), "--report", path.join(dir, "report.json"), ...(task.draft ? ["--draft"] : [])] }[task.kind];
     const log = run(process.execPath, [renderer, ...args]);
     out = { ok: true, log, files: fs.readdirSync(dir).map((f) => packFile(path.join(dir, f), f)) };
   } catch (e) { out = { ok: false, log: `Part ${n}: ${e.message}` }; }
@@ -46,7 +46,7 @@ function part(n) {
   if (!out.ok) process.exitCode = 1;
 }
 
-function joinVideo(all, files) {
+function joinVideo(all, files, draft) {
   const dir = path.join(work, "join");
   fs.mkdirSync(dir, { recursive: true });
   const reports = all.map((p, i) => {
@@ -68,7 +68,7 @@ function joinVideo(all, files) {
   const s = JSON.parse(run("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,nb_read_packets", "-of", "json", video])).streams[0];
   if (Number(s.nb_read_packets) !== total || s.width !== 1080 || s.height !== 1920 || s.avg_frame_rate !== "30/1")
     throw new Error(`The joined video is wrong: ${s.nb_read_packets} of ${total} frames, ${s.width}x${s.height}, ${s.avg_frame_rate} fps.`);
-  return { files: [packFile(video, "video.mp4")], log: `${total} frames, 1080x1920, 30 fps, joined from ${all.length} parts` };
+  return { files: [packFile(video, "video.mp4")], log: `${total} frames, 1080x1920, 30 fps, ${draft ? "draft" : "full"} quality, joined from ${all.length} parts, slowest part ${Math.max(...reports.map((r) => r.seconds ?? 0))} s` };
 }
 
 function join() {
@@ -87,7 +87,7 @@ function join() {
     });
     const bad = all.filter((p) => !p.ok);
     if (bad.length) throw new Error(bad.map((p) => p.log).join("\n\n"));
-    out = { ok: true, ...(job.task.kind === "video" ? joinVideo(all, job.files) : { files: all[0].files, log: all[0].log }) };
+    out = { ok: true, ...(job.task.kind === "video" ? joinVideo(all, job.files, job.task.draft) : { files: all[0].files, log: all[0].log }) };
   } catch (e) { out = { ok: false, log: e.message }; }
   let data = lock(out, key, `${meta.id}:result`);
   if (data.length > MAX_BYTES) data = lock(out = { ok: false, log: `The result is ${Math.round(data.length / 1048576)} MB, over GitHub's 100 MB limit.` }, key, `${meta.id}:result`);

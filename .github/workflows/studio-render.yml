@@ -1,4 +1,5 @@
 # Renders locked studio jobs. Started by `node studio/cloud.mjs`, which pushes a temporary render/<id> branch.
+# Draft (animatic) or full quality is chosen inside the locked job; see studio/cloud-runner.mjs.
 name: Studio render
 
 on:

@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import * as pluginModule from "../.opencode/plugins/studio-guard.js";
-import { done, newJob, next } from "./lib.mjs";
+import { done, newJob, next, steps } from "./lib.mjs";
 
 test("OpenCode V2 admits only the next new agent and waits for its result", async (t) => {
   const root = mkdtempSync(path.join(process.env.TEMP || "/tmp", "studio-guard-"));
@@ -54,5 +54,5 @@ test("OpenCode V2 admits only the next new agent and waits for its result", asyn
   child.resolve();
   await finished;
   assert.match(completion.result.content, /finished/);
-  assert.equal(done(root).step, "2/36");
+  assert.equal(done(root).step, `2/${steps(root).length}`);
 });

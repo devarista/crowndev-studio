@@ -3,6 +3,7 @@
 // node render.mjs --stills 0,135,276 --out DIR -> PNG stills (also prints hashes)
 // node render.mjs --from 620 --to 700 --video X.mp4
 // node render.mjs --shard 2/8 --video X.mp4    -> silent part 2 of 8 (studio/cloud-runner.mjs joins the parts)
+// add --draft to a video                     -> half size, every second frame, scaled back to 1080x1920 at 30 fps
 // node render.mjs --page FILE.html --out X.png -> picture of a whole plain page, such as style frames
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
 import {spawn} from 'node:child_process';import {createHash} from 'node:crypto';
@@ -13,6 +14,7 @@ const arg=(n,d)=>{const i=process.argv.indexOf('--'+n);return i<0?d:process.argv
 const page=arg('page'),shard=arg('shard')?.split('/').map(Number);
 const SRC=page?path.dirname(path.resolve(page)):HERE;
 const VOICE=path.join(HERE,'../../2b-voice');
+const draft=process.argv.includes('--draft'),STEP=draft?2:1;
 const FPS=30,LINUX=process.platform==='linux';
 const stills=arg('stills')?.split(',').map(Number);
 const video=path.resolve(arg('video',path.join(SRC,'../animation.mp4')));
@@ -49,7 +51,7 @@ try{
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
   if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  await send('Runtime.enable');await send('Page.enable');
- await send('Emulation.setDeviceMetricsOverride',{width:1080,height:1920,deviceScaleFactor:1,mobile:false});
+ await send('Emulation.setDeviceMetricsOverride',{width:1080,height:1920,deviceScaleFactor:draft?.5:1,mobile:false});
  await send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
  if(page){
   for(let i=0;i<300&&await evaluate('document.readyState')!=='complete';i++)await sleep(100);
@@ -74,20 +76,20 @@ try{
   console.log('memory',JSON.stringify(await evaluate('window.memory()')));
  }else{
   const full=from===0&&to===FRAMES-1,dur=(to-from+1)/FPS;
-  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-c:v','png','-i','-',
+  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS/STEP),'-c:v','png','-i','-',
    ...(shard?[]:['-ss',String(from/FPS),'-i',path.join(VOICE,'voice.wav')]),
-   '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709',...(shard?[]:['-af','apad']),'-t',dur.toFixed(4),
-   '-c:v','libx264','-crf','18','-preset','medium','-threads','4','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
+   '-vf',(draft?'fps=30,scale=1080:1920:':'scale=')+'out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709',...(shard?[]:['-af','apad']),'-t',dur.toFixed(4),'-frames:v',String(to-from+1),
+   '-c:v','libx264','-crf',draft?'23':'18','-preset',draft?'veryfast':'medium','-threads','4','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
    '-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',video],{stdio:['pipe','inherit','inherit']});
   const done=new Promise((ok,no)=>ff.on('close',c=>c?no(new Error('ffmpeg exit '+c)):ok()));
   const t0=Date.now();let first;
-  for(let f=from;f<=to;f++){const png=await shot(f);
+  for(let f=from;f<=to;f+=STEP){const png=await shot(f);
    if(!ff.stdin.write(png))await new Promise(r=>ff.stdin.once('drain',r));
    if(f===from)first=await evaluate('window.memory()');
    if((f-from)%200===0)console.log('f'+f,((Date.now()-t0)/1000).toFixed(0)+'s',JSON.stringify(await evaluate('window.memory()')));}
   ff.stdin.end();await done;
   console.log('memory first',JSON.stringify(first),'last',JSON.stringify(await evaluate('window.memory()')));
-  if(arg('report'))fs.writeFileSync(arg('report'),JSON.stringify({frames:FRAMES,from,to}));
+  if(arg('report'))fs.writeFileSync(arg('report'),JSON.stringify({frames:FRAMES,from,to,seconds:Math.round((Date.now()-t0)/1000)}));
   console.log((full?'full render ':'range ')+video,((Date.now()-t0)/1000).toFixed(0)+'s');
  }
  }

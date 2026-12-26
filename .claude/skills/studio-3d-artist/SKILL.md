@@ -30,7 +30,8 @@ Own visual depth and lighting across **3D (Three.js / WebGL)** and **dimensional
 - **2D / hybrid scenes:** dimensional depth via isometric/perspective grids, layered parallax planes, directional gradients, rim-light strokes and soft glow filters; crisp layered dark-mode UI cards, device mockups and drop shadows (never flat unstyled clip-art), blended cleanly with any 3D hero objects ? always inside the ONE designed style (style.md).
 - Need a preview? Put a renderer page in 3b-assets/src/ and run `node studio/cloud.mjs stills <folder> 0` (renders on GitHub, see studio/styles/README.md).
 - Optimise polygon count, texture size and SVG path count for fast deterministic rendering.
-- Export exact anchor coordinates (3D world-space or 2D local) for every hero object and callout target in your 3d-direction output, so the cameraman and motion-designer keep leader lines pinned during moves.
+- Export exact anchor coordinates (3D world-space or 2D local) for every hero object and callout target in your 3d-direction output, so the motion-designer keeps leader lines pinned during moves.
+- You also plan the camera. Read `.claude/skills/studio-cameraman/SKILL.md` ("Core techniques" and "Your work") and write 3b-assets/camera.md by it. Keep anchors in 3d-direction.md only and refer to them, so nothing is written twice.
 
 ## Rules
 - Match the medium (2D, 3D or hybrid) to the scene; never force clumsy SVG where a `.glb` belongs, and keep 2D scenes richly lit with depth.

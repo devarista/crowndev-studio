@@ -5,9 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { done, guard, next, reject } from "./lib.mjs";
+import { done, guard, next, reject, steps } from "./lib.mjs";
 
-const FINAL_CUT_GATE = 32; // zero-based step of the CEO gate in 6-post
+const STEPS = steps(fileURLToPath(new URL("..", import.meta.url)));
+const FINAL_CUT_GATE = STEPS.findIndex((s) => s.stage === "6-post" && s.kind === "ceo");
+const ANIMATION = STEPS.findIndex((s) => s.stage === "5-animation");
 
 // A job waiting at a gate, with the state.json shape that jobs already on disk have.
 function jobAt(t, step, revisions = {}) {
@@ -46,7 +48,7 @@ test("rejecting the final cut can send the job back to animation", (t) => {
   const after = reject(job.root, "The camera barely moves", "5-animation");
   assert.equal(after.status, "SPAWN");
   assert.equal(after.agent, "studio-motion-designer");
-  assert.equal(after.step, "25/36");
+  assert.equal(after.step, `${ANIMATION + 1}/${STEPS.length}`);
   assert.match(readFileSync(job.notes("5-animation"), "utf8"), /The camera barely moves/);
   assert.equal(existsSync(job.notes("6-post")), false);
   assert.deepEqual(job.state().revisions, { "5-animation": 1 });
@@ -57,12 +59,9 @@ test("every later step runs again before the CEO sees the gate again", (t) => {
   reject(root, "The camera barely moves", "5-animation");
   const ran = [];
   while (next(root).status === "SPAWN") ran.push(runAgent(root));
-  assert.deepEqual(ran, [
-    "studio-motion-designer", "studio-animation-director", "studio-creative-director", "studio-caption-artist",
-    "studio-sound-designer", "studio-video-editor", "studio-senior-editor", "studio-qa-reviewer",
-  ]);
+  assert.deepEqual(ran, STEPS.slice(ANIMATION, FINAL_CUT_GATE).map((s) => `studio-${s.role}`));
   assert.equal(next(root).status, "WAIT_FOR_CEO");
-  assert.equal(next(root).step, "33/36");
+  assert.equal(next(root).step, `${FINAL_CUT_GATE + 1}/${STEPS.length}`);
 });
 
 test("without a stage, a rejection redoes the stage at the gate", (t) => {
