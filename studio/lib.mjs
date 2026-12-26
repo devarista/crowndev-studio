@@ -85,8 +85,8 @@ export function done(root) {
     const f = path.join(job.dir, o);
     if (!fs.existsSync(f) || fs.statSync(f).size === 0) throw new Error(`Missing or empty output: ${o}`);
   }
-  const fresh = s.outputs.some((o) => fs.statSync(path.join(job.dir, o)).mtimeMs >= st.inflight.since - 2000);
-  if (!fresh) throw new Error("No output changed during this step.");
+  const stale = s.outputs.filter((o) => fs.statSync(path.join(job.dir, o)).mtimeMs < st.inflight.since - 2000);
+  if (stale.length) throw new Error(`Not updated during this step: ${stale.join(", ")}. Check each one and save it again, even if it needs no change.`);
   if (s.kind === "review") {
     const file = path.join(job.dir, s.outputs[0]);
     const m = fs.readFileSync(file, "utf8").match(/^\s*VERDICT:\s*(PASS|REVISE)\b/);

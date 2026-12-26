@@ -40,6 +40,8 @@ async function main() {
   const hash = crypto.createHash("sha256").update(text + JSON.stringify(cfg)).digest("hex");
   const meta = path.join(dir, "voice.json"), wav = path.join(dir, "voice.wav");
   if (!process.argv.includes("--force") && fs.existsSync(wav) && fs.existsSync(meta) && JSON.parse(fs.readFileSync(meta)).hash === hash) {
+    const now = new Date();
+    for (const f of [wav, meta]) fs.utimesSync(f, now, now); // checked now, so `done` accepts them as this step's output
     console.log("Unchanged script and voice: kept the existing voice.wav (no quota used).");
     return;
   }
