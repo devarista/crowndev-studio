@@ -5,6 +5,8 @@ import os from "node:os";
 import { rendererOf, styleOf } from "./styles.mjs";
 
 const CAPTION_STAGE = "5-animation"; // the only stage that puts captions in the picture
+const VOICE_STAGE = "2b-voice"; // starts only after the CEO chose where the voice comes from
+const AUDIO_TYPES = [".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus"];
 const studio = (root) => path.join(root, "studio");
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const writeJson = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2));
@@ -54,9 +56,14 @@ export function next(root) {
   const base = { job: job.id, folder: `studio/jobs/${job.id}`, step: `${st.step + 1}/${all.length}`, stage: s.name };
   if (st.blocked) return { ...base, status: "ESCALATE_TO_CEO", reason: st.blocked };
   if (s.kind === "ceo") return { ...base, status: "WAIT_FOR_CEO", gate: s.gate };
+  const voice = st.voiceSource;
+  if (s.stage === VOICE_STAGE && !voice && !st.inflight)
+    return { ...base, status: "ASK_VOICE_SOURCE", question: "Will you provide the voice-over audio, or should the studio make it with the Speechify API?",
+      answers: ["voice own <audio file>", "voice api"] };
   const style = styleOf(root, job.dir);
   return { ...base, ...(style && { style: style.exists ? style.folder : `UNKNOWN STYLE ${style.name}` }),
     renderer: rendererOf(root, job.dir), captions: CAPTION_STAGE,
+    ...(voice && { voice: voice.kind, ...(voice.file && { audio: `studio/jobs/${job.id}/${voice.file}` }) }),
     status: st.inflight ? "RUNNING" : "SPAWN", agent: `studio-${s.role}`, task: s.kind,
     write: s.outputs.map((o) => `studio/jobs/${job.id}/${o}`) };
 }
@@ -127,7 +134,32 @@ export function reject(root, reason, stage) {
   const target = stage === undefined ? s : allowed.find((x) => x.stage === stage);
   if (!target) throw new Error(`Cannot redo stage "${stage}" from this gate. Choose one of: ${[...new Set(allowed.map((x) => x.stage))].join(", ")}`);
   fs.appendFileSync(path.join(job.dir, "reviews", `${target.stage}--ceo.md`), `\n- ${reason}\n`);
+  // The script or the voice changes, so the old choice (or recording) may no longer fit: ask again.
+  const order = pipeline(root).stages.map((x) => x.id);
+  if (order.indexOf(target.stage) <= order.indexOf(VOICE_STAGE)) delete job.state.voiceSource;
   return revise(root, job, target, `CEO${target.stage === s.stage ? "" : ` at the ${s.stage} gate`}: ${reason}`);
+}
+// The CEO's answer to ASK_VOICE_SOURCE. A later change of mind starts the voice stage again.
+export function setVoice(root, kind, file) {
+  const job = need(root), all = steps(root), st = job.state, s = all[st.step];
+  if (st.cancelled || st.blocked || s?.stage !== VOICE_STAGE || s.kind === "ceo")
+    throw new Error("The voice source can only be chosen in the voice stage, after the script is approved. At the voice gate, use reject.");
+  if (st.inflight) throw new Error(`${st.inflight.agent} is running. Wait for it, or release it first.`);
+  if (kind !== "api" && kind !== "own") throw new Error("Choose: voice api, or voice own <audio file>");
+  const source = { kind };
+  if (kind === "own") {
+    if (!file) throw new Error("Give the path of the CEO's audio file: voice own <audio file>");
+    const ext = path.extname(file).toLowerCase();
+    if (!AUDIO_TYPES.includes(ext)) throw new Error(`Not an audio file: ${file}. Use one of: ${AUDIO_TYPES.join(", ")}`);
+    if (!fs.existsSync(file) || fs.statSync(file).size === 0) throw new Error(`Audio file not found or empty: ${file}`);
+    source.file = `${VOICE_STAGE}/ceo-audio${ext}`;
+    const target = path.join(job.dir, source.file);
+    if (path.resolve(file) !== path.resolve(target)) fs.copyFileSync(file, target);
+  }
+  st.voiceSource = source;
+  st.step = all.findIndex((x) => x.stage === VOICE_STAGE);
+  log(job, `CEO chose voice source: ${kind}`); save(job);
+  return next(root);
 }
 export function unblock(root, guidance) {
   const job = need(root), s = steps(root)[job.state.step];

@@ -26,7 +26,7 @@ Each job gets a folder in `studio/jobs/<date>-<title>/`:
 1. Install Node 22.19+, FFmpeg (with `ffprobe`) and Google Chrome. Chrome is needed by the studio renderer; set `CHROME` if it is not in the default Windows path.
 2. Run `node studio/studio.mjs doctor` to check Node and FFmpeg.
 3. Fill in `studio/company.md`: brand, colours, fonts, languages, licence rule. Agents must not invent these.
-4. Voice-over: copy `.env.example` to `.env` and add your Speechify API key. Never commit or paste it. `.env` is git-ignored.
+4. Voice-over by API (not needed if you always supply your own audio): copy `.env.example` to `.env` and add your Speechify API key. Never commit or paste it. `.env` is git-ignored.
 5. Open the folder in Claude Code or opencode and accept the workspace trust prompt and the project hooks.
 
 ## Run
@@ -47,7 +47,8 @@ To use a saved look, name it: `/studio ... style courier-world-3d`.
 research        researcher > fact-checker
 brief           producer > creative director                          > CEO
 script          scriptwriter > fact-checker > creative director       > CEO
-voice           voice director > sound designer > senior editor       > CEO
+voice           CEO chooses: own audio or API
+                voice director > sound designer > senior editor       > CEO
 storyboard      storyboard artist > art director                      > CEO
 assets/camera   asset designer > 3D artist > art director
                 cameraman > animation director
@@ -71,6 +72,7 @@ A REVISE verdict or a CEO rejection sends the stage back to its owner, and every
 | `done` | Close the finished step |
 | `approve` / `reject "<why>"` | CEO gate decisions |
 | `reject --stage <stage id> "<why>"` | Reject and go back to an earlier stage, such as `5-animation` |
+| `voice own "<audio file>"` / `voice api` | Your answer on where the voice-over comes from |
 | `unblock "<guidance>"` | Continue after an escalation |
 | `release` / `cancel` | Free a stuck step / cancel the job |
 | `scan` | List global skills into `studio/skills-inventory.md` |
@@ -92,7 +94,9 @@ Captions are drawn once, by the motion designer in the animation stage. The vide
 
 ## Voice
 
-`studio/tts.mjs` calls Speechify using `studio/voice.json` (voice, model, language, `text_normalization`). Speechify has no speed option, so the `speed` value (default 1.25) is applied afterwards with FFmpeg `atempo`, and the word timings are scaled to match. It never runs outside the voice stage, and it skips the call when the script and settings are unchanged so no quota is spent.
+After you approve the script, the studio asks whether you will provide the voice-over audio or want it made with the Speechify API. No voice agent can start until you answer, and it asks again if you later reject the script or the voice. Your own recording (`.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`) is copied into the job, its speed and wording are left alone, and Speechify is blocked for that job. Its word timings come from an offline aligner on your computer.
+
+With the API, `studio/tts.mjs` calls Speechify using `studio/voice.json` (voice, model, language, `text_normalization`). Speechify has no speed option, so the `speed` value (default 1.25) is applied afterwards with FFmpeg `atempo`, and the word timings are scaled to match. It never runs outside the voice stage, and it skips the call when the script and settings are unchanged so no quota is spent.
 
 Check Speechify's terms before publishing: AI-voice disclosure is required, and commercial-use wording is not consistent across its pages.
 
