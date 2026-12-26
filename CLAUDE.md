@@ -19,6 +19,7 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 - Setup check: `node studio/studio.mjs doctor`
 - Tests (guards and pipeline rules): `node --test studio/*.test.mjs`
 - Voice: `node studio/tts.mjs`
+- Rendering on GitHub: `node studio/cloud.mjs` (`stills`, `video`, `page`, `collect`). Job files are uploaded locked, only this way.
 
 ## Conventions
 - Brand facts (colours, fonts, languages, licence rule) come from `studio/company.md`. Do not invent them.

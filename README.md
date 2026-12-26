@@ -92,6 +92,18 @@ Each job states one renderer in its `request.md`. `Renderer: studio` is the defa
 
 Captions are drawn once, by the motion designer in the animation stage. The video editor checks them but does not add any.
 
+## Rendering on GitHub
+
+Renders with the studio renderer run on GitHub's machines instead of your computer. The agents use `node studio/cloud.mjs`:
+
+1. It locks the scene and voice files with your key, and pushes them to a temporary `render/<id>` branch. Your own branch and working folder are not touched.
+2. `.github/workflows/studio-render.yml` renders them. A video is split over 8 machines and joined again, then its size, frame rate and frame count are checked.
+3. The locked result is downloaded into the job folder and the temporary branch is deleted. The reviewers and you check it here, as before.
+
+One-time setup: run `node studio/cloud.mjs setup`. It saves a key in `.env` and tells you how to add the same key on GitHub as the secret `RENDER_KEY`. Then run `node studio/cloud.mjs test`. If you lose the key, run setup again; only renders in progress are lost.
+
+The repository is public, so anyone can see that a render ran and how large it was, but not open it. Combining the finished picture with the sound still runs on your computer, and so do reviews. `render.yml` is separate: it renders HyperFrames projects committed to the repo.
+
 ## Voice
 
 After you approve the script, the studio asks whether you will provide the voice-over audio or want it made with the Speechify API. No voice agent can start until you answer, and it asks again if you later reject the script or the voice. Your own recording (`.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`) is copied into the job, its speed and wording are left alone, and Speechify is blocked for that job. Its word timings come from an offline aligner on your computer.

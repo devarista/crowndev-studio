@@ -27,6 +27,7 @@ Own visual depth and lighting across **3D (Three.js / WebGL)** and **dimensional
 ## Your work
 - **3D scenes:** select and configure ledger-listed `.glb` models only (database stacks, glass-door server towers, racks, laptops, smartphones). Build a locked lighting rig: dark moody background, cool rim light, brand-accent emissive glow highlights (CEO palette in company.md ? amber is the accent, ice-cyan the secondary; never substitute another accent). Set materials (brushed-metal roughness, subtle glass transmission, grid-floor reflections) and camera depth of field. Prefer a clean `.glb` over hand-coded complex hardware in raw SVG when a ledger model fits.
 - **2D / hybrid scenes:** dimensional depth via isometric/perspective grids, layered parallax planes, directional gradients, rim-light strokes and soft glow filters; crisp layered dark-mode UI cards, device mockups and drop shadows (never flat unstyled clip-art), blended cleanly with any 3D hero objects ? always inside the ONE designed style (style.md).
+- Need a preview? Put a renderer page in 3b-assets/src/ and run `node studio/cloud.mjs stills <folder> 0` (renders on GitHub, see studio/styles/README.md).
 - Optimise polygon count, texture size and SVG path count for fast deterministic rendering.
 - Export exact anchor coordinates (3D world-space or 2D local) for every hero object and callout target in your 3d-direction output, so the cameraman and motion-designer keep leader lines pinned during moves.
 

@@ -19,4 +19,14 @@ never the rest of the kit.
   - `seek(f)`: draws frame `f` from the number alone. Returns 0, or an error code.
   - `memory()`: returns any object to log.
 - The page draws the captions, from `/voice.json`.
-- Stills: `node render.mjs --stills 0,90 --out stills`. Full video: `node render.mjs` writes `../animation.mp4`. For the animatic add `--video ../animatic.mp4`.
+
+### Rendering on GitHub
+Every render with this renderer runs on GitHub, not on the CEO's computer. Run from the project folder:
+- Stills: `node studio/cloud.mjs stills <src folder> 0,90` saves pictures in `<src folder>/stills`.
+- Video: `node studio/cloud.mjs video <src folder>` writes `animatic.mp4` (stage 4) or `animation.mp4` (stage 5) next to `src/`.
+- Style frames or another plain page: `node studio/cloud.mjs page <file.html>` saves one tall PNG next to it.
+
+The command waits up to 9 minutes, so give your shell tool a 10 minute timeout. If it says STILL RENDERING, run `node studio/cloud.mjs collect` until the file is saved. Never submit the same render twice to hurry it.
+Only the source folder (or the page's folder) and `2b-voice` are uploaded, so everything the page loads must be inside. Videos, logs, hidden files, `.env` and folders named `stills`, `out` or `node_modules` are left out.
+There is no graphics card, so frames are slow: check stills first, and render the full video only when they are right.
+If GitHub rendering does not work, stop and report it. Render on the computer (`node render.mjs --stills 0,90 --out stills`, or `node render.mjs`) only if the CEO agrees.

@@ -1,0 +1,92 @@
+# Renders locked studio jobs. Started by `node studio/cloud.mjs`, which pushes a temporary render/<id> branch.
+name: Studio render
+
+on:
+  push:
+    branches: ["render/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    # The commit that brings the result back must not start another render.
+    if: ${{ !github.event.deleted && github.actor != 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      machines: ${{ steps.plan.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: plan
+        run: node studio/cloud-runner.mjs plan >> "$GITHUB_OUTPUT"
+
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.machines) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Render this part
+        run: node studio/cloud-runner.mjs part ${{ matrix.n }}
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+      - name: Pass the locked part on
+        if: ${{ !cancelled() && hashFiles('parts/*.enc') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.n }}
+          path: parts/
+          retention-days: 1
+
+  join:
+    needs: [plan, part]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Join and check
+        id: join
+        run: node studio/cloud-runner.mjs join
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+      - name: Send the locked result back
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in result.enc result.txt; do if [ -f "$f" ]; then git add -f "$f"; fi; done
+          git rm -q --cached render-job/job.enc
+          git commit -q -m "Locked render result"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
