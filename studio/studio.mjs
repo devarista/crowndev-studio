@@ -14,7 +14,11 @@ const commands = {
   status: () => ({ ...s.next(root), history: s.current(root).state.history.slice(-15) }),
   done: () => s.done(root),
   approve: () => s.approve(root),
-  reject: () => s.reject(root, a.join(" ")),
+  reject: () => {
+    const i = a.indexOf("--stage");
+    const stage = i < 0 ? undefined : a.splice(i, 2)[1] ?? "";
+    return s.reject(root, a.join(" "), stage);
+  },
   unblock: () => s.unblock(root, a.join(" ")),
   release: () => s.release(root),
   cancel: () => s.cancel(root),
