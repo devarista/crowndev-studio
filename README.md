@@ -108,6 +108,6 @@ CLAUDE.md, AGENTS.md   project instructions
 
 - The guard blocks wrong, repeated, parallel and background agents. It cannot judge work quality.
 - It guards agent spawning only. A model with shell access could still try to get around it, so read the permission prompts.
-- `done` needs real, non-empty, updated output files.
+- `done` needs every output file of the step to be real, non-empty and saved during that step. In a redo, a file that needs no change must still be saved again.
 - Reviewers read frames and measure audio but cannot watch or listen. Final cuts need a human playback on a phone.
 - Job folders are not in git. Back them up yourself.
