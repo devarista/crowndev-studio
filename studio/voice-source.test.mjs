@@ -54,7 +54,7 @@ test("the CEO's own recording is copied into the job and named to the agents", (
   const { root, recording } = atScriptGate(t);
   approve(root);
   const n = setVoice(root, "own", recording);
-  assert.equal(n.agent, "studio-voice-director");
+  assert.equal(n.agent, "studio-sound-designer");
   assert.equal(n.voice, "own");
   assert.equal(n.audio, "studio/jobs/job/2b-voice/ceo-audio.mp3");
   assert.equal(readFileSync(path.join(root, n.audio), "utf8"), "ceo recording");
@@ -100,7 +100,24 @@ test("changing the choice during the stage starts the stage again", (t) => {
   setVoice(root, "api");
   runAgent(root);
   assert.equal(next(root).agent, "studio-sound-designer");
-  assert.equal(setVoice(root, "own", recording).agent, "studio-voice-director");
+  assert.equal(setVoice(root, "own", recording).agent, "studio-sound-designer");
+  assert.equal(setVoice(root, "api").agent, "studio-voice-director");
+});
+
+test("with the CEO's recording the sound designer saves the words, also after a REVISE", (t) => {
+  const { root, dir, recording } = atScriptGate(t);
+  approve(root);
+  const lines = "studio/jobs/job/2b-voice/voice-lines.txt";
+  assert.ok(setVoice(root, "own", recording).write.includes(lines));
+  const { agent, write } = next(root);
+  guard(root, agent);
+  for (const f of write.filter((f) => f !== lines)) writeFileSync(path.join(root, f), "x");
+  assert.throws(() => done(root), /voice-lines\.txt/);
+  writeFileSync(path.join(dir, "2b-voice", "voice-lines.txt"), "Hello.");
+  assert.equal(done(root).agent, "studio-senior-editor");
+  const again = runAgent(root, "REVISE");
+  assert.equal(again.agent, "studio-sound-designer");
+  assert.ok(again.write.includes(lines));
 });
 
 test("a replacement recording can be the copy already in the job", (t) => {

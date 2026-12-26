@@ -6,6 +6,7 @@ import { rendererOf, savedStyles, styleOf, writeStyle } from "./styles.mjs";
 
 const CAPTION_STAGE = "5-animation"; // the only stage that puts captions in the picture
 const VOICE_STAGE = "2b-voice"; // starts only after the CEO chose where the voice comes from
+const TTS_ROLE = "voice-director"; // prepares text for Speechify; not needed when the CEO recorded the voice
 const STYLE_STAGE = "3-storyboard"; // starts only after the CEO chose the look
 const AUDIO_TYPES = [".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus"];
 const studio = (root) => path.join(root, "studio");
@@ -21,6 +22,16 @@ export function steps(root) {
     if (s.ceoGate) out.push({ stage: s.id, name: s.name, kind: "ceo", role: "CEO", gate: s.ceoGate, outputs: [] });
   }
   return out;
+}
+
+// The first step of a stage for this job. With the CEO's own recording, the voice stage starts at the sound designer.
+function stageStart(root, st, stage) {
+  return steps(root).findIndex((s) => s.stage === stage && !(st.voiceSource?.kind === "own" && s.role === TTS_ROLE));
+}
+// The sound designer then also saves the words, which the voice director would have written.
+function outputsOf(st, s) {
+  const lines = `${VOICE_STAGE}/voice-lines.txt`;
+  return st.voiceSource?.kind === "own" && s.stage === VOICE_STAGE && s.kind === "owner" && !s.outputs.includes(lines) ? [lines, ...s.outputs] : s.outputs;
 }
 
 export function jobDir(root, id) { return path.join(studio(root), "jobs", id); }
@@ -71,7 +82,7 @@ export function next(root) {
     renderer: rendererOf(root, job.dir), captions: CAPTION_STAGE,
     ...(voice && { voice: voice.kind, ...(voice.file && { audio: `studio/jobs/${job.id}/${voice.file}` }) }),
     status: st.inflight ? "RUNNING" : "SPAWN", agent: `studio-${s.role}`, task: s.kind,
-    write: s.outputs.map((o) => `studio/jobs/${job.id}/${o}`) };
+    write: outputsOf(st, s).map((o) => `studio/jobs/${job.id}/${o}`) };
 }
 
 // Called by the Claude hook and the opencode plugin before any subagent starts.
@@ -96,11 +107,12 @@ export function done(root) {
   const job = need(root), all = steps(root), st = job.state, s = all[st.step];
   if (!s || s.kind === "ceo") throw new Error("There is no agent step to close.");
   if (!st.inflight) throw new Error(`studio-${s.role} was never spawned (or the guard hook is off). Steps cannot be skipped.`);
-  for (const o of s.outputs) {
+  const outputs = outputsOf(st, s);
+  for (const o of outputs) {
     const f = path.join(job.dir, o);
     if (!fs.existsSync(f) || fs.statSync(f).size === 0) throw new Error(`Missing or empty output: ${o}`);
   }
-  const stale = s.outputs.filter((o) => fs.statSync(path.join(job.dir, o)).mtimeMs < st.inflight.since - 2000);
+  const stale = outputs.filter((o) => fs.statSync(path.join(job.dir, o)).mtimeMs < st.inflight.since - 2000);
   if (stale.length) throw new Error(`Not updated during this step: ${stale.join(", ")}. Check each one and save it again, even if it needs no change.`);
   if (s.kind === "review") {
     const file = path.join(job.dir, s.outputs[0]);
@@ -118,7 +130,7 @@ export function done(root) {
 function revise(root, job, s, why) {
   const st = job.state;
   st.revisions[s.stage] = (st.revisions[s.stage] || 0) + 1;
-  st.step = steps(root).findIndex((x) => x.stage === s.stage); // owner redoes, then every reviewer again
+  st.step = stageStart(root, st, s.stage); // owner redoes, then every reviewer again
   st.inflight = null;
   if (st.revisions[s.stage] > pipeline(root).maxRevisions) st.blocked = `${s.name}: revision limit passed. ${why}`;
   log(job, `revise ${s.stage}: ${why}`); save(job);
@@ -163,7 +175,7 @@ export function setVoice(root, kind, file) {
     if (path.resolve(file) !== path.resolve(target)) fs.copyFileSync(file, target);
   }
   st.voiceSource = source;
-  st.step = all.findIndex((x) => x.stage === VOICE_STAGE);
+  st.step = stageStart(root, st, VOICE_STAGE);
   log(job, `CEO chose voice source: ${kind}`); save(job);
   return next(root);
 }

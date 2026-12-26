@@ -11,14 +11,14 @@ Each job gets a folder in `studio/jobs/<date>-<title>/`:
 | Folder | Contents |
 |---|---|
 | `0-research` | Verified research pack with sources |
-| `1-brief` | Brief and internal quote |
+| `1-brief` | Brief |
 | `2-script` | Timed script |
-| `2b-voice` | Voice direction, `voice.wav`, word timings |
+| `2b-voice` | Voice direction (API voice only), `voice.wav`, word timings |
 | `3-storyboard` | Storyboard, style guide, style frames |
-| `3b-assets`, `3c-camera` | Asset list, 3D direction, camera plan |
-| `4-animatic`, `5-animation` | Rough timing cut, then the final animation |
+| `3b-assets` | Asset list, 3D direction, camera plan |
+| `4-animatic`, `5-animation` | Fast draft for timing and camera, then the final animation |
 | `6-post` | SFX/music mix and `final.mp4` |
-| `7-delivery` | Delivery note, internal invoice, titles and thumbnail text |
+| `7-delivery` | Delivery note, titles and thumbnail text |
 | `reviews/` | Every reviewer's verdict, one file per round |
 
 ## Setup
@@ -41,21 +41,20 @@ To use a saved look, name it: `/studio ... style courier-world-3d`.
 
 ## The pipeline
 
-36 steps: 30 agent runs and 6 CEO gates. One agent runs at a time, in the order in `studio/pipeline.json`.
+31 steps: 25 agent runs and 6 CEO gates. With your own voice recording it is 30, because the voice director is skipped. One agent runs at a time, in the order in `studio/pipeline.json`.
 
 ```
 research        researcher > fact-checker
 brief           producer > creative director                          > CEO
 script          scriptwriter > fact-checker > creative director       > CEO
 voice           CEO chooses: own audio or API
-                voice director > sound designer > senior editor       > CEO
+                voice director (API only) > sound designer > senior editor > CEO
 storyboard      CEO chooses: saved style or new look
                 storyboard artist > art director                      > CEO
 assets/camera   asset designer > 3D artist > art director
-                cameraman > animation director
-animatic        motion designer > animation director                  > CEO
-animation       motion designer > animation director > creative director > caption artist
-post            sound designer > video editor > senior editor > QA    > CEO
+draft animatic  motion designer > animation director                  > CEO
+animation       motion designer > animation director
+post            sound designer > video editor > senior editor         > CEO
 delivery        producer > packaging designer > senior editor
 ```
 
@@ -101,7 +100,7 @@ Captions are drawn once, by the motion designer in the animation stage. The vide
 Renders with the studio renderer run on GitHub's machines instead of your computer. The agents use `node studio/cloud.mjs`:
 
 1. It locks the scene and voice files with your key, and pushes them to a temporary `render/<id>` branch. Your own branch and working folder are not touched.
-2. `.github/workflows/studio-render.yml` renders them. A video is split over 12 machines and joined again, then its size, frame rate and frame count are checked.
+2. `.github/workflows/studio-render.yml` renders them. The animatic renders as a fast draft (half size, every second frame), the animation in full quality. A video is split over 12 machines and joined again, then its size, frame rate and frame count are checked.
 3. The locked result is downloaded into the job folder and the temporary branch is deleted. The reviewers and you check it here, as before.
 
 One-time setup: run `node studio/cloud.mjs setup`. It saves a key in `.env` and tells you how to add the same key on GitHub as the secret `RENDER_KEY`. Then run `node studio/cloud.mjs test`. If you lose the key, run setup again; only renders in progress are lost.

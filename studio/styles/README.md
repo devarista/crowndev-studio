@@ -19,11 +19,13 @@ never the rest of the kit.
   - `seek(f)`: draws frame `f` from the number alone. Returns 0, or an error code.
   - `memory()`: returns any object to log.
 - The page draws the captions, from `/voice.json`.
+- Drafts open the page at half the pixel size. Lay out in 1080x1920 CSS pixels and give WebGL `setPixelRatio(devicePixelRatio)`, as the kit does; a page that ignores it still works but renders slower.
 
 ### Rendering on GitHub
 Every render with this renderer runs on GitHub, not on the CEO's computer. Run from the project folder:
 - Stills: `node studio/cloud.mjs stills <src folder> 0,90` saves pictures in `<src folder>/stills`.
 - Video: `node studio/cloud.mjs video <src folder>` writes `animatic.mp4` (stage 4) or `animation.mp4` (stage 5) next to `src/`.
+  Stage 4 renders as a draft: half size and every second frame, saved as a normal 1080x1920, 30 fps file with the same length. Everything else is full quality. `--quality draft` or `--quality full` overrides this.
 - Style frames or another plain page: `node studio/cloud.mjs page <file.html>` saves one tall PNG next to it.
 
 The command waits up to 9 minutes, so give your shell tool a 10 minute timeout. If it says STILL RENDERING, run `node studio/cloud.mjs collect` until the file is saved. Never submit the same render twice to hurry it.

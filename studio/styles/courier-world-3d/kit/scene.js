@@ -8,7 +8,7 @@ const P=(px,py,z=0)=>new THREE.Vector3((px-540)/100,(960-(py+DY))/100,z);
 const CAM={x:-7,y:13,z:54.44,fov:20};
 
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
-renderer.setSize(1080,1920,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
+renderer.setPixelRatio(devicePixelRatio);renderer.setSize(1080,1920,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
 renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.05;
 renderer.localClippingEnabled=true;renderer.setClearColor(0x000000,0);
 const env=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;

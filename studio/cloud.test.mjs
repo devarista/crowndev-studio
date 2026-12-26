@@ -86,6 +86,18 @@ test("a render goes up locked, comes back into the job, and leaves nothing behin
   assert.equal(s.git("status", "--porcelain", "-b"), before);
 });
 
+test("the animatic renders as a draft, the animation in full, and --quality overrides", (t) => {
+  for (const [stage, extra, draft] of [["4-animatic", [], true], ["5-animation", [], undefined], ["4-animatic", ["--quality", "full"], undefined]]) {
+    const s = studio(t), src = path.join(s.root, "studio/jobs/job-a", stage, "src");
+    put(path.join(src, "index.html"));
+    s.run("video", src, "--wait", "0", ...extra);
+    assert.equal(s.answer((id) => ["result.enc", lock({ ok: false, log: "" }, s.key, `${id}:result`)]).task.draft, draft);
+  }
+  const s = studio(t);
+  assert.match(s.run("video", s.src, "--quality", "best").stderr, /draft or full/);
+  assert.deepEqual(s.branches(), []);
+});
+
 test("a failed render reports why and saves no file", (t) => {
   const s = studio(t);
   s.run("video", s.src, "--wait", "0");

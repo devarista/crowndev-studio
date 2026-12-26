@@ -1,5 +1,5 @@
 ---
-description: Turns the CEO request into a brief and quote, and closes delivery. Spawn only when studio.mjs next names it.
+description: Turns the CEO request into a brief, and closes delivery. Spawn only when studio.mjs next names it.
 mode: subagent
 permission:
   edit: allow

@@ -14,10 +14,6 @@ on:
         required: false
         type: choice
         options: [draft, looks, delivery]
-  # Lets the workflow be tested before it exists on main. Safe to delete after merging.
-  push:
-    branches: [feat/github-actions-render]
-    paths: [.github/workflows/render.yml, examples/**, scripts/**]
 
 permissions:
   contents: read
