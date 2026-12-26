@@ -90,3 +90,12 @@ jobs:
           git rm -q --cached render-job/job.enc
           git commit -q -m "Locked render result"
           git push -q origin "HEAD:$GITHUB_REF_NAME"
+      - name: Delete temporary branches older than a day
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch -q origin '+refs/heads/render/*:refs/remotes/origin/render/*'
+          old=$(( $(date +%s) - 86400 ))
+          git for-each-ref --format='%(committerdate:unix) %(refname:lstrip=3)' refs/remotes/origin/render/ |
+            while read -r when branch; do
+              if [ "$when" -lt "$old" ]; then git push -q origin ":refs/heads/$branch"; fi
+            done

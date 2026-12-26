@@ -97,7 +97,7 @@ Captions are drawn once, by the motion designer in the animation stage. The vide
 Renders with the studio renderer run on GitHub's machines instead of your computer. The agents use `node studio/cloud.mjs`:
 
 1. It locks the scene and voice files with your key, and pushes them to a temporary `render/<id>` branch. Your own branch and working folder are not touched.
-2. `.github/workflows/studio-render.yml` renders them. A video is split over 8 machines and joined again, then its size, frame rate and frame count are checked.
+2. `.github/workflows/studio-render.yml` renders them. A video is split over 12 machines and joined again, then its size, frame rate and frame count are checked.
 3. The locked result is downloaded into the job folder and the temporary branch is deleted. The reviewers and you check it here, as before.
 
 One-time setup: run `node studio/cloud.mjs setup`. It saves a key in `.env` and tells you how to add the same key on GitHub as the secret `RENDER_KEY`. Then run `node studio/cloud.mjs test`. If you lose the key, run setup again; only renders in progress are lost.

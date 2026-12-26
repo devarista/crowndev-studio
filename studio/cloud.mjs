@@ -14,7 +14,7 @@ const jobs = path.join(root, "studio", "jobs"), pendingDir = path.join(jobs, ".r
 const WORKFLOW = ".github/workflows/studio-render.yml";
 const HELP = `Commands:
   stills <src folder> <frames, e.g. 0,90,200> [--out <folder>]   pictures of single frames
-  video  <src folder> [--out <file.mp4>] [--machines 8]          the whole video with voice.wav
+  video  <src folder> [--out <file.mp4>] [--machines 12]         the whole video with voice.wav
   page   <file.html> [--out <file.png>]                          a plain page, such as style frames
   collect                                                        download renders that were still running
   setup                                                          make the key, once
@@ -82,7 +82,8 @@ function submit(task, files, { machines = 1, out, base = "origin/main", demo }) 
 function fetchResult(p) {
   const branch = `refs/heads/render/${p.id}`, local = `refs/crown-render/${p.id}`;
   const clean = () => {
-    spawnSync("git", ["push", "-q", "origin", `:${branch}`], { cwd: root });
+    if (spawnSync("git", ["push", "-q", "origin", `:${branch}`], { cwd: root }).status !== 0)
+      console.log(`Could not delete the temporary branch render/${p.id}. A later render removes it after a day.`);
     spawnSync("git", ["update-ref", "-d", local], { cwd: root });
     fs.rmSync(path.join(pendingDir, `${p.id}.json`), { force: true });
   };
@@ -180,7 +181,7 @@ async function main() {
   }
   if (cmd === "video") {
     if (!files.some((f) => f.name === "2b-voice/voice.wav")) throw new Error("2b-voice/voice.wav is missing.");
-    machines = Number(opt.machines ?? 8);
+    machines = Number(opt.machines ?? 12);
     if (!Number.isInteger(machines) || machines < 1 || machines > 16) throw new Error("--machines must be 1 to 16.");
     out ??= path.join(path.dirname(src), name.startsWith("4-") ? "animatic.mp4" : "animation.mp4");
   }
