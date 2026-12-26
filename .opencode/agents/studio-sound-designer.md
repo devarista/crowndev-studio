@@ -1,8 +1,15 @@
 ---
 description: Produces voice-over, music, effects and the mix. Spawn only when studio.mjs next names it.
 mode: subagent
+model: opencode-go/hy4-flash
 permission:
-  edit: allow
+  read:
+    ".env": deny
+    "*/.env": deny
+  edit:
+    "*": allow
+    "studio/jobs/*/state.json": deny
+    "studio/pipeline.json": deny
   task: deny
   skill: allow
   webfetch: allow
