@@ -2,10 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { rendererOf, styleOf } from "./styles.mjs";
+import { rendererOf, savedStyles, styleOf, writeStyle } from "./styles.mjs";
 
 const CAPTION_STAGE = "5-animation"; // the only stage that puts captions in the picture
 const VOICE_STAGE = "2b-voice"; // starts only after the CEO chose where the voice comes from
+const STYLE_STAGE = "3-storyboard"; // starts only after the CEO chose the look
 const AUDIO_TYPES = [".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus"];
 const studio = (root) => path.join(root, "studio");
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -61,7 +62,12 @@ export function next(root) {
     return { ...base, status: "ASK_VOICE_SOURCE", question: "Will you provide the voice-over audio, or should the studio make it with the Speechify API?",
       answers: ["voice own <audio file>", "voice api"] };
   const style = styleOf(root, job.dir);
+  // Asked once, before the first storyboard. A saved style named in the request is already an answer.
+  if (s.stage === STYLE_STAGE && s === all.find((x) => x.stage === STYLE_STAGE) && !st.look && !style?.exists && !st.inflight && !st.revisions[STYLE_STAGE])
+    return { ...base, status: "ASK_STYLE", question: "Which style should this video have: a saved one, or a new one? For a new one: 2D or 3D, light or dark theme, brand colours or others?",
+      saved: savedStyles(root), answers: ["style saved <name>", 'style new "<description>"'] };
   return { ...base, ...(style && { style: style.exists ? style.folder : `UNKNOWN STYLE ${style.name}` }),
+    ...(st.look === "new" && { look: "new: see \"CEO style\" in request.md" }),
     renderer: rendererOf(root, job.dir), captions: CAPTION_STAGE,
     ...(voice && { voice: voice.kind, ...(voice.file && { audio: `studio/jobs/${job.id}/${voice.file}` }) }),
     status: st.inflight ? "RUNNING" : "SPAWN", agent: `studio-${s.role}`, task: s.kind,
@@ -159,6 +165,23 @@ export function setVoice(root, kind, file) {
   st.voiceSource = source;
   st.step = all.findIndex((x) => x.stage === VOICE_STAGE);
   log(job, `CEO chose voice source: ${kind}`); save(job);
+  return next(root);
+}
+// The CEO's answer to ASK_STYLE. It can be given from the start; a change during the storyboard restarts that stage.
+export function setStyle(root, kind, value = "") {
+  const job = need(root), all = steps(root), st = job.state, s = all[st.step];
+  const first = all.findIndex((x) => x.stage === STYLE_STAGE);
+  if (st.cancelled || st.blocked || !s || (st.step >= first && (s.stage !== STYLE_STAGE || s.kind === "ceo")))
+    throw new Error("The style can only be chosen up to the storyboard. After that, use: reject --stage 3-storyboard \"<why>\", then choose.");
+  if (st.inflight) throw new Error(`${st.inflight.agent} is running. Wait for it, or release it first.`);
+  if (kind !== "saved" && kind !== "new") throw new Error('Choose: style saved <name>, or style new "<description>"');
+  const text = value.trim().replace(/\s+/g, " ");
+  if (kind === "saved" && !savedStyles(root).includes(text.toLowerCase())) throw new Error(`No saved style "${text}". Saved: ${savedStyles(root).join(", ") || "none"}`);
+  if (!text) throw new Error('Describe the new look: style new "<description>"');
+  writeStyle(job.dir, kind, text);
+  st.look = kind;
+  st.step = Math.min(st.step, first);
+  log(job, `CEO chose style: ${kind === "saved" ? text.toLowerCase() : "new"}`); save(job);
   return next(root);
 }
 export function unblock(root, guidance) {

@@ -130,7 +130,7 @@ test("a CEO rejection of the voice or the script asks again", (t) => {
 
 test("a job already past the voice stage is not asked", (t) => {
   const { root, dir, state } = atScriptGate(t);
-  writeFileSync(path.join(dir, "state.json"), JSON.stringify({ ...state(), step: at(root, "3-storyboard", "owner") }));
+  writeFileSync(path.join(dir, "state.json"), JSON.stringify({ ...state(), step: at(root, "3-storyboard", "owner"), look: "new" }));
   assert.equal(next(root).agent, "studio-storyboard-artist");
 });
 

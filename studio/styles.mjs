@@ -12,6 +12,22 @@ export function styleOf(root, jobDir) {
   return { name, dir, exists: fs.existsSync(dir), folder: `studio/styles/${name}` };
 }
 
+export function savedStyles(root) {
+  const dir = path.join(root, "studio", "styles");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+}
+
+// Puts the CEO's style choice in request.md, in place of an earlier one.
+export function writeStyle(jobDir, kind, text) {
+  const file = path.join(jobDir, "request.md");
+  const rest = read(file).replace(/\r/g, "")
+    .replace(/^Style:[ \t]*[a-z0-9-]+[ \t]*\n?/gim, "")
+    .replace(/^## CEO style[^\n]*\n(?:(?!## ).*(?:\n|$))*/gm, "").trimEnd();
+  const answer = kind === "saved" ? `Style: ${text.toLowerCase()}` : `## CEO style (new look)\n- ${text}`;
+  fs.writeFileSync(file, `${rest}\n\n${answer}\n`);
+}
+
 // The one renderer of a job: the "Renderer: <name>" line in request.md, or the studio renderer.
 const RENDERERS = ["studio", "hyperframes"];
 export function rendererOf(root, jobDir) {

@@ -20,6 +20,7 @@ const commands = {
     return s.reject(root, a.join(" "), stage);
   },
   voice: () => s.setVoice(root, a[0], a.slice(1).join(" ")),
+  style: () => s.setStyle(root, a[0], a.slice(1).join(" ")),
   unblock: () => s.unblock(root, a.join(" ")),
   release: () => s.release(root),
   cancel: () => s.cancel(root),
