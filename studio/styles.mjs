@@ -22,7 +22,7 @@ export function savedStyles(root) {
 export function writeStyle(jobDir, kind, text) {
   const file = path.join(jobDir, "request.md");
   const rest = read(file).replace(/\r/g, "")
-    .replace(/^Style:[ \t]*[a-z0-9-]+[ \t]*\n?/gim, "")
+    .replace(/^Style:[ \t]*[a-z0-9-]+[ \t]*(?:\n|$(?![\s\S]))/gim, "")
     .replace(/^## CEO style[^\n]*\n(?:(?!## ).*(?:\n|$))*/gm, "").trimEnd();
   const answer = kind === "saved" ? `Style: ${text.toLowerCase()}` : `## CEO style (new look)\n- ${text}`;
   fs.writeFileSync(file, `${rest}\n\n${answer}\n`);
