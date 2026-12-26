@@ -58,6 +58,13 @@ test("a new style is written to the request in the CEO's words", (t) => {
   assert.ok(requestText().includes("- 2D industrial, light theme, costs $& more\n"));
 });
 
+test("the CEO's own sentence that starts with Style: is kept", (t) => {
+  const { root, requestText } = job(t, { request: "# Job\n\nStyle: 2D Modern style | industrial\nType: explanation\n" });
+  approve(root);
+  setStyle(root, "new", "Industrial");
+  assert.match(requestText(), /^Style: 2D Modern style \| industrial$/m);
+});
+
 test("a style given early is not asked again", (t) => {
   const { root } = job(t, { stage: "0-research", kind: "owner", voiceSource: undefined });
   assert.equal(setStyle(root, "new", "Flat paper").agent, "studio-researcher");
