@@ -1,0 +1,41 @@
+name: Install FFmpeg
+description: Installs FFmpeg from the copy saved by ffmpeg-cache.yml, or from Ubuntu's server when there is none.
+outputs:
+  key:
+    description: Name of the saved copy for this machine's image
+    value: ${{ steps.image.outputs.key }}
+  exact:
+    description: "'true' when the saved copy was made on this same image"
+    value: ${{ steps.saved.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - id: image
+      shell: bash
+      run: echo "key=ffmpeg-$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+    - id: saved
+      uses: actions/cache/restore@v6
+      with:
+        path: ffmpeg-debs
+        key: ${{ steps.image.outputs.key }}
+        restore-keys: ffmpeg-
+    - shell: bash
+      env:
+        EXACT: ${{ steps.saved.outputs.cache-hit }}
+      run: |
+        download() {
+          rm -rf ffmpeg-debs && mkdir -p ffmpeg-debs/partial
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends --download-only -o Dir::Cache::archives="$PWD/ffmpeg-debs" ffmpeg
+          sudo chown -R "$USER" ffmpeg-debs && rm -rf ffmpeg-debs/partial ffmpeg-debs/lock
+        }
+        ls ffmpeg-debs/*.deb > /dev/null 2>&1 || download
+        # A copy from an older image can miss a package; apt then repairs the install.
+        if ! sudo dpkg -i ffmpeg-debs/*.deb > dpkg.log 2>&1; then
+          tail -n 20 dpkg.log
+          sudo apt-get update -q
+          sudo apt-get install -y -q -f --no-install-recommends ffmpeg
+        fi
+        rm -f dpkg.log
+        ffmpeg -version | head -n 1
+        ffprobe -version | head -n 1

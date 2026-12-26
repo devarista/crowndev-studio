@@ -1,0 +1,31 @@
+# Saves a copy of FFmpeg so render machines do not wait for Ubuntu's download server.
+# It must run on main: a render/<id> branch can only read copies saved there.
+name: Save FFmpeg
+
+on:
+  push:
+    branches-ignore: ["render/**"]
+    paths: [.github/actions/ffmpeg/**, .github/workflows/ffmpeg-cache.yml]
+  schedule:
+    - cron: "17 3 * * 1,4" # GitHub deletes copies that are unused for 7 days
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: ffmpeg
+        uses: ./.github/actions/ffmpeg
+      - name: Save the copy
+        if: ${{ steps.ffmpeg.outputs.exact != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ffmpeg-debs
+          key: ${{ steps.ffmpeg.outputs.key }}

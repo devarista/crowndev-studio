@@ -40,9 +40,7 @@ jobs:
         with:
           node-version: 22
       - name: Install FFmpeg
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends ffmpeg
+        uses: ./.github/actions/ffmpeg
       - name: Render this part
         run: node studio/cloud-runner.mjs part ${{ matrix.n }}
         env:
@@ -68,9 +66,7 @@ jobs:
         with:
           node-version: 22
       - name: Install FFmpeg
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends ffmpeg
+        uses: ./.github/actions/ffmpeg
       - uses: actions/download-artifact@v7
         continue-on-error: true
         with:

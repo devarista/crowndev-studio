@@ -107,6 +107,8 @@ One-time setup: run `node studio/cloud.mjs setup`. It saves a key in `.env` and 
 
 The repository is public, so anyone can see that a render ran and how large it was, but not open it. Combining the finished picture with the sound still runs on your computer, and so do reviews. `render.yml` is separate: it renders HyperFrames projects committed to the repo.
 
+The machines install FFmpeg from a copy that `ffmpeg-cache.yml` saves on GitHub twice a week. If there is no copy, they download it, which can add a few minutes. To save one right away, run "Save FFmpeg" on the Actions page.
+
 ## Voice
 
 After you approve the script, the studio asks whether you will provide the voice-over audio or want it made with the Speechify API. No voice agent can start until you answer, and it asks again if you later reject the script or the voice. Your own recording (`.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg`, `.opus`) is copied into the job, its speed and wording are left alone, and Speechify is blocked for that job. Its word timings come from an offline aligner on your computer.
