@@ -49,7 +49,8 @@ brief           producer > creative director                          > CEO
 script          scriptwriter > fact-checker > creative director       > CEO
 voice           CEO chooses: own audio or API
                 voice director > sound designer > senior editor       > CEO
-storyboard      storyboard artist > art director                      > CEO
+storyboard      CEO chooses: saved style or new look
+                storyboard artist > art director                      > CEO
 assets/camera   asset designer > 3D artist > art director
                 cameraman > animation director
 animatic        motion designer > animation director                  > CEO
@@ -73,6 +74,7 @@ A REVISE verdict or a CEO rejection sends the stage back to its owner, and every
 | `approve` / `reject "<why>"` | CEO gate decisions |
 | `reject --stage <stage id> "<why>"` | Reject and go back to an earlier stage, such as `5-animation` |
 | `voice own "<audio file>"` / `voice api` | Your answer on where the voice-over comes from |
+| `style saved <name>` / `style new "<description>"` | Your answer on the look of the video |
 | `unblock "<guidance>"` | Continue after an escalation |
 | `release` / `cancel` | Free a stuck step / cancel the job |
 | `scan` | List global skills into `studio/skills-inventory.md` |
@@ -82,7 +84,9 @@ A REVISE verdict or a CEO rejection sends the stage back to its owner, and every
 
 Saved looks live in `studio/styles/`. A style holds the look only (palette, type, characters, lighting, motion, a topic-free renderer kit), never a topic. See `studio/styles/README.md`.
 
-A job opts in with a `Style: <name>` line in its `request.md`. When a job that used a style is delivered, `studio/styles.mjs` records the CEO's comments and the reviewers' corrections in that style's `history.md`, and keeps the renderer as an example. The orchestrator then turns them into general rules in `lessons.md`, which the next job reads first.
+Before the storyboard starts, the studio asks which style the video should have: a saved one, or a new look you describe. If you already said it when you asked for the video, it is recorded then and not asked again. Your description wins over the brand colours in `company.md` for that video only.
+
+A job opts in to a saved look with a `Style: <name>` line in its `request.md`. When a job that used a style is delivered, `studio/styles.mjs` records the CEO's comments and the reviewers' corrections in that style's `history.md`, and keeps the renderer as an example. The orchestrator then turns them into general rules in `lessons.md`, which the next job reads first.
 
 Current style: `courier-world-3d`.
 
