@@ -10,7 +10,7 @@ between parts: networks, APIs, databases, queues, operating systems, payments, h
 ## How to build with it
 - Research, script, facts, icons and props are new for every topic. Carry nothing over from an earlier video.
 - Copy kit/ into the job's 5-animation/src/. render.mjs expects ../../2b-voice (voice.wav and voice.json).
-- Rewrite content() and words() in main.js. Video length and captions follow voice.json.
+- Rewrite content() and words() in main.js. Video length and captions follow voice.json. overlay.js draws the captions, so no later stage adds any.
 - Reusable as they are: scene.js (lights, materials, props), rig.js (courier), timeline.js, overlay.js, render.mjs.
 - Try it: `node render.mjs --stills 0,90 --out stills`
 

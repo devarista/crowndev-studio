@@ -17,11 +17,13 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 ## Commands
 - Setup check: `node studio/studio.mjs doctor`
 - Guard tests: `node --test studio/opencode-guard.test.mjs`
+- Renderer tests: `node --test studio/renderer.test.mjs`
 - Voice: `node studio/tts.mjs`
 
 ## Conventions
 - Brand facts (colours, fonts, languages, licence rule) come from `studio/company.md`. Do not invent them.
 - Claims in scripts must be verified against primary sources (`studio-fact-checker`).
+- One renderer per job (`Renderer:` in `request.md`, default `studio`). Captions are added once, in `5-animation`.
 - Only use licence-clean assets (CC0 or CC-BY). Record the source and licence.
 - Commit only when the user asks. Commit messages use the `Co-Authored-By` trailer.
 

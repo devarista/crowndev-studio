@@ -12,6 +12,20 @@ export function styleOf(root, jobDir) {
   return { name, dir, exists: fs.existsSync(dir), folder: `studio/styles/${name}` };
 }
 
+// The one renderer of a job: the "Renderer: <name>" line in request.md, or the studio renderer.
+const RENDERERS = ["studio", "hyperframes"];
+export function rendererOf(root, jobDir) {
+  const request = read(path.join(jobDir, "request.md"));
+  const names = [...new Set([...request.matchAll(/^Renderer:\s*([a-z0-9-]+)\s*$/gim)].map((m) => m[1].toLowerCase()))];
+  if (names.length > 1) return `RENDERER CONFLICT ${names.join(", ")}`;
+  const name = names[0] || "studio";
+  if (!RENDERERS.includes(name)) return `UNKNOWN RENDERER ${name}`;
+  const style = styleOf(root, jobDir);
+  if (name !== "studio" && style && fs.existsSync(path.join(style.dir, "kit", "render.mjs")))
+    return `RENDERER CONFLICT style ${style.name} needs studio, not ${name}`;
+  return name;
+}
+
 function findings(text) {
   const lines = text.split("\n").slice(1).map((l) => l.trim()).filter(Boolean);
   const heads = lines.filter((l) => /^(\d+\.\s+)?\*\*|^\d+\.\s/.test(l)).slice(0, 4);

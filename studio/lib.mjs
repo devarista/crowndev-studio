@@ -2,8 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { styleOf } from "./styles.mjs";
+import { rendererOf, styleOf } from "./styles.mjs";
 
+const CAPTION_STAGE = "5-animation"; // the only stage that puts captions in the picture
 const studio = (root) => path.join(root, "studio");
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const writeJson = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2));
@@ -39,7 +40,7 @@ export function newJob(root, title, request = "") {
   if (fs.existsSync(dir)) throw new Error(`Job ${id} already exists`);
   for (const s of pipeline(root).stages) fs.mkdirSync(path.join(dir, s.id), { recursive: true });
   fs.mkdirSync(path.join(dir, "reviews"), { recursive: true });
-  fs.writeFileSync(path.join(dir, "request.md"), `# ${title}\n\n${request}\n`);
+  fs.writeFileSync(path.join(dir, "request.md"), `# ${title}\n\nRenderer: studio\n\n${request}\n`);
   writeJson(path.join(dir, "state.json"), { title, step: 0, inflight: null, revisions: {}, history: [] });
   fs.writeFileSync(path.join(studio(root), "jobs", ".current"), id);
   return id;
@@ -55,6 +56,7 @@ export function next(root) {
   if (s.kind === "ceo") return { ...base, status: "WAIT_FOR_CEO", gate: s.gate };
   const style = styleOf(root, job.dir);
   return { ...base, ...(style && { style: style.exists ? style.folder : `UNKNOWN STYLE ${style.name}` }),
+    renderer: rendererOf(root, job.dir), captions: CAPTION_STAGE,
     status: st.inflight ? "RUNNING" : "SPAWN", agent: `studio-${s.role}`, task: s.kind,
     write: s.outputs.map((o) => `studio/jobs/${job.id}/${o}`) };
 }
