@@ -1,0 +1,17 @@
+{
+  "titles": [
+    "No GPU. Still 3D.",
+    "This 3D video was made without a graphics card",
+    "450 frames, zero graphics cards"
+  ],
+  "description": "A 15-second 3D video, drawn frame by frame on an ordinary processor. It starts as a web page, each frame is drawn in order, and the frames are saved as one video.",
+  "hashtags": ["#programming", "#webdev", "#threejs", "#motiondesign", "#techexplained"],
+  "tags": ["three.js", "webgl", "video rendering", "motion graphics", "hyperframes"],
+  "platforms": ["YouTube Shorts", "TikTok", "Instagram Reels"],
+  "uploadSlot": "Weekday, 18:00-20:00 in the audience's main time zone (a starting suggestion, not based on channel analytics)",
+  "pinnedComment": "Every frame here was drawn by a processor, with no graphics card. What should we render next?",
+  "audio": "none",
+  "notes": [
+    "Internal test video. The step list and closing line sit low, where Shorts, TikTok and Reels put their own buttons and captions. Move them up before publishing."
+  ]
+}

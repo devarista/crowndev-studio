@@ -31,6 +31,12 @@ Own everything between the approved script and the locked audio. Downstream stag
   - Pacing notes per section in 2b-voice/voice-direction.md (brisk for escalating lists, measured for hooks/reframes) for the sound-designer TTS step that follows.
 - After the sound-designer renders, confirm the deliverables are paired: final Speechify audio (.wav) + word-level timestamp JSON (via Speechify marks, or forced alignment/Whisper JSON if boundaries are unavailable). Flag any mismatch before downstream stages consume the timings.
 
+### When your task says `voice: own`
+The CEO recorded the voice; the file is in `audio`. No voice is generated, so give no TTS respellings or `<break>` tags.
+- voice-lines.txt: the approved words, one beat per line. It is the text of record for captions and timing.
+- voice-direction.md: source file facts (ffprobe, loudness, true peak), a beat map with measured pauses, and how numbers and names should be read, for the CEO to check by ear.
+- You cannot hear the words. Mark wording and pronunciation UNVERIFIED. If a transcript or the duration suggests the recording differs from the approved script, report it; never edit the text to match.
+
 ## Rules
 - Do not change the meaning or approved facts of the script. Punctuation/phonetic fixes only; any word change goes back through the script gate.
 - Locked deliverables for downstream: (1) final Speechify audio file, (2) word-level timestamp JSON [{word, start, end}]. Timing is locked here ? motion and caption stages consume it, never re-estimate it.

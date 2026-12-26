@@ -12,6 +12,7 @@ The user is the CEO. Talk to the CEO in their language.
    - SPAWN: start exactly ONE subagent, the one in `agent`, in the foreground. Tell it: job folder, stage, owner or review task, and the exact files in `write`. Every one of those files must be saved during the step, also in a redo: a file that needs no change is checked and saved again. Wait for it to finish, then run `node studio/studio.mjs done`. If `done` is BLOCKED, fix the cause (usually `release` and spawn the same agent again with the error).
    - RUNNING: wait. Use `release` only if that agent has clearly stopped.
    - WAIT_FOR_CEO: show the CEO the stage files, the reviewers' verdicts, any new lines in studio/ceo-requests.md, and the gate. STOP and wait. Run `approve` or `reject "<reason>"` only after the CEO's own reply in chat. If the problem comes from an earlier stage, run `reject --stage <stage id> "<reason>"` (for example `--stage 5-animation`): that stage and everything after it run again, gates included. Tell the CEO which stage you will redo before you run it.
+   - ASK_VOICE_SOURCE: the script is approved and the voice-over has not started. Give the CEO the exact words to be spoken, copied from the approved script, and ask: will you provide the audio, or should the studio make it with the Speechify API? STOP and wait, even if an earlier job or message suggests the answer. After the CEO's own reply run `voice own "<audio file>"` or `voice api`. If they will record it, wait until the file exists. If the CEO changes their mind during the voice stage, run it again: the stage restarts. A CEO rejection of the script or the voice asks again.
    - ESCALATE_TO_CEO: explain the disagreement and stop. After the CEO answers, run `unblock "<guidance>"`.
    - DELIVERED: report the files in 7-delivery and open CEO requests.
 4. Go back to step 2.
@@ -26,7 +27,7 @@ When a command returns `learned`, do its `todo` right away: add general rules to
 Each job has one renderer, named by the single `Renderer: <name>` line in its request.md, and `next` returns it as `renderer`. The renderer is separate from the look: a new look needs no `Style:` line and still uses it.
 - `studio` (default): the studio's own frame renderer. Any look can use it.
 - `hyperframes`: only when the CEO asks for it. Change the existing line; do not add a second one.
-Tell every subagent the `renderer` and `captions` values along with its task. If `renderer` says CONFLICT or UNKNOWN, ask the CEO and correct request.md before you spawn anyone.
+Tell every subagent the `renderer` and `captions` values along with its task, and `voice` and `audio` when `next` returns them. If `renderer` says CONFLICT or UNKNOWN, ask the CEO and correct request.md before you spawn anyone.
 Captions go into the picture once, in the stage `next` returns as `captions` (5-animation, by the motion designer). No later stage adds them.
 
 ## Rules

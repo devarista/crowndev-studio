@@ -1,0 +1,26 @@
+[
+  {
+    "files": ["assets/models/computer-system.glb", "assets/models/Textures/colormap.png"],
+    "name": "Space Station Kit 1.0: computer-system",
+    "creator": "Kenney (kenney.nl)",
+    "source": "https://kenney.nl/assets/space-station-kit",
+    "licence": "CC0-1.0",
+    "attribution": "Not required"
+  },
+  {
+    "files": ["assets/fonts/Inter-500.woff2", "assets/fonts/Inter-800.woff2"],
+    "name": "Inter (medium and extra bold)",
+    "creator": "The Inter Project Authors",
+    "source": "https://github.com/rsms/inter",
+    "licence": "OFL-1.1",
+    "attribution": "Not required in the video; keep OFL.txt with the font files"
+  },
+  {
+    "files": ["vendor/three/"],
+    "name": "three.js 0.188.0, with GLTFLoader and its two helper files",
+    "creator": "three.js authors",
+    "source": "https://www.npmjs.com/package/three/v/0.188.0",
+    "licence": "MIT",
+    "attribution": "Not required in the video; keep LICENSE with the code"
+  }
+]

@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { approve, cancel, done, guard, newJob, next, reject, release, unblock } from "./lib.mjs";
+import { approve, cancel, done, guard, newJob, next, reject, release, setVoice, unblock } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PIPELINE = {
@@ -97,6 +97,7 @@ test("reusing unchanged voice audio still counts as output of the voice step", (
   }));
   for (const f of ["lib.mjs", "styles.mjs", "tts.mjs"]) cpSync(path.join(here, f), path.join(root, "studio", f));
   newJob(root, "Voice test");
+  setVoice(root, "api");
   const config = '{"voice_id":"test"}';
   writeFileSync(path.join(root, "studio", "voice.json"), config);
   write(root, "2b-voice/voice-lines.txt", "Hello.");

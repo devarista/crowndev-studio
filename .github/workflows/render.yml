@@ -1,0 +1,104 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: HyperFrames project folder (must be committed)
+        default: examples/ci-test
+        required: false
+        type: string
+      quality:
+        description: Render quality
+        default: draft
+        required: false
+        type: choice
+        options: [draft, looks, delivery]
+  # Lets the workflow be tested before it exists on main. Safe to delete after merging.
+  push:
+    branches: [feat/github-actions-render]
+    paths: [.github/workflows/render.yml, examples/**, scripts/**]
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ${{ inputs.project || 'examples/ci-test' }}
+  QUALITY: ${{ inputs.quality || 'draft' }}
+  # Pinned so a new HyperFrames release cannot change a render by surprise.
+  HYPERFRAMES_VERSION: 0.10.74
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  RENDER_FLAGS: --no-browser-gpu --workers 2 --browser-timeout 120 --fps 30
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg
+
+      - name: Check the project folder
+        run: |
+          mkdir -p out
+          if [[ "$PROJECT" = /* || "$PROJECT" = -* || "$PROJECT" = *..* || ! -f "$PROJECT/index.html" ]]; then
+            echo "::error::\"$PROJECT\" is not a committed HyperFrames project (no index.html found)"
+            exit 1
+          fi
+
+      - name: Install the render browser
+        run: npx -y "hyperframes@$HYPERFRAMES_VERSION" browser ensure
+
+      - name: Render
+        run: |
+          set -o pipefail
+          start=$SECONDS
+          # RENDER_FLAGS is split into separate flags on purpose.
+          npx -y "hyperframes@$HYPERFRAMES_VERSION" render "$PROJECT" \
+            $RENDER_FLAGS --quality "$QUALITY" --output out/video.mp4 2>&1 | tee out/render.log
+          echo "RENDER_SECONDS=$((SECONDS - start))" >> "$GITHUB_ENV"
+
+      - name: Check the video file
+        run: |
+          test -s out/video.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries format=duration:stream=codec_name,width,height,avg_frame_rate \
+            -of default=noprint_wrappers=1 out/video.mp4 | tee out/ffprobe.txt
+          grep -q '^codec_name=' out/ffprobe.txt
+          awk -F= '$1 == "duration" && $2 > 0 { ok = 1 } END { exit !ok }' out/ffprobe.txt
+
+      - name: Review gates and metadata
+        if: ${{ !cancelled() }}
+        run: node scripts/generate-release-pack.mjs --project "$PROJECT" --video out/video.mp4 --out out/release-pack --quality "$QUALITY" --fps 30
+
+      - name: Upload the video
+        if: ${{ !cancelled() && hashFiles('out/video.mp4') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: rendered-video
+          path: out/video.mp4
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Add the render log to the pack
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p out/release-pack
+          if [ -f out/render.log ]; then cp out/render.log out/release-pack/; fi
+
+      - name: Upload the review pack
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: post-production-metadata
+          path: out/release-pack/
+          retention-days: 7
+          if-no-files-found: warn

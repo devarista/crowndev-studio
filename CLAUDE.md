@@ -6,7 +6,8 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 - Video work goes through the studio pipeline, run by the orchestrator (`/studio`).
 - One subagent at a time, in the order in `studio/pipeline.json`.
 - Run `node studio/studio.mjs next` before any stage. It says what is allowed. Use `status` to see history.
-- CEO gates (`approve`, `reject`, `unblock`, `cancel`) need the user's explicit confirmation. Never run them on your own initiative.
+- After the script is approved, always ask the user whether they will provide the voice-over audio or want the Speechify API. Record the answer with `studio.mjs voice own "<file>"` or `voice api`.
+- CEO gates (`approve`, `reject`, `unblock`, `cancel`) and `voice` need the user's explicit confirmation. Never run them on your own initiative.
 - Each job lives in `studio/jobs/<date>-<title>/`. Stage outputs go in the stage folders; reviewer verdicts go in `reviews/`.
 
 ## Do not touch directly
