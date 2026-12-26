@@ -2,6 +2,7 @@
 name: studio-motion-designer
 description: Builds the animatic and the final animation in code. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: opus
 skills:
   - studio-motion-designer
 ---

@@ -2,6 +2,7 @@
 name: studio-storyboard-artist
 description: Designs the storyboard, style guide and style frames. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: opus
 skills:
   - studio-storyboard-artist
 ---
