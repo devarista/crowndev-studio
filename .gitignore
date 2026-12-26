@@ -2,3 +2,11 @@ studio/jobs/
 studio/skills-inventory.md
 .env
 .windsurf/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Generated renders and tooling
+node_modules/
+out/
+*.log
