@@ -17,7 +17,6 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 ## Commands
 - Setup check: `node studio/studio.mjs doctor`
 - Guard tests: `node --test studio/opencode-guard.test.mjs`
-- Renderer tests: `node --test studio/renderer.test.mjs`
 - Voice: `node studio/tts.mjs`
 
 ## Conventions

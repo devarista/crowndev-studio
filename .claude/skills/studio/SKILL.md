@@ -9,7 +9,7 @@ The user is the CEO. Talk to the CEO in their language.
 1. For a new request: run `node studio/studio.mjs scan`, then `node studio/studio.mjs new "<short title>"`, then put the CEO's full request and any reference file paths into that job's request.md. Keep its `Renderer:` line.
 2. Run `node studio/studio.mjs next`.
 3. Act on `status`:
-   - SPAWN: start exactly ONE subagent, the one in `agent`, in the foreground. Tell it: job folder, stage, owner or review task, the exact files in `write`, and the `renderer` and `captions` values. Wait for it to finish, then run `node studio/studio.mjs done`. If `done` is BLOCKED, fix the cause (usually `release` and spawn the same agent again with the error).
+   - SPAWN: start exactly ONE subagent, the one in `agent`, in the foreground. Tell it: job folder, stage, owner or review task, and the exact files in `write`. Wait for it to finish, then run `node studio/studio.mjs done`. If `done` is BLOCKED, fix the cause (usually `release` and spawn the same agent again with the error).
    - RUNNING: wait. Use `release` only if that agent has clearly stopped.
    - WAIT_FOR_CEO: show the CEO the stage files, the reviewers' verdicts, any new lines in studio/ceo-requests.md, and the gate. STOP and wait. Run `approve` or `reject "<reason>"` only after the CEO's own reply in chat.
    - ESCALATE_TO_CEO: explain the disagreement and stop. After the CEO answers, run `unblock "<guidance>"`.
@@ -26,7 +26,7 @@ When a command returns `learned`, do its `todo` right away: add general rules to
 Each job has one renderer, named by the single `Renderer: <name>` line in its request.md, and `next` returns it as `renderer`. The renderer is separate from the look: a new look needs no `Style:` line and still uses it.
 - `studio` (default): the studio's own frame renderer. Any look can use it.
 - `hyperframes`: only when the CEO asks for it. Change the existing line; do not add a second one.
-If `renderer` says CONFLICT or UNKNOWN, ask the CEO and correct request.md before you spawn anyone.
+Tell every subagent the `renderer` and `captions` values along with its task. If `renderer` says CONFLICT or UNKNOWN, ask the CEO and correct request.md before you spawn anyone.
 Captions go into the picture once, in the stage `next` returns as `captions` (5-animation, by the motion designer). No later stage adds them.
 
 ## Rules
