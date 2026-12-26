@@ -2,29 +2,33 @@
 // node render.mjs                              -> ../animation.mp4
 // node render.mjs --stills 0,135,276 --out DIR -> PNG stills (also prints hashes)
 // node render.mjs --from 620 --to 700 --video X.mp4
+// node render.mjs --shard 2/8 --video X.mp4    -> silent part 2 of 8 (studio/cloud-runner.mjs joins the parts)
+// node render.mjs --page FILE.html --out X.png -> picture of a whole plain page, such as style frames
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
 import {spawn} from 'node:child_process';import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
-const SRC=path.dirname(fileURLToPath(import.meta.url));
-const VOICE=path.join(SRC,'../../2b-voice');
+const HERE=path.dirname(fileURLToPath(import.meta.url));
 const arg=(n,d)=>{const i=process.argv.indexOf('--'+n);return i<0?d:process.argv[i+1];};
-const FPS=30;
+const page=arg('page'),shard=arg('shard')?.split('/').map(Number);
+const SRC=page?path.dirname(path.resolve(page)):HERE;
+const VOICE=path.join(HERE,'../../2b-voice');
+const FPS=30,LINUX=process.platform==='linux';
 const stills=arg('stills')?.split(',').map(Number);
 const video=path.resolve(arg('video',path.join(SRC,'../animation.mp4')));
-const CHROME=process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME=process.env.CHROME||(LINUX?'google-chrome':'C:/Program Files/Google/Chrome/Application/chrome.exe');
 const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 
 const server=http.createServer((q,r)=>{
  const p=decodeURIComponent(new URL(q.url,'http://x').pathname);
- const file=p==='/voice.json'?path.join(VOICE,'voice.json'):path.join(SRC,p==='/'?'index.html':p);
+ const file=p==='/voice.json'?path.join(VOICE,'voice.json'):path.join(SRC,p==='/'?(page?path.basename(page):'index.html'):p);
  if(p!=='/voice.json'&&!path.resolve(file).startsWith(SRC)){r.writeHead(403).end();return;}
  fs.readFile(file,(e,b)=>{if(e){r.writeHead(404).end();return;}r.writeHead(200,{'content-type':MIME[path.extname(file)]||'application/octet-stream'}).end(b);});
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'animation-chrome-'));
-const chrome=spawn(CHROME,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,'--use-angle=d3d11','--ignore-gpu-blocklist',
+const chrome=spawn(CHROME,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,...(LINUX?['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']:['--use-angle=d3d11']),'--ignore-gpu-blocklist',
  '--force-device-scale-factor=1','--hide-scrollbars','--disable-background-networking','--enable-precise-memory-info','about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ws,send;const errors=[];
@@ -47,9 +51,19 @@ try{
  await send('Runtime.enable');await send('Page.enable');
  await send('Emulation.setDeviceMetricsOverride',{width:1080,height:1920,deviceScaleFactor:1,mobile:false});
  await send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});
+ if(page){
+  for(let i=0;i<300&&await evaluate('document.readyState')!=='complete';i++)await sleep(100);
+  await evaluate('document.fonts.ready.then(()=>true)');await sleep(1500);
+  const height=await evaluate('Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)');
+  const out=path.resolve(arg('out','page.png'));
+  fs.writeFileSync(out,Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:1080,height:Math.min(height,16000),scale:1}})).data,'base64'));
+  console.log('page '+out,'1080x'+height);
+ }else{
  for(let i=0;i<300;i++){if(await evaluate('window.ready===true').catch(()=>false))break;await sleep(100);if(errors.length)throw new Error(errors.join('\n'));}
  const info=await evaluate('window.init()');console.log('GPU:',info.gpu);
- const FRAMES=info.frames,from=Number(arg('from',0)),to=Number(arg('to',FRAMES-1));
+ const FRAMES=info.frames,cut=i=>Math.floor(i*FRAMES/shard[1]);
+ const from=shard?cut(shard[0]-1):Number(arg('from',0)),to=shard?cut(shard[0])-1:Number(arg('to',FRAMES-1));
+ if(to<from)throw new Error(`Nothing to render: frames ${from} to ${to} of ${FRAMES}`);
  const shot=async f=>{const err=await evaluate(`window.seek(${f})`);if(err)errors.push('GL error '+err+' at f'+f);
   return Buffer.from((await send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true})).data,'base64');};
 
@@ -61,8 +75,8 @@ try{
  }else{
   const full=from===0&&to===FRAMES-1,dur=(to-from+1)/FPS;
   const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-c:v','png','-i','-',
-   '-ss',String(from/FPS),'-i',path.join(VOICE,'voice.wav'),
-   '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709','-af','apad','-t',dur.toFixed(4),
+   ...(shard?[]:['-ss',String(from/FPS),'-i',path.join(VOICE,'voice.wav')]),
+   '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709',...(shard?[]:['-af','apad']),'-t',dur.toFixed(4),
    '-c:v','libx264','-crf','18','-preset','medium','-threads','4','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
    '-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',video],{stdio:['pipe','inherit','inherit']});
   const done=new Promise((ok,no)=>ff.on('close',c=>c?no(new Error('ffmpeg exit '+c)):ok()));
@@ -73,7 +87,9 @@ try{
    if((f-from)%200===0)console.log('f'+f,((Date.now()-t0)/1000).toFixed(0)+'s',JSON.stringify(await evaluate('window.memory()')));}
   ff.stdin.end();await done;
   console.log('memory first',JSON.stringify(first),'last',JSON.stringify(await evaluate('window.memory()')));
+  if(arg('report'))fs.writeFileSync(arg('report'),JSON.stringify({frames:FRAMES,from,to}));
   console.log((full?'full render ':'range ')+video,((Date.now()-t0)/1000).toFixed(0)+'s');
+ }
  }
  if(errors.length){console.log('PAGE ERRORS:\n'+[...new Set(errors)].slice(0,20).join('\n'));process.exitCode=1;}
 }finally{

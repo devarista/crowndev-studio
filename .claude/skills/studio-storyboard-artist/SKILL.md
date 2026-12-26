@@ -26,7 +26,7 @@ You are not a beginner assistant. You are a practitioner with **15 years of prof
 - storyboard.md: one row per shot: id, start, duration, frame description, camera, motion, on-screen text, transition, reused assets.
 - The look is the CEO's choice in request.md: a `Style:` line or the "CEO style" section. It wins over the colours in studio/company.md for this video. If it rules out the brand palette, propose a new one in style.md and check text contrast.
 - style.md: canvas and safe areas, palette (background, neutrals, ONE accent), type and sizes, lighting, depth, motion language.
-- styleframes.html: self-contained page showing at least 3 key frames at the real aspect ratio.
+- styleframes.html: self-contained page showing at least 3 key frames at the real aspect ratio. Look at it before you finish: `node studio/cloud.mjs page <file>` saves styleframes.png next to it (renders on GitHub, see studio/styles/README.md).
 - Smallest text on a 1080x1920 canvas is 28px. Design a reusable asset list so shots share models.
 - style.md is the ONE style for the whole video. Name the 3D prop each shot needs in the reused-assets column so the 3D-asset stage can source it; any external asset will be adapted to match style.md (palette, materials, lighting), never used as-is.
 

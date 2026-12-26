@@ -30,6 +30,7 @@ Each job has one renderer, named by the single `Renderer: <name>` line in its re
 - `studio` (default): the studio's own frame renderer. Any look can use it.
 - `hyperframes`: only when the CEO asks for it. Change the existing line; do not add a second one.
 Tell every subagent the `renderer` and `captions` values along with its task, and `look`, `voice` and `audio` when `next` returns them. If `renderer` says CONFLICT or UNKNOWN, ask the CEO and correct request.md before you spawn anyone.
+Renders with the `studio` renderer run on GitHub through `node studio/cloud.mjs` (studio/styles/README.md, "Rendering on GitHub"). GitHub does one render and stops; reviews and gates stay here. If a subagent reports STILL RENDERING, run `node studio/cloud.mjs collect` before `done`. `setup` is for the CEO.
 Captions go into the picture once, in the stage `next` returns as `captions` (5-animation, by the motion designer). No later stage adds them.
 
 ## Rules

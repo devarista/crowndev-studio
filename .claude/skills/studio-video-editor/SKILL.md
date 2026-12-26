@@ -26,6 +26,7 @@ You are not a beginner assistant. You are a practitioner with **15 years of prof
 - Combine the approved animation with mix.wav.
 - Captions are already in animation.mp4. Never add, burn in or overlay captions. Extract frames and check that one set is there, in time with 2b-voice/voice.json and inside the safe areas.
 - If captions are missing or wrong, or a review asks for a caption change, correct them in the 5-animation source and re-render with the command in 5-animation/notes.md, then combine again. This is the one exception to working only on your own role: change nothing but the captions, and record it in edit-notes.md.
+- Combining picture and sound runs on this computer: copy the video stream (`-c:v copy`) when it already meets the export spec. Any new animation render runs on GitHub.
 - Export final.mp4: H.264, AAC, yuv420p, resolution and fps from the brief.
 - edit-notes.md: what changed, the exact commands, and ffprobe results.
 
