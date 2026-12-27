@@ -1,13 +1,13 @@
 # OSI Series, Episode 1: Trailer
 
 Renderer: studio
-Style: flat-industrial-2d
+Style: isometric-dive
 
 ## CEO request
 - Make the trailer for a 9-episode series about the OSI model: trailer, Layers 1 to 7, closing. Plan it as a continuous series.
 - About 60 seconds, English, 1080x1920, 30 fps.
 - Sound effects and voice only, no music.
-- No 3D in this series.
+- No 3D in this series, except that the trailer tries isometric-dive (CEO: "Try isometric-dive").
 - The series message is "Pizza?".
 
 ## Series brief

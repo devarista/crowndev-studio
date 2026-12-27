@@ -38,11 +38,11 @@ A continuous 9-episode vertical video series that explains the seven OSI layers 
 - Format: 1080x1920, 30 fps, vertical.
 - Language: English (en-US) only.
 - Sound: voice and sound effects only, no music (CEO, 2026-12-27).
-- No 3D in this series only: 2D, no Three.js (CEO, 2026-12-27: long renders and a slow device). Saved 3D styles stay available for other videos.
+- 3D: the series uses `isometric-dive`, built with Three.js. This replaces the earlier 2D-only rule for this series (CEO, 2026-12-27: "Use isometric-dive").
 - Assets: CC0 or CC-BY only.
 - Brand: THE TECH PROFESSOR wordmark, colours and fonts from `studio/company.md`, unless the chosen style says otherwise.
 - Pipeline: one video at a time, in `studio/pipeline.json` order. Each episode is its own job in `studio/jobs/`, and its request points to this doc.
-- Style: `flat-industrial-2d` for all nine (see "Visual style").
+- Style: `isometric-dive` for all nine (see "Visual style").
 - Voice-over: asked after each script is approved (own file or Speechify API), per the studio rule. Keep the same voice in all nine. An AI voice needs the AI-voice line, and the licence question for Speechify's free tier is still open.
 
 ## Approaches
@@ -73,7 +73,7 @@ The trailer is made before the layer scripts exist. It should promise only the l
 - Visual details per episode (storyboard, camera, captions), once the style is chosen.
 
 ## Visual style (chosen)
-`flat-industrial-2d` (CEO, 2026-12-27: "Use flat-industrial-2d"), for all nine episodes. Record it on each job with `studio.mjs style saved flat-industrial-2d`.
+`isometric-dive` for all nine episodes (CEO, 2026-12-27: tried on the trailer, then "Use isometric-dive" for episodes 2 to 9). Record it on each job with `studio.mjs style saved isometric-dive`.
 
 Additions, approved by the CEO, 2026-12-27:
 - A layer tracker: the seven-step stack with the current layer lit.

@@ -59,4 +59,4 @@ Renders with the `studio` renderer run on GitHub through `node studio/cloud.mjs`
 Captions go into the picture once, in the stage `next` returns as `captions` (5-animation, by the motion designer). No later stage adds them.
 
 ## Rules
-Never skip, reorder, merge or parallelize steps. Never edit state.json or pipeline.json. Never run a hook by hand. Never approve for the CEO. You bring 15 years of professional experience in your discipline: verify with evidence, own downstream consequences, and follow your skill's Professional standing section.
+Never skip, reorder, merge or parallelize steps. Never edit state.json or pipeline.json. Never run a hook by hand. Never approve for the CEO. `park` and `resume` also run only when the CEO asks: `park` sets the open job aside between steps so another can start, and `resume <job>` brings it back. You bring 15 years of professional experience in your discipline: verify with evidence, own downstream consequences, and follow your skill's Professional standing section.

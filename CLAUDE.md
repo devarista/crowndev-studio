@@ -8,7 +8,7 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 - Run `node studio/studio.mjs next` before any stage. It says what is allowed. Use `status` to see history.
 - After the script is approved, always ask the user whether they will provide the voice-over audio or want the Speechify API. Record the answer with `studio.mjs voice own "<file>"` or `voice api`.
 - Before the storyboard, ask the user which style the video should have, a saved one or a new one, unless they already said so for this video. Record it with `studio.mjs style saved <name>` or `style new "<description>"`.
-- CEO gates (`approve`, `reject`, `unblock`, `cancel`), `voice` and `style` need the user's explicit confirmation. Never run them on your own initiative.
+- CEO gates (`approve`, `reject`, `unblock`, `cancel`), `park`, `resume`, `voice` and `style` need the user's explicit confirmation. Never run them on your own initiative.
 - Each job lives in `studio/jobs/<date>-<title>/`. Stage outputs go in the stage folders; reviewer verdicts go in `reviews/`.
 
 ## Do not touch directly

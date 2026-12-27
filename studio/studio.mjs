@@ -24,6 +24,8 @@ const commands = {
   unblock: () => s.unblock(root, a.join(" ")),
   release: () => s.release(root),
   cancel: () => s.cancel(root),
+  park: () => s.park(root),
+  resume: () => s.resume(root, a[0]),
   scan: () => ({ skillsFound: s.scan(root), file: "studio/skills-inventory.md" }),
   doctor: () => ({ node: process.version + " (need 22.19+)", ffmpeg: has("ffmpeg -version"), ffprobe: has("ffprobe -version") }),
 };

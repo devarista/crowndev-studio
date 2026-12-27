@@ -76,6 +76,7 @@ A REVISE verdict or a CEO rejection sends the stage back to its owner, and every
 | `style saved <name>` / `style new "<description>"` | Your answer on the look of the video |
 | `unblock "<guidance>"` | Continue after an escalation |
 | `release` / `cancel` | Free a stuck step / cancel the job |
+| `park` / `resume [job]` | Set the open job aside to start another / bring it back at the same step |
 | `scan` | List global skills into `studio/skills-inventory.md` |
 | `doctor` | Check Node and FFmpeg |
 

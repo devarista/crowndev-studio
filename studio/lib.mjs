@@ -43,12 +43,49 @@ export function current(root) {
 }
 function save(job) { writeJson(path.join(job.dir, "state.json"), job.state); }
 function log(job, msg) { job.state.history.push(`${new Date().toISOString()} ${msg}`); }
-function need(root) { const j = current(root); if (!j) throw new Error('No job yet. Run: new "<title>"'); return j; }
+const parkedJobs = (root) => {
+  const dir = path.join(studio(root), "jobs");
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((id) => {
+    const p = path.join(dir, id, "state.json");
+    return fs.existsSync(p) && readJson(p).parked;
+  }).sort() : [];
+};
+function need(root) {
+  const j = current(root);
+  if (j) return j;
+  const parked = parkedJobs(root);
+  throw new Error(parked.length ? `No open job. Parked: ${parked.join(", ")} (resume <job>), or run: new "<title>"` : 'No job yet. Run: new "<title>"');
+}
+const isOpen = (root, job) => Boolean(job) && !job.state.cancelled && job.state.step < steps(root).length;
+
+// Sets the open job aside, with its place in the pipeline kept, so another job can run.
+export function park(root) {
+  const job = current(root);
+  if (!isOpen(root, job)) throw new Error("There is no open job to park.");
+  if (job.state.inflight) throw new Error(`${job.state.inflight.agent} is running. Let it finish and run: done (or release if it stopped).`);
+  job.state.parked = true; log(job, "parked"); save(job);
+  fs.rmSync(path.join(studio(root), "jobs", ".current"));
+  return { status: "PARKED", job: job.id };
+}
+
+export function resume(root, id) {
+  const active = current(root);
+  if (isOpen(root, active)) throw new Error(`Job ${active.id} is still open. Finish it, park it or cancel it first.`);
+  const parked = parkedJobs(root);
+  if (!parked.length) throw new Error("No parked job.");
+  if (!id && parked.length > 1) throw new Error(`Several jobs are parked: ${parked.join(", ")}. Run: resume <job>`);
+  const pick = id || parked[0];
+  if (!parked.includes(pick)) throw new Error(`Job ${pick} is not parked. Parked: ${parked.join(", ")}`);
+  const dir = jobDir(root, pick), job = { id: pick, dir, state: readJson(path.join(dir, "state.json")) };
+  delete job.state.parked; log(job, "resumed"); save(job);
+  fs.writeFileSync(path.join(studio(root), "jobs", ".current"), pick);
+  return next(root);
+}
 
 export function newJob(root, title, request = "") {
   const active = current(root);
   if (active && active.state.step < steps(root).length && !active.state.cancelled)
-    throw new Error(`Job ${active.id} is still open. Finish it or run: cancel`);
+    throw new Error(`Job ${active.id} is still open. Finish it or run: park or cancel`);
   const id = `${new Date().toISOString().slice(0, 10)}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "job"}`;
   const dir = jobDir(root, id);
   if (fs.existsSync(dir)) throw new Error(`Job ${id} already exists`);
