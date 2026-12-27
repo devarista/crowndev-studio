@@ -14,3 +14,4 @@
   - Rules: amber is the sole emphasis color (numbers, keywords, ■ bullet, CTA); ice-cyan is the default light content, including positive/info words; never amber on ice-cyan or vice versa (both sit on navy only); red/green are not brand colors (red only as a functional in-scene error color)
 - Fonts: Inter (headings/body) + Caveat (handwriting captions/annotations only); both OFL, free for commercial use
 - Logo file: none — text wordmark above (spec only)
+- Script voice (CEO, 2026-12-27, every video): talk to a 9th grade student so a lot of people understand. Short everyday words and short sentences, like telling a friend. No lecture tone. A technical word stays only if the video needs it, and gets a plain explanation or a comparison from daily life. Facts must still be correct.
