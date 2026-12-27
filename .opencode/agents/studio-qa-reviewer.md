@@ -1,7 +1,7 @@
 ---
 description: Qa reviewer / broadcast qc specialist. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/muse-ember-1.1
+model: opencode-go/muse-ember-1.1#max
 permission:
   read:
     ".env": deny

@@ -1,7 +1,7 @@
 ---
 description: Sources licence-clean CC0/CC-BY 3D assets for the storyboard. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/hy4-flash
+model: opencode-go/hy4-flash#high
 permission:
   read:
     ".env": deny
