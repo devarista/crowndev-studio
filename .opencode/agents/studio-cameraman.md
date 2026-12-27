@@ -1,7 +1,7 @@
 ---
 description: Professional virtual cameraman for 9:16 explainers. Plans motivated camera moves. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/hy4-flash
+model: opencode-go/hy4-flash#high
 permission:
   read:
     ".env": deny
