@@ -1,0 +1,119 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  src: url("../fonts/Inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  src: url("../fonts/Inter-800.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: #F4F0EB; }
+#composition {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  color: #1A1D46;
+  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(circle, #3B3B5E12 1px, transparent 1.4px) 0 0 / 23px 19px,
+    #F4F0EB;
+}
+.rose-tear {
+  position: absolute;
+  top: 415px;
+  left: 0;
+  width: 1080px;
+  height: 874px;
+  background: #D5B0B0;
+  opacity: .20;
+  clip-path: polygon(0 13%, 15% 12%, 26% 16%, 44% 11%, 61% 15%, 78% 9%, 100% 5%, 100% 87%, 85% 90%, 74% 88%, 57% 94%, 44% 92%, 20% 98%, 0 96%);
+}
+header { position: absolute; top: 222px; left: 96px; width: 840px; }
+.deskline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px solid #1A1D46;
+  padding-bottom: 14px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .045em;
+}
+#demo { color: #3B3B5E; letter-spacing: 0; }
+h1 {
+  margin: 24px 0 16px;
+  font: 700 100px/.94 Georgia, 'Liberation Serif', serif;
+  letter-spacing: -.05em;
+  white-space: pre-line;
+}
+header p { margin: 0; color: #3B3B5E; font-size: 35px; font-weight: 700; }
+#depth { position: absolute; inset: 0; }
+.paper { position: absolute; inset: auto; margin: 0; overflow: hidden; will-change: transform, opacity; }
+.map { background: #EADBD8; }
+.map img, .folds, #route { position: absolute; display: block; inset: 0; width: 100%; height: 100%; }
+.folds {
+  opacity: .46;
+  background: linear-gradient(90deg, transparent 32.6%, #3B3B5E55 33.2%, #FBF9F6A0 33.45%, transparent 34.2%, transparent 66.1%, #3B3B5E55 66.6%, #FBF9F6A0 67%, transparent 67.6%);
+}
+#route .map-label {
+  font: 800 29px Inter, sans-serif;
+  letter-spacing: .025em;
+  fill: #1A1D46;
+  paint-order: stroke;
+  stroke: #F4F0EB;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+.landmark { background: #D5B0B0; }
+.landmark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.landmark figcaption {
+  position: absolute;
+  right: 31px;
+  bottom: 24px;
+  padding: 7px 14px;
+  background: #1A1D46;
+  color: #F4F0EB;
+  font-size: 28px;
+  font-weight: 800;
+}
+.date-card {
+  padding: 24px 40px;
+  background: #FBF9F6;
+  border-left: 13px solid #D5B0B0;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+.date-card strong {
+  display: block;
+  margin-top: 4px;
+  font: 700 72px/.88 Georgia, 'Liberation Serif', serif;
+  letter-spacing: -.04em;
+}
+.date-card::after {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 27px;
+  right: 22px;
+  top: 21px;
+  transform: rotate(-9deg);
+  background: #D5B0B0;
+  opacity: .55;
+  clip-path: polygon(2% 4%, 98% 0, 96% 18%, 100% 43%, 97% 97%, 0 100%, 2% 75%, 0 48%);
+}
+.note {
+  position: absolute;
+  top: 1261px;
+  left: 96px;
+  width: 840px;
+  margin: 0;
+  color: #1A1D46;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.16;
+}

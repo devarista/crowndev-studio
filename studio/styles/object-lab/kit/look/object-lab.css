@@ -1,0 +1,67 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  src: url("../fonts/Inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  src: url("../fonts/Inter-800.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: #F4F0EB; }
+#composition {
+  width: 1080px;
+  height: 1920px;
+  position: relative;
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+  color: #1A1D46;
+}
+#picture, #callouts { position: absolute; inset: 0; display: block; }
+.grid {
+  position: absolute;
+  inset: 496px 144px 607px 90px;
+  border: 1px solid #D9CFCB;
+  background: radial-gradient(circle, #D9CFCB 1.25px, transparent 1.5px) 0 0 / 27px 27px;
+  opacity: .48;
+}
+header { position: absolute; left: 96px; top: 220px; width: 840px; }
+.index {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #1A1D46;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: .065em;
+}
+.reference { color: #3B3B5E; letter-spacing: 0; }
+h1 { margin: 26px 0 4px; font-size: 90px; line-height: 1; letter-spacing: -.06em; font-weight: 800; }
+p { margin: 0; font-size: 36px; line-height: 1.16; font-weight: 700; color: #3B3B5E; }
+.status {
+  position: absolute;
+  left: 96px;
+  top: 1288px;
+  padding-top: 3px;
+  width: 840px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-top: 2px solid #D9CFCB;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: .035em;
+}
+.status-mark { width: 16px; height: 16px; border: 2px solid #1A1D46; background: #D5B0B0; }
+.leader { fill: none; stroke: #3B3B5E; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.anchor { fill: #F4F0EB; stroke: #1A1D46; stroke-width: 2.5; }
+.label-index { fill: #3B3B5E; font-size: 28px; font-weight: 800; }
+.label-name { fill: #1A1D46; font-size: 34px; font-weight: 800; }
+.label-note { fill: #3B3B5E; font-size: 28px; font-weight: 700; }
+.focused .leader { stroke: #1A1D46; stroke-width: 4; }
+.focused .anchor { fill: #D5B0B0; }
+.focused .label-index { fill: #1A1D46; }

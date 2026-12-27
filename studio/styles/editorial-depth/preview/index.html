@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Depth — style preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1A1D46; color: #F4F0EB; font-family: system-ui, sans-serif; }
+    main { max-width: 1520px; margin: auto; padding: clamp(24px, 5vw, 72px); }
+    header { border-top: 4px solid #D5B0B0; padding-top: 20px; }
+    header p, figcaption small { color: #EBD6D5; }
+    header p:first-child { margin-top: 0; font-size: .8rem; font-weight: 800; letter-spacing: .13em; }
+    h1 { margin: 8px 0 0; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; letter-spacing: -.06em; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 30px 0 20px; }
+    figure { margin: 0; }
+    .still { aspect-ratio: 9 / 16; background-image: url("sheet.png"); background-size: 400% 100%; }
+    .news { background-position: 0 0; }
+    .coding { background-position: 33.333333% 0; }
+    .before { background-position: 66.666667% 0; }
+    .after { background-position: 100% 0; }
+    figcaption { padding-top: 10px; font-weight: 750; }
+    figcaption small { display: block; padding-top: 3px; font-weight: 500; }
+    a { color: #EBD6D5; text-underline-offset: .2em; }
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } }
+    @media (max-width: 470px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>CROWN STUDIO / SAVED STYLE</p>
+      <h1>Editorial Depth</h1>
+      <p>Three layouts, one palette. <a href="./editorial-depth-15s-silent.mp4">Watch the 15-second silent motion reference</a>.</p>
+    </header>
+    <div class="grid">
+      <figure>
+        <div class="still news" role="img" aria-label="A cream news frame with a shuttle route drawn on a market map"></div>
+        <figcaption>01 / General news <small>Headline, bounded illustration, context</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still coding" role="img" aria-label="A navy coding frame with the loading attribute highlighted in rose"></div>
+        <figcaption>02 / Coding news <small>Front-facing code, one selected line</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still before" role="img" aria-label="A rain garden cross-section showing the basin before the water paths appear"></div>
+        <figcaption>03 / Explainer <small>Before the reveal</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still after" role="img" aria-label="The same rain garden cross-section with arrows showing water moving into the soil"></div>
+        <figcaption>04 / Explainer <small>Same view, next step</small></figcaption>
+      </figure>
+    </div>
+    <a href="./sheet.png">Open the still sheet</a>
+  </main>
+</body>
+</html>

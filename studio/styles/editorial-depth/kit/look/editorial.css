@@ -1,0 +1,149 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  src: url("../fonts/Inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  src: url("../fonts/Inter-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 800;
+  src: url("../fonts/JetBrainsMono.ttf") format("truetype");
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body, #composition, #picture, #editorial, .sheet { width: 1080px; height: 1920px; }
+html, body { margin: 0; overflow: hidden; background: #F4F0EB; }
+#composition { position: relative; font-family: Inter, sans-serif; }
+#picture, #editorial, .sheet { position: absolute; inset: 0; }
+.sheet { color: var(--text); }
+.block { position: absolute; margin: 0; }
+.line { display: block; }
+
+.eyebrow {
+  position: absolute;
+  top: 220px;
+  left: 96px;
+  width: 840px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .045em;
+}
+.masthead::before {
+  content: "";
+  display: inline-block;
+  vertical-align: .12em;
+  width: 15px;
+  height: 15px;
+  margin-right: 14px;
+  background: var(--accent);
+  border: 2px solid var(--text);
+}
+.demo { color: var(--subtext); font-weight: 700; letter-spacing: 0; }
+.headline { letter-spacing: -.035em; }
+.desk {
+  position: absolute;
+  left: 96px;
+  top: 493px;
+  font-size: 28px;
+  line-height: 37px;
+  font-weight: 800;
+  letter-spacing: .075em;
+  border-top: 3px solid var(--text);
+}
+
+.image, .code-window {
+  overflow: hidden;
+  background: var(--panel);
+  border: 3px solid var(--text);
+  border-radius: 14px;
+}
+.image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.image-missing { display: grid; height: 100%; place-items: center; font-size: 36px; font-weight: 700; }
+.code-window { position: absolute; left: 96px; top: 540px; width: 840px; height: 460px; }
+.code-bar {
+  height: 79px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 3px solid var(--rule);
+}
+.window-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.file { font: 700 31px var(--code-font); }
+.selection-label {
+  margin-left: auto;
+  padding: 4px 8px;
+  color: var(--accentText);
+  background: var(--accent);
+  font-size: 28px;
+  font-weight: 800;
+}
+.code-row { display: flex; gap: 24px; padding: 0 23px; }
+.line-number { color: var(--subtext); font: 700 28px/51px var(--code-font); }
+.code-row code { font: inherit; font-family: var(--code-font); white-space: pre; }
+.code-row.selected {
+  background: var(--accent);
+  color: var(--accentText);
+  box-shadow: inset 7px 0 var(--accentText);
+}
+.code-row.selected .line-number { color: inherit; }
+.steps { padding: 0; list-style: none; }
+.step {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-top: 2px solid var(--rule);
+}
+.step-number {
+  min-width: 50px;
+  background: var(--accent);
+  color: var(--accentText);
+  text-align: center;
+  font-weight: 800;
+}
+.source { color: var(--subtext); }
+.progress {
+  position: absolute;
+  top: 1529px;
+  left: 96px;
+  width: 840px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: .8;
+}
+.progress-number { font: 700 28px var(--code-font); }
+.progress-rail { display: flex; flex: 1; gap: 10px; }
+.progress-rail i { flex: 1; height: 3px; background: var(--rule); }
+.progress-rail .current { height: 6px; background: var(--text); }
+
+#caption {
+  position: absolute;
+  inset: 1326px auto auto 96px;
+  width: 840px;
+  min-height: 68px;
+  max-height: 174px;
+  padding: 8px 18px;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 800;
+  color: #1A1D46;
+  background: #FBF9F6;
+  border: 3px solid #1A1D46;
+}
+#caption span { padding: 0 4px; overflow-wrap: anywhere; }
+#caption .spoken { background: #D5B0B0; }
