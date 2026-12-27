@@ -2,7 +2,7 @@
 name: studio-producer
 description: Turns the CEO request into a brief, and closes delivery. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
-model: opus
+model: sonnet
 skills:
   - studio-producer
 ---
