@@ -10,3 +10,7 @@ studio/skills-inventory.md
 node_modules/
 out/
 *.log
+
+# Style records kept on this computer: CEO notes word for word, and code of past videos
+studio/styles/*/history.md
+studio/styles/*/examples/

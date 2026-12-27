@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>flat-industrial-2d</title>
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(/fonts/Inter-700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:800;src:url(/fonts/Inter-800.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;src:url(/fonts/Caveat-700.woff2) format('woff2')}
+html,body{margin:0;background:#1A1D46;width:1080px;height:1920px;overflow:hidden}
+#pic,#cap,#grainL,#grainD{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+/* its own layer: Chrome then smooths text in grey, without colour fringes */
+#pic{will-change:transform}
+</style>
+<svg id="pic" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<canvas id="grainL" width="1080" height="1920"></canvas>
+<canvas id="grainD" width="1080" height="1920"></canvas>
+<svg id="cap" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module" src="/main.js"></script>
