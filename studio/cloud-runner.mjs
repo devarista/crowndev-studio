@@ -61,7 +61,7 @@ function joinVideo(all, files, draft) {
   }
   if (at !== total) throw new Error("The last part is incomplete.");
   unpackFiles(files.filter((f) => f.name === "2b-voice/voice.wav"), work);
-  fs.writeFileSync(path.join(dir, "list.txt"), all.map((_, i) => `file '${i}/part.mp4'`).join("\n"));
+  fs.writeFileSync(path.join(dir, "list.txt"), reports.map((r, i) => `file '${i}/part.mp4'\nduration ${((r.to - r.from + 1) / 30).toFixed(6)}`).join("\n"));
   const video = path.join(dir, "video.mp4");
   run("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", path.join(dir, "list.txt"), "-i", path.join(work, "2b-voice/voice.wav"),
     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-t", (total / 30).toFixed(4), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", video]);

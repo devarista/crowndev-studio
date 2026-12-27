@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 680">
+  <defs>
+    <pattern id="street-hatch" width="13" height="13" patternUnits="userSpaceOnUse">
+      <path d="m-2 2 4-4m-4 17L15-2M11 15l4-4" stroke="#3B3B5E" opacity=".24" stroke-width="2"/>
+    </pattern>
+    <pattern id="paper-grain" width="39" height="43" patternUnits="userSpaceOnUse">
+      <path d="M3 3h2v2H3zm24 10h2v2h-2zm-9 16h1v2h-1zm18 8h2v1h-2z" fill="#3B3B5E" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="680" fill="#EADBD8"/>
+  <path d="M0 0h372v193H0zm586 355h254v325H586z" fill="#EBD6D5"/>
+  <path d="M31 42h132v95H34zm159 0h147v95H190zm-158 192h151v97H29zm206 1h102v96H239zm-202 335h168v77H36zm460-517h105v132H494zm142-1h168v135H638zm-23 408h191v156H615z" fill="url(#street-hatch)"/>
+  <path d="M274 237h216v133H274z" fill="#D5B0B0" stroke="#3B3B5E" stroke-width="3"/>
+  <path d="M288 251h188v105H288z" fill="none" stroke="#F4F0EB" stroke-width="5"/>
+  <g fill="#F4F0EB" stroke="#3B3B5E" stroke-opacity=".55" stroke-width="3">
+    <path d="M-20 164h868v27H-20z"/>
+    <path d="M-20 363h868v37H-20z"/>
+    <path d="M-20 483h262v36H-20z"/>
+    <path d="M199 401h44v300h-44z"/>
+    <path d="M373-20h33v238h-33z"/>
+    <path d="M520-20h44v721h-44z"/>
+    <path d="M-20-17h83L854 551v42z"/>
+  </g>
+  <g fill="none" stroke="#3B3B5E" stroke-width="2" opacity=".55">
+    <path d="M18 81h120m-83 20h83m70-28h111m-105 26h80m-66 170h27m-46 32h46M60 621h110m430-481h192m-184 491h184"/>
+    <path d="M328 270h102m-106 56h118m-111-42v27m101-27v27"/>
+  </g>
+  <g transform="translate(734 256)" fill="none" stroke="#1A1D46" stroke-width="3">
+    <circle r="29"/><path d="M0-29v58M-29 0h58M0-22l-8 17L0-8l8 3z" fill="#1A1D46"/>
+  </g>
+  <rect width="840" height="680" fill="url(#paper-grain)"/>
+</svg>

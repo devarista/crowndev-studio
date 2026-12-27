@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutout Desk — Studio kit</title>
+  <link rel="stylesheet" href="./look/cutout-desk.css">
+</head>
+<body>
+  <main id="composition">
+    <div class="rose-tear" aria-hidden="true"></div>
+    <header>
+      <div class="deskline"><span id="label"></span><span id="demo">ILLUSTRATIVE DEMO</span></div>
+      <h1 id="headline"></h1>
+      <p id="subtitle"></p>
+    </header>
+    <canvas id="depth" width="1080" height="1920" aria-hidden="true"></canvas>
+    <section id="map" class="paper map" aria-label="Neighborhood map">
+      <img id="map-image" width="840" height="680">
+      <div class="folds" aria-hidden="true"></div>
+      <svg id="route" viewBox="0 0 840 680" aria-hidden="true"></svg>
+    </section>
+    <figure id="landmark" class="paper landmark">
+      <img id="landmark-image" width="520" height="385">
+      <figcaption id="landmark-label"></figcaption>
+    </figure>
+    <aside id="date-card" class="paper date-card">
+      <div id="date-label"></div>
+      <strong id="date"></strong>
+    </aside>
+    <p id="note" class="note"></p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
