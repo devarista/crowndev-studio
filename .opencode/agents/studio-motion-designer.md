@@ -1,7 +1,7 @@
 ---
 description: Builds the animatic and the final animation in code. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash#low
 permission:
   read:
     ".env": deny

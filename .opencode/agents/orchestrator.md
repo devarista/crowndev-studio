@@ -1,7 +1,7 @@
 ---
 description: Studio orchestrator. Runs the pipeline with one subagent at a time.
 mode: primary
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash#low
 permission:
   read:
     ".env": deny

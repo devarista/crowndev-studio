@@ -1,7 +1,7 @@
 ---
 description: Writes the concept and the timed script. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#max
+model: opencode-go/deepseek-v4.1-flash#low
 permission:
   read:
     ".env": deny
