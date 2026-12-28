@@ -9,6 +9,7 @@ Saved looks the CEO can ask for by name, for any topic. Example: "make a video a
 | [editorial-depth](editorial-depth/STYLE.md) | Editorial cards, code windows and illustrated explainers in cream, rose and navy, with shallow Three.js depth |
 | [object-lab](object-lab/STYLE.md) | Matte Three.js exploded views with a cream backdrop, sharp part labels and rose highlights |
 | [cutout-desk](cutout-desk/STYLE.md) | Torn-paper maps, halftone cutouts and dated clippings for news, history and culture |
+| [landscape-cutaway](landscape-cutaway/STYLE.md) | 3D explainer dioramas: terrain cross-sections with a traced leak path and day-to-night spillway, plus toy machine stages (cutter, drum, screw) in extreme close-up |
 
 A job uses a style when its request.md has the line `Style: <name>`.
 A style holds the look only. Words, icons, props and story come from each new topic.
