@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Invert — style preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1A1D46; color: #F4F0EB; font-family: system-ui, sans-serif; }
+    main { max-width: 1720px; margin: auto; padding: clamp(24px, 5vw, 72px); }
+    header { border-top: 4px solid #D5B0B0; padding-top: 20px; }
+    header p, figcaption small { color: #EBD6D5; }
+    header p:first-child { margin-top: 0; font-size: .8rem; font-weight: 800; letter-spacing: .13em; }
+    h1 { margin: 8px 0 0; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; letter-spacing: -.06em; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 30px 0 20px; }
+    figure { margin: 0; }
+    .still { aspect-ratio: 9 / 16; background-image: url("sheet.png"); background-size: 500% 100%; }
+    .ledger { background-position: 0 0; }
+    .mailroom { background-position: 25% 0; }
+    .vault { background-position: 50% 0; }
+    .tiers { background-position: 75% 0; }
+    .close { background-position: 100% 0; }
+    figcaption { padding-top: 10px; font-weight: 750; font-size: .92rem; }
+    figcaption small { display: block; padding-top: 3px; font-weight: 500; }
+    a { color: #EBD6D5; text-underline-offset: .2em; }
+    @media (max-width: 1050px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; } }
+    @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 430px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>CROWN STUDIO / SAVED STYLE</p>
+      <h1>Paper Invert</h1>
+      <p>Alternating cream and navy step cards with typed headlines and iris wipes. <a href="./paper-invert-30s-silent.mp4">Watch the 30-second silent motion reference</a>.</p>
+    </header>
+    <div class="grid">
+      <figure>
+        <div class="still ledger" role="img" aria-label="A cream step card with a headline, counted figure in a selection box and rising bars"></div>
+        <figcaption>01 / Light step <small>Typed headline, counted figure, bars</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still mailroom" role="img" aria-label="A navy step card with the count in motion and bars rising"></div>
+        <figcaption>02 / Dark step <small>Iris invert, count in motion</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still vault" role="img" aria-label="A cream card with an infinity glyph in a selection box"></div>
+        <figcaption>03 / Glyph step <small>Symbol figure instead of a count</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still tiers" role="img" aria-label="A navy card with two plan panels and a selection box around the second"></div>
+        <figcaption>04 / Tiers <small>Two plans count, selection box picks one</small></figcaption>
+      </figure>
+      <figure>
+        <div class="still close" role="img" aria-label="A cream closing card with a serif lead-in and a giant selected word"></div>
+        <figcaption>05 / Close <small>Serif lead-in, giant selected word</small></figcaption>
+      </figure>
+    </div>
+    <a href="./sheet.png">Open the still sheet</a>
+  </main>
+</body>
+</html>

@@ -10,6 +10,8 @@ Saved looks the CEO can ask for by name, for any topic. Example: "make a video a
 | [object-lab](object-lab/STYLE.md) | Matte Three.js exploded views with a cream backdrop, sharp part labels and rose highlights |
 | [cutout-desk](cutout-desk/STYLE.md) | Torn-paper maps, halftone cutouts and dated clippings for news, history and culture |
 | [landscape-cutaway](landscape-cutaway/STYLE.md) | 3D explainer dioramas: terrain cross-sections with a traced leak path and day-to-night spillway, plus toy machine stages (cutter, drum, screw) in extreme close-up |
+| [neon-blueprint](neon-blueprint/STYLE.md) | Dark navy blueprint with faint grid, kinetic word-by-word headlines, typing browser/code cards and rose-vs-cream comparisons |
+| [paper-invert](paper-invert/STYLE.md) | Alternating cream/navy step cards with counting figures, bar charts, selection boxes and a circle-wipe invert |
 
 A job uses a style when its request.md has the line `Style: <name>`.
 A style holds the look only. Words, icons, props and story come from each new topic.
