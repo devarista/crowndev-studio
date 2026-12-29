@@ -12,6 +12,12 @@
   - 30% Ice-cyan: primary text #E8F6FA, muted text #9FC6D4, mid ice-cyan #67E8F9
   - 10% Amber: accent #FBBF24, deep amber #F59E0B (large display words only)
   - Rules: amber is the sole emphasis color (numbers, keywords, ■ bullet, CTA); ice-cyan is the default light content, including positive/info words; never amber on ice-cyan or vice versa (both sit on navy only); red/green are not brand colors (red only as a functional in-scene error color)
+- Crown Studio palette (CEO, 2026-12-29; colorhunt.co/palette/f4f0ebd5b0b03b3b5e1a1d46 — the studio's 2D palette, already the default of the saved styles):
+  - Cream #F4F0EB — canvas and light background; text on navy or slate
+  - Rose #D5B0B0 — the one accent (selection, highlights, current step)
+  - Slate #3B3B5E — secondary panels, bars, side bodies
+  - Navy #1A1D46 — dark canvas, ink and outlines
+  - Rules: these four hues, plus only the tints documented in the saved style guides; no new hues; pair rose with a non-colour cue (letter, border, handle)
 - Fonts: Inter (headings/body) + Caveat (handwriting captions/annotations only); both OFL, free for commercial use
 - Logo file: none — text wordmark above (spec only)
 - Script voice (CEO, 2026-12-27, every video): talk to a 9th grade student so a lot of people understand. Short everyday words and short sentences, like telling a friend. No lecture tone. A technical word stays only if the video needs it, and gets a plain explanation or a comparison from daily life. Facts must still be correct.
