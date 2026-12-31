@@ -4,6 +4,72 @@ An AI video studio for short vertical videos (9:16, 1080x1920, 30 fps). You are 
 
 It runs inside [Claude Code](https://claude.com/claude-code) or opencode. The studio's own code is a small Node state machine that decides which agent may run next.
 
+## Sample work
+
+Finished videos made by the studio. The stills are frames taken from the finished files; the job folders themselves are local-only and not in git.
+
+<table>
+<tr>
+<td><img src="docs/samples/linux-7-4-rust-binder.jpg" width="200" alt="Linux 7.4 and Rust Binder"></td>
+<td><img src="docs/samples/postgres-vs-redis.jpg" width="200" alt="Postgres vs Redis"></td>
+<td><img src="docs/samples/browser-ram-one-tab.jpg" width="200" alt="Can One Tab Really Eat 4GB of RAM?"></td>
+<td><img src="docs/samples/document-vs-relational-database.jpg" width="200" alt="Document vs Relational Database"></td>
+</tr>
+<tr>
+<td>Linux 7.4 and Rust Binder<br>58s</td>
+<td>Postgres vs Redis<br>62s</td>
+<td>Can One Tab Really Eat 4GB of RAM?<br>56s</td>
+<td>Document vs Relational Database<br>72s</td>
+</tr>
+<tr>
+<td><img src="docs/samples/osi-01-trailer.jpg" width="200" alt="OSI Episode 1 trailer"></td>
+<td><img src="docs/samples/osi-02-physical.jpg" width="200" alt="OSI Episode 2: The Physical Layer"></td>
+<td><img src="docs/samples/wi-fi-home-network.jpg" width="200" alt="Wi-Fi Home Network"></td>
+<td><img src="docs/samples/ai-dev-tools-weekly-recap.jpg" width="200" alt="AI Dev Tools Weekly Recap"></td>
+</tr>
+<tr>
+<td>OSI Episode 1 (trailer)<br>47s</td>
+<td>OSI Episode 2: The Physical Layer<br>57s</td>
+<td>Wi-Fi Home Network<br>71s</td>
+<td>AI Dev Tools Weekly Recap, Dec 16–29<br>101s</td>
+</tr>
+</table>
+
+Saved looks, as silent topic-free samples. Click a sheet to play the sample video where one is committed.
+
+<table>
+<tr>
+<td><a href="studio/styles/paper-invert/preview/paper-invert-30s-silent.mp4"><img src="studio/styles/paper-invert/preview/sheet.png" width="220" alt="paper-invert sample"></a></td>
+<td><a href="studio/styles/object-lab/preview/object-lab-15s-silent.mp4"><img src="studio/styles/object-lab/preview/style-frames.png" width="220" alt="object-lab sample"></a></td>
+<td><a href="studio/styles/editorial-depth/preview/editorial-depth-15s-silent.mp4"><img src="studio/styles/editorial-depth/preview/sheet.png" width="220" alt="editorial-depth sample"></a></td>
+</tr>
+<tr>
+<td>paper-invert, 30s silent</td>
+<td>object-lab, 15s silent</td>
+<td>editorial-depth, 15s silent</td>
+</tr>
+<tr>
+<td><a href="studio/styles/neon-blueprint/preview/neon-blueprint-30s-silent.mp4"><img src="studio/styles/neon-blueprint/preview/sheet.png" width="220" alt="neon-blueprint sample"></a></td>
+<td><a href="studio/styles/landscape-cutaway/preview/landscape-cutaway-15s-silent.mp4"><img src="studio/styles/landscape-cutaway/preview/sheet.png" width="220" alt="landscape-cutaway sample"></a></td>
+<td><a href="studio/styles/cutout-desk/preview/cutout-desk-20s-silent.mp4"><img src="studio/styles/cutout-desk/preview/style-frames.png" width="220" alt="cutout-desk sample"></a></td>
+</tr>
+<tr>
+<td>neon-blueprint, 30s silent</td>
+<td>landscape-cutaway, 15s silent</td>
+<td>cutout-desk, 20s silent</td>
+</tr>
+<tr>
+<td><a href="studio/styles/isometric-dive/preview/sample.mp4"><img src="studio/styles/isometric-dive/preview/sheet.png" width="220" alt="isometric-dive sample"></a></td>
+<td><img src="studio/styles/courier-world-3d/preview/sheet.png" width="220" alt="courier-world-3d sample"></td>
+<td><img src="studio/styles/flat-industrial-2d/preview/sheet.png" width="220" alt="flat-industrial-2d sample"></td>
+</tr>
+<tr>
+<td>isometric-dive, sample video</td>
+<td>courier-world-3d, frame sheet</td>
+<td>flat-industrial-2d, frame sheet</td>
+</tr>
+</table>
+
 ## What a job produces
 
 Each job gets a folder in `studio/jobs/<date>-<title>/`:
@@ -38,6 +104,8 @@ Each job gets a folder in `studio/jobs/<date>-<title>/`:
 Run `/studio` with no text to continue the current job. You can stop in one app and continue in the other, but do not run both at once.
 
 To use a saved look, name it: `/studio ... style courier-world-3d`.
+
+To create a new saved look without opening a job: `/style-generator <description or reference file>`.
 
 ## The pipeline
 
@@ -117,6 +185,14 @@ After you approve the script, the studio asks whether you will provide the voice
 With the API, `studio/tts.mjs` calls Speechify using `studio/voice.json` (voice, model, language, `text_normalization`). Speechify has no speed option, so the `speed` value (default 1.25) is applied afterwards with FFmpeg `atempo`, and the word timings are scaled to match. It never runs outside the voice stage, and it skips the call when the script and settings are unchanged so no quota is spent.
 
 Check Speechify's terms before publishing: AI-voice disclosure is required, and commercial-use wording is not consistent across its pages.
+
+## Thumbnails and publishing-ready delivery
+
+Every job gets a purpose-built **1080×1920 thumbnail** at `7-delivery/thumbnail.png`, made by the packaging designer at 7-delivery (a required pipeline output). The standard (CEO, 2026-12-30): dense and big — big brand/subject icons from the icon MCPs (devicons, icons-d2) or the video's own subject art on large tiles, a huge two-line headline, the wordmark, a hook plate, a bottom band/CTA and a packed footer strip, in the video's own style palette; all key content inside the centre 3:4 crop and legible at 360 px. It is an HTML page in `7-delivery/thumbnail-src/` rendered with `node studio/cloud.mjs page`; source, icons/fonts and `NOTES.md` stay with the job. Worked examples: the AI dev tools weekly recap and the Postgres vs Redis covers under `studio/jobs/*/7-delivery/thumbnail-src/`.
+
+**Upload-ready:** when the final cut gate is approved, 7-delivery also writes `7-delivery/packaging.md` in the exact cms-publish format (parsed by `D:\dev\content-management-service\scripts\read-packaging.mjs`, checked with `publish.mjs --packaging ... --dry-run`) and `7-delivery/delivery.md` with the exact publish command, idempotency key and the guards to re-run at publish time. When the CEO later says "upload", the orchestrator re-checks the guards and runs the publish command — no further prep.
+
+**Subject icons (CEO, 2026-12-30):** any video about a programming language, AI model/tool/company or other tech product must put that subject's real icon/logo on screen, adapted to the video's own style (full colour on style tiles, or flat / recoloured / line in the palette). Marks come from the `devicons` and `icons-d2` MCPs; storyboard, assets, animation, thumbnail and the reviews check for it. The OSI Video series keeps its own style and is exempt.
 
 ## Assets and licences
 
