@@ -64,17 +64,22 @@ function studio(t) {
     execFileSync("git", ["push", "-q"], { cwd: gh, stdio: "ignore" });
     return job;
   };
-  return { root, src, key, run, git, branches, answer };
+  // Every object git has stored on the PC, and whether the repository is still whole.
+  const stored = () => git("cat-file", "--batch-all-objects", "--batch-check=%(objectname)").split("\n").sort();
+  const whole = () => spawnSync("git", ["fsck", "--connectivity-only"], { cwd: root }).status === 0;
+  return { root, src, key, run, git, branches, answer, stored, whole };
 }
 
 test("a render goes up locked, comes back into the job, and leaves nothing behind", (t) => {
   const s = studio(t);
   put(path.join(s.root, "work-in-progress.txt"));
+  const objects = s.stored();
   const before = s.git("status", "--porcelain", "-b");
   const sent = s.run("video", s.src, "--wait", "0");
   assert.equal(sent.status, 3, sent.stderr);
   assert.match(sent.stdout, /STILL RENDERING/);
   assert.equal(s.branches().length, 1);
+  assert.deepEqual(s.stored(), objects, "the upload left its package in .git");
   assert.equal(s.git("status", "--porcelain", "-b"), before);
   const job = s.answer((id) => ["result.enc", lock({ ok: true, log: "fine", files: [{ name: "video.mp4", data: Buffer.from("MP4").toString("base64") }] }, s.key, `${id}:result`)]);
   assert.deepEqual(job.files.map((f) => f.name).sort(), ["2b-voice/voice.wav", "5-animation/src/index.html"]);
@@ -83,6 +88,10 @@ test("a render goes up locked, comes back into the job, and leaves nothing behin
   assert.equal(readFileSync(path.join(s.src, "../animation.mp4"), "utf8"), "MP4");
   assert.deepEqual(s.branches(), []);
   assert.deepEqual(readdirSync(path.join(s.root, "studio/jobs/.renders")), []);
+  assert.deepEqual(s.stored(), objects, "the download left its package in .git");
+  assert.ok(s.whole());
+  assert.ok(!existsSync(path.join(s.root, ".git/crown-render", "objects")));
+  assert.deepEqual(existsSync(path.join(s.root, ".git/crown-render")) ? readdirSync(path.join(s.root, ".git/crown-render")) : [], []);
   assert.equal(s.git("status", "--porcelain", "-b"), before);
 });
 
@@ -135,4 +144,12 @@ test("setup saves the key in .env once and never prints it", (t) => {
   assert.ok(!(first.stdout + first.stderr).includes(key));
   s.run("setup");
   assert.equal(readFileSync(path.join(s.root, ".env"), "utf8"), env);
+});
+
+test("only a video upload carries the voice recording", (t) => {
+  const s = studio(t);
+  put(path.join(s.root, "studio/jobs/job-a/2b-voice/voice.json"), "{}");
+  s.run("stills", s.src, "0", "--wait", "0");
+  const job = s.answer((id) => ["result.enc", lock({ ok: false, log: "" }, s.key, `${id}:result`)]);
+  assert.deepEqual(job.files.map((f) => f.name).sort(), ["2b-voice/voice.json", "5-animation/src/index.html"]);
 });

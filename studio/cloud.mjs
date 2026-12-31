@@ -34,6 +34,16 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) argv[i].startsWith("--") ? (opt[argv[i].slice(2)] = argv[++i]) : pos.push(argv[i]);
   return { pos, opt };
 }
+// Render packages are big and used once. Their git objects go in a folder of their own, removed with the render,
+// so .git does not grow. Remotes are given as addresses, so no local branch ever points into that folder.
+const gitPath = (name) => path.resolve(root, git(["rev-parse", "--git-path", name]).trim());
+const scratch = (id) => path.join(gitPath("crown-render"), id);
+function objectEnv(id) {
+  fs.mkdirSync(path.join(scratch(id), "pack"), { recursive: true });
+  return { ...process.env, GIT_OBJECT_DIRECTORY: scratch(id), GIT_ALTERNATE_OBJECT_DIRECTORIES: gitPath("objects") };
+}
+const dropScratch = (id) => fs.rmSync(scratch(id), { recursive: true, force: true });
+const address = (...push) => git(["remote", "get-url", ...push, "origin"]).trim();
 function repoUrl() {
   const m = git(["remote", "get-url", "origin"]).trim().match(/github\.com[:/]([^/]+\/[^/]+?)(\.git)?$/);
   return m ? `https://github.com/${m[1]}` : "";
@@ -60,39 +70,43 @@ function submit(task, files, { machines = 1, out, base = "origin/main", demo }) 
   if (data.length > MAX_BYTES) throw new Error(`The source is ${Math.round(data.length / 1048576)} MB, over GitHub's 100 MB limit.`);
   // The commit is built beside the working folder: no checkout, no staging, the current branch is not touched.
   const index = path.join(os.tmpdir(), `${id}.index`);
-  const env = { ...process.env, GIT_INDEX_FILE: index };
+  const env = { ...objectEnv(id), GIT_INDEX_FILE: index };
   for (const who of ["AUTHOR", "COMMITTER"]) { env[`GIT_${who}_NAME`] = "Crown Studio render"; env[`GIT_${who}_EMAIL`] = "render@users.noreply.github.com"; }
   let commit;
   try {
     git(["read-tree", base], { env });
-    const add = (name, input) => git(["update-index", "--add", "--cacheinfo", `100644,${git(["hash-object", "-w", "--stdin"], { input }).trim()},render-job/${name}`], { env });
+    const add = (name, input) => git(["update-index", "--add", "--cacheinfo", `100644,${git(["hash-object", "-w", "--stdin"], { env, input }).trim()},render-job/${name}`], { env });
     add("job.enc", data);
     add("meta.json", JSON.stringify({ id, machines, ...(demo && { demoKey: k }) }));
     commit = git(["commit-tree", git(["write-tree"], { env }).trim(), "-p", base, "-m", "Locked render job"], { env }).trim();
-  } finally { fs.rmSync(index, { force: true }); }
+  } catch (e) { dropScratch(id); throw e; }
+  finally { fs.rmSync(index, { force: true }); }
   const p = { id, commit, kind: task.kind, out: path.resolve(out), ...(demo && { demoKey: k }) };
   fs.mkdirSync(pendingDir, { recursive: true });
   fs.writeFileSync(path.join(pendingDir, `${id}.json`), JSON.stringify(p));
-  try { git(["push", "-q", "origin", `${commit}:refs/heads/render/${id}`]); }
-  catch (e) { fs.rmSync(path.join(pendingDir, `${id}.json`)); throw new Error(`Upload failed: ${(e.stderr || e.message).trim()}`); }
+  try { git(["push", "-q", address("--push"), `${commit}:refs/heads/render/${id}`], { env }); }
+  catch (e) { fs.rmSync(path.join(pendingDir, `${id}.json`)); dropScratch(id); throw new Error(`Upload failed: ${(e.stderr || e.message).trim()}`); }
   console.log(`Uploaded ${(data.length / 1048576).toFixed(1)} MB, locked. Rendering on ${machines} machine${machines > 1 ? "s" : ""}: ${repoUrl()}/actions`);
   return p;
 }
 
 // true: downloaded. false: still rendering. Throws when the render failed.
 function fetchResult(p) {
-  const branch = `refs/heads/render/${p.id}`, local = `refs/crown-render/${p.id}`;
+  const branch = `refs/heads/render/${p.id}`;
   const clean = () => {
     if (spawnSync("git", ["push", "-q", "origin", `:${branch}`], { cwd: root }).status !== 0)
       console.log(`Could not delete the temporary branch render/${p.id}. A later render removes it after a day.`);
-    spawnSync("git", ["update-ref", "-d", local], { cwd: root });
+    dropScratch(p.id);
     fs.rmSync(path.join(pendingDir, `${p.id}.json`), { force: true });
   };
   const head = git(["ls-remote", "origin", branch]).split("\t")[0];
   if (!head) { clean(); throw new Error(`The temporary branch of ${p.id} is gone, so there is no result. Render again.`); }
   if (head === p.commit) return false;
-  git(["fetch", "-q", "origin", `+${branch}:${local}`]);
-  const read = (f, encoding = "buffer") => { try { return git(["cat-file", "blob", `${local}:${f}`], { encoding }); } catch { return null; } };
+  const env = objectEnv(p.id);
+  // Say that the uploaded commit is already here, so only the result comes down.
+  const have = spawnSync("git", ["cat-file", "-e", p.commit], { cwd: root, env }).status === 0 ? [`--negotiation-tip=${p.commit}`] : [];
+  git(["-c", "gc.auto=0", "-c", "maintenance.auto=false", "fetch", "-q", "--no-tags", "--no-write-fetch-head", ...have, address(), branch], { env });
+  const read = (f, encoding = "buffer") => { try { return git(["cat-file", "blob", `${head}:${f}`], { encoding, env }); } catch { return null; } };
   const plain = read("result.txt", "utf8");
   if (plain) { clean(); throw new Error(`GitHub could not open the job: ${plain.trim()} Run: node studio/cloud.mjs setup`); }
   const locked = read("result.enc");
@@ -172,7 +186,8 @@ async function main() {
   const name = path.relative(job, src).split(path.sep).join("/");
   if (!name) throw new Error("Put the page in a stage folder, not at the top of the job.");
   if (cmd !== "page" && !fs.existsSync(path.join(src, "index.html"))) throw new Error(`No index.html in ${src}`);
-  const files = [...collectFiles(src, name), ...voiceFiles(job)];
+  // Pictures only need the word timings; the recording goes up for a video.
+  const files = [...collectFiles(src, name), ...voiceFiles(job).filter((f) => cmd === "video" || f.name.endsWith(".json"))];
   const task = { kind: cmd, src: name };
   let machines = 1, out = opt.out;
   if (cmd === "page") { task.page = path.basename(target); out ??= target.replace(/\.html?$/i, "") + ".png"; }
