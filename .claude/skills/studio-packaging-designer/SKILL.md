@@ -34,6 +34,7 @@ Package the finished vertical video for maximum click-through, retention and sha
    - `## Thumbnail` with the line `- **File:** ` + backticked `7-delivery/thumbnail.png`;
    - after those: 3-5 scored title options with one RECOMMENDED, the thumbnail concept, pinned-comment prompt, per-platform tweaks, credits/sources.
    - Every word must trace to the approved script/research; keep every fact-check condition and required credit line verbatim (e.g. a CC BY icon credit); never invent numbers or features.
+   - For a Speechify voice, the AI-voice line from company.md is the very last line of the YouTube description and the Instagram caption.
    - Prove it parses: `node "D:\dev\content-management-service\scripts\publish.mjs" --packaging "<abs path to 7-delivery\packaging.md>" --publish-date <YYYY-MM-DD> --dry-run` must print valid JSON (title, description, tags, caption, category_id "28", language "en") and exit 0. Fix the format until it does.
 2. **`7-delivery/thumbnail.png`** - 1080x1920 PNG built to the Thumbnail Standard below, plus the working folder `7-delivery/thumbnail-src/` (`thumbnail.html`, `icons/`, `fonts/`, `NOTES.md`, the render and any backup).
 
