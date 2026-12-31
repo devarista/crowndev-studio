@@ -123,7 +123,7 @@ assets/camera   asset designer > 3D artist > art director
 draft animatic  motion designer > animation director                  > CEO
 animation       motion designer > animation director
 post            sound designer > video editor > senior editor         > CEO
-delivery        producer > packaging designer > senior editor
+delivery        packaging designer > producer > senior editor
 ```
 
 A REVISE verdict or a CEO rejection sends the stage back to its owner, and every reviewer checks again. A CEO rejection can also name an earlier stage to redo, for example animation from the final cut gate; that stage and everything after it then run again, gates included. After 3 rounds the job escalates to you.

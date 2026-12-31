@@ -175,15 +175,16 @@
       "name": "Delivery and archive",
       "owners": [
         {
-          "role": "producer",
+          "role": "packaging-designer",
           "outputs": [
-            "7-delivery/delivery.md"
+            "7-delivery/packaging.md",
+            "7-delivery/thumbnail.png"
           ]
         },
         {
-          "role": "packaging-designer",
+          "role": "producer",
           "outputs": [
-            "7-delivery/packaging.md"
+            "7-delivery/delivery.md"
           ]
         }
       ],
