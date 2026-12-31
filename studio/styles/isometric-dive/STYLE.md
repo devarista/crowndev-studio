@@ -13,8 +13,8 @@ layers, networks, data centres, "zoom in and see". It is a poor fit for a topic 
 
 ## How to build with it
 - Research, script, facts, places and signs are new for every topic. The town, room, board and hall in topic/ are the sample. Replace them.
-- Copy kit/ into the job's 5-animation/src/ (or 4-animatic/src/ for the draft). render.mjs expects ../../2b-voice.
-- Keep look/, fonts/, vendor/, index.html and render.mjs. Rewrite topic/, and the part of main.js that says which world is behind which portal.
+- Copy kit/ into the job's 5-animation/src/ (or 4-animatic/src/ for the draft). Add ../courier-world-3d/kit/render.mjs next to index.html (the one studio renderer). It expects ../../2b-voice.
+- Keep look/, fonts/, vendor/ and index.html. Rewrite topic/, and the part of main.js that says which world is behind which portal.
 
 | File | Holds |
 |---|---|

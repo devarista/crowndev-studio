@@ -18,8 +18,8 @@ A style holds the look only. Words, icons, props and story come from each new to
 
 ## The studio renderer
 `courier-world-3d/kit/render.mjs` is the studio's default renderer (`Renderer: studio`). It knows nothing about the look: it opens a web page
-in Chrome, asks for each frame by number and pipes the pictures to FFmpeg. A job with a new look copies only this file,
-never the rest of the kit.
+in Chrome, asks for each frame by number and pipes the pictures to FFmpeg. It is the only copy: the other style kits do not carry one. Every job copies this
+file next to its page; a job with a new look takes this file only, never the rest of that kit.
 
 - Put it in the stage's `src/` folder (`4-animatic/src/` or `5-animation/src/`) next to your own `index.html`. It reads `../../2b-voice`.
 - The page sets `window.ready = true` when loaded and provides:
