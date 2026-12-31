@@ -153,21 +153,26 @@ export function done(root) {
   if (stale.length) throw new Error(`Not updated during this step: ${stale.join(", ")}. Check each one and save it again, even if it needs no change.`);
   if (s.kind === "review") {
     const file = path.join(job.dir, s.outputs[0]);
-    const m = fs.readFileSync(file, "utf8").match(/^\s*VERDICT:\s*(PASS|REVISE)\b/);
+    const text = fs.readFileSync(file, "utf8");
+    const m = text.match(/^\s*VERDICT:\s*(PASS|REVISE)\b/);
     if (!m) throw new Error("The review must start with 'VERDICT: PASS' or 'VERDICT: REVISE'.");
     const round = st.revisions[s.stage] || 0;
     fs.copyFileSync(file, file.replace(/\.md$/, `.round${round + 1}.md`));
-    if (m[1] === "REVISE") return revise(root, job, s, `studio-${s.role} asked for changes`);
+    // "FROM: <owner>" right under the verdict: that owner and the ones after it redo, the earlier ones do not.
+    const from = text.match(/^\s*VERDICT:[^\n]*\n\s*FROM:[ \t]*(?:studio-)?([a-z0-9-]+)/)?.[1];
+    if (m[1] === "REVISE") return revise(root, job, s, `studio-${s.role} asked for changes`, from);
   }
   log(job, `done studio-${s.role}`);
   st.step++; st.inflight = null; save(job);
   return next(root);
 }
 
-function revise(root, job, s, why) {
+function revise(root, job, s, why, from) {
   const st = job.state;
   st.revisions[s.stage] = (st.revisions[s.stage] || 0) + 1;
-  st.step = stageStart(root, st, s.stage); // owner redoes, then every reviewer again
+  const start = stageStart(root, st, s.stage);
+  const named = steps(root).findIndex((x, i) => i >= start && x.stage === s.stage && x.kind === "owner" && x.role === from);
+  st.step = named < 0 ? start : named; // owners redo, then every reviewer again
   st.inflight = null;
   if (st.revisions[s.stage] > pipeline(root).maxRevisions) st.blocked = `${s.name}: revision limit passed. ${why}`;
   log(job, `revise ${s.stage}: ${why}`); save(job);

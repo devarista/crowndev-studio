@@ -43,7 +43,7 @@ export function rendererOf(root, jobDir) {
 }
 
 function findings(text) {
-  const lines = text.split("\n").slice(1).map((l) => l.trim()).filter(Boolean);
+  const lines = text.split("\n").slice(1).map((l) => l.trim()).filter((l) => l && !/^FROM:/i.test(l));
   const heads = lines.filter((l) => /^(\d+\.\s+)?\*\*|^\d+\.\s/.test(l)).slice(0, 4);
   return (heads.length ? heads : lines.filter((l) => !l.startsWith("#")).slice(0, 1))
     .map((l) => l.replace(/^\d+\.\s+/, "").replace(/\*\*/g, "").slice(0, 220));
