@@ -14,3 +14,15 @@
 - Keep any lower caption band empty in the static sample. Add picture captions from real word timing in the authorized video stage.
 - Use visibly labeled demo material for style tests. A missing asset may have a fallback; a missing source cannot have invented attribution.
 - Check both sides of a reveal, including a backward seek at its boundary. Verify that the original reading anchor stays put and the new material is visible.
+- Label proof frames truthfully. A frame labelled with a cue frame number must be that literal frame; show settled end states labelled as settled, and state that cue timing comes from the shot list and voice timing, never from a proof state.
+- Keep the wordmark in one fixed position on every scene, hook and close included, so it never jumps corners at a cut. Use the same alignment whether or not a story pip sits beside it.
+- Size anchors and mockups for the settled envelope after the camera push (zoom plus drift), not the resting box. Check every card, tag and footer at the frame of maximum camera scale so tested content stays inside the safe band.
+- Make a device mockup read as that device: a tall silhouette with bezel, notch and home cues, content living inside it, and no dead space; proof it at phone width.
+- Never put a border-left on pill or rounded chips: it renders as a clipped stray bracket. Weld a tag to its claim through the shared container and border; for rectangular cards use a separate square-ended inset bar. Give active modes at least two cues (border plus bar plus link line, with the inactive one dimmed).
+- Keep a mark (×, check, icon) in the same unbreakable unit as the word it belongs to, so a wrapped list never strands the mark at the end of the previous line.
+- For SVG stroke-draws set dash and dashoffset on the child path strokes, never the outer svg element, and confirm the marks actually appear in rendered stills.
+- Verify fixes on rendered output from the real pipeline (rendered stills and frames extracted from the encoded file), not from code intent; re-render and re-inspect the proof sheet after every fix, and state that evidence in the notes.
+- Never leave a blank or stubbed UI card in a proof: either specify and draw an abstract, date-free treatment, or prove the real content. Do not invent a specific date or number. If a diagram is described as a flow, draw its connecting arrows in the proof.
+- Keep long pills and labels inside their container at the minimum text size: wrap to two lines rather than overflowing the card edge.
+- Keep a proof contact sheet at or under 8,192 px tall on the cloud page renderer (past that the tiles corrupt). Split the sheet if needed and check that the last panel is included and clean.
+- When a change lands inside a small icon, add a legible bar or shape at display size so the change can be read at phone width.
