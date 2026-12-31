@@ -12,8 +12,8 @@ step, what is kept and what is lost, cause and effect. It is a poor fit for char
 
 ## How to build with it
 - Research, script, facts, objects and words are new for every topic. Carry nothing over from an earlier video.
-- Copy kit/ into the job's 5-animation/src/ (or 4-animatic/src/ for the draft). render.mjs expects ../../2b-voice.
-- Keep look/, fonts/, index.html, main.js and render.mjs. Rewrite the three files in topic/:
+- Copy kit/ into the job's 5-animation/src/ (or 4-animatic/src/ for the draft). Add ../courier-world-3d/kit/render.mjs next to index.html (the one studio renderer). It expects ../../2b-voice.
+- Keep look/, fonts/, index.html and main.js. Rewrite the three files in topic/:
 
 | File | Holds |
 |---|---|
@@ -36,7 +36,7 @@ step, what is kept and what is lost, cause and effect. It is a poor fit for char
 | captions.js | beam, captions, `holdWords` |
 
 ## Try it
-Copy kit/ to `studio/jobs/<job>/5-animation/src`, copy kit/placeholder-voice.json to `studio/jobs/<job>/2b-voice/voice.json`, then:
+Copy kit/ and studio/styles/courier-world-3d/kit/render.mjs to `studio/jobs/<job>/5-animation/src`, copy kit/placeholder-voice.json to `studio/jobs/<job>/2b-voice/voice.json`, then:
 `node studio/cloud.mjs stills studio/jobs/<job>/5-animation/src 0,120,258,400` (renders on GitHub, about 2 minutes).
 For a real job, delete placeholder-voice.json from src/ and use the approved voice.
 

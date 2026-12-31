@@ -37,13 +37,13 @@ export function rendererOf(root, jobDir) {
   const name = names[0] || "studio";
   if (!RENDERERS.includes(name)) return `UNKNOWN RENDERER ${name}`;
   const style = styleOf(root, jobDir);
-  if (name !== "studio" && style && fs.existsSync(path.join(style.dir, "kit", "render.mjs")))
+  if (name !== "studio" && style && fs.existsSync(path.join(style.dir, "kit")))
     return `RENDERER CONFLICT style ${style.name} needs studio, not ${name}`;
   return name;
 }
 
 function findings(text) {
-  const lines = text.split("\n").slice(1).map((l) => l.trim()).filter(Boolean);
+  const lines = text.split("\n").slice(1).map((l) => l.trim()).filter((l) => l && !/^FROM:/i.test(l));
   const heads = lines.filter((l) => /^(\d+\.\s+)?\*\*|^\d+\.\s/.test(l)).slice(0, 4);
   return (heads.length ? heads : lines.filter((l) => !l.startsWith("#")).slice(0, 1))
     .map((l) => l.replace(/^\d+\.\s+/, "").replace(/\*\*/g, "").slice(0, 220));
@@ -73,7 +73,7 @@ export function learn(root, job) {
 
   // Keep the last three renderers as examples. The kit itself stays topic-free.
   const src = path.join(job.dir, "5-animation", "src"), examples = path.join(style.dir, "examples");
-  if (fs.existsSync(path.join(src, "render.mjs"))) {
+  if (fs.existsSync(path.join(src, "index.html"))) {
     fs.cpSync(src, path.join(examples, job.id), { recursive: true, filter: (p) => path.basename(p) !== "vendor" });
     for (const old of fs.readdirSync(examples).sort().slice(0, -3)) fs.rmSync(path.join(examples, old), { recursive: true, force: true });
   }

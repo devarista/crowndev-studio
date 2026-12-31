@@ -18,8 +18,8 @@ A style holds the look only. Words, icons, props and story come from each new to
 
 ## The studio renderer
 `courier-world-3d/kit/render.mjs` is the studio's default renderer (`Renderer: studio`). It knows nothing about the look: it opens a web page
-in Chrome, asks for each frame by number and pipes the pictures to FFmpeg. A job with a new look copies only this file,
-never the rest of the kit.
+in Chrome, asks for each frame by number and pipes the pictures to FFmpeg. It is the only copy: the other style kits do not carry one. Every job copies this
+file next to its page; a job with a new look takes this file only, never the rest of that kit.
 
 - Put it in the stage's `src/` folder (`4-animatic/src/` or `5-animation/src/`) next to your own `index.html`. It reads `../../2b-voice`.
 - The page sets `window.ready = true` when loaded and provides:
@@ -34,7 +34,7 @@ Every render with this renderer runs on GitHub, not on the CEO's computer. Run f
 - Stills: `node studio/cloud.mjs stills <src folder> 0,90` saves pictures in `<src folder>/stills`.
 - Video: `node studio/cloud.mjs video <src folder>` writes `animatic.mp4` (stage 4) or `animation.mp4` (stage 5) next to `src/`.
   Stage 4 renders as a draft: half size and every second frame, saved as a normal 1080x1920, 30 fps file with the same length. Everything else is full quality. `--quality draft` or `--quality full` overrides this.
-- Style frames or another plain page: `node studio/cloud.mjs page <file.html>` saves one tall PNG next to it.
+- Style frames or another plain page: `node studio/cloud.mjs page <file.html>` saves one tall PNG next to it. It also prints `LAYOUT` lines for text on text, cut-off text and text off the page. Boxes and lines drawn behind text, and text drawn in a canvas, are not checked.
 
 The command waits up to 9 minutes, so give your shell tool a 10 minute timeout. If it says STILL RENDERING, run `node studio/cloud.mjs collect` until the file is saved. Never submit the same render twice to hurry it.
 Only the source folder (or the page's folder) and `2b-voice` are uploaded, so everything the page loads must be inside. Videos, logs, hidden files, `.env` and folders named `stills`, `out` or `node_modules` are left out.

@@ -1,7 +1,7 @@
 ---
 description: Composites picture and sound into the final cut. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/hy4-flash#high
+model: opencode-go/deepseek-v4.1-flash#max
 permission:
   read:
     ".env": deny

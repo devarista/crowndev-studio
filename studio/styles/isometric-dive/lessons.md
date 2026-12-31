@@ -10,3 +10,11 @@ General rules only, for any topic. Add to this list; merge rules that repeat.
 - Hanging or tall objects must not cover a portal at the moment the camera enters it.
 - Fewer than about 10 passes of motion blur on a fast dive shows as ghost copies.
 - Do not repeat a sign word next to itself, and keep awnings below the shop name.
+- CEO: slight blur is accepted. Do not revise for it.
+- At the payoff the subject stands whole and clear: no floor, plate or prop covers part of it.
+- A line that says something happens needs a close-up where the action is large enough to see on a phone. Show one countable action per idea.
+- A town shot needs one clear order of attention, with no stray fragments of labels.
+- Recurring characters and props must not sit in front of the subject.
+- Lamps, beams and other lit props enter switched off and light on their cue.
+- Hops ease out of rest and into rest. An object scales with its surroundings and is never cut by a closing portal.
+- Draw hands and waves so they read as what they are without a label; check at phone size.

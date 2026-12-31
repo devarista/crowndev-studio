@@ -21,6 +21,40 @@ const video=path.resolve(arg('video',path.join(SRC,'../animation.mp4')));
 const CHROME=process.env.CHROME||(LINUX?'google-chrome':'C:/Program Files/Google/Chrome/Application/chrome.exe');
 const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 
+// Runs inside a --page picture: text a viewer would see as broken. Boxes and lines drawn behind text are not checked.
+function layoutReport(){
+ const runs=[],found=new Set();
+ const say=(kind,y,...texts)=>found.add('LAYOUT '+kind+' at y='+Math.round(y)+': '+texts.map(s=>JSON.stringify(s.slice(0,40))).join(' / '));
+ const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ for(let n;(n=walker.nextNode());){
+  const el=n.parentElement,text=n.textContent.replace(/\s+/g,' ').trim();
+  if(!text||!el||el.closest('script,style,title,defs,template,noscript'))continue;
+  if(!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))continue;
+  const clips=[];
+  for(let a=el;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement)
+   if(/hidden|clip/.test(getComputedStyle(a).overflow))clips.push(a.getBoundingClientRect());
+  const range=document.createRange();range.selectNodeContents(n);
+  for(const r of range.getClientRects()){
+   if(r.width<2||r.height<2)continue;
+   const d=r.height*.2,box={l:r.left,r:r.right,t:r.top+d,b:r.bottom-d},seen={...box}; // the line box is taller than the letters
+   for(const c of clips){seen.l=Math.max(seen.l,c.left);seen.r=Math.min(seen.r,c.right);seen.t=Math.max(seen.t,c.top);seen.b=Math.min(seen.b,c.bottom);}
+   if(seen.r<=seen.l||seen.b<=seen.t)continue; // not visible at all
+   if(seen.l>box.l+2||seen.r<box.r-2||seen.t>box.t+2||seen.b<box.b-2)say('cut off',box.t,text);
+   else if(box.l<-2||box.r>1082)say('off the page',box.t,text);
+   runs.push({el,text,...seen});
+  }
+ }
+ runs.sort((a,b)=>a.t-b.t);
+ for(let i=0;i<runs.length;i++)for(let j=i+1;j<runs.length&&runs[j].t<runs[i].b-4;j++){
+  const a=runs[i],b=runs[j];
+  if(a.el!==b.el&&a.text!==b.text&&Math.min(a.r,b.r)-Math.max(a.l,b.l)>4&&Math.min(a.b,b.b)-b.t>4)say('overlap',b.t,a.text,b.text); // same text twice is a shadow
+ }
+ if(!runs.length)return['LAYOUT not checked: the page has no text elements (text drawn in a canvas or an image cannot be read).'];
+ const all=[...found];
+ if(!all.length)return['LAYOUT no problems found in '+runs.length+' pieces of text. Boxes and lines drawn behind text are not checked.'];
+ return all.length>40?[...all.slice(0,40),'LAYOUT and '+(all.length-40)+' more']:all;
+}
+
 const server=http.createServer((q,r)=>{
  const p=decodeURIComponent(new URL(q.url,'http://x').pathname);
  const file=p==='/voice.json'?path.join(VOICE,'voice.json'):path.join(SRC,p==='/'?(page?path.basename(page):'index.html'):p);
@@ -60,6 +94,7 @@ try{
   const out=path.resolve(arg('out','page.png'));
   fs.writeFileSync(out,Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:1080,height:Math.min(height,16000),scale:1}})).data,'base64'));
   console.log('page '+out,'1080x'+height);
+  for(const line of await evaluate(`(${layoutReport})()`).catch(e=>['LAYOUT not checked: '+e.message]))console.log(line);
  }else{
  for(let i=0;i<300;i++){if(await evaluate('window.ready===true').catch(()=>false))break;await sleep(100);if(errors.length)throw new Error(errors.join('\n'));}
  const info=await evaluate('window.init()');console.log('GPU:',info.gpu);

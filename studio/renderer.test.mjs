@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -49,9 +49,15 @@ test("a saved style with its own kit cannot be paired with HyperFrames", (t) => 
   const { root, request } = job(t);
   const kit = path.join(root, "studio", "styles", "some-look", "kit");
   mkdirSync(kit, { recursive: true });
-  writeFileSync(path.join(kit, "render.mjs"), "");
+  writeFileSync(path.join(kit, "index.html"), "");
   writeFileSync(request, "Style: some-look\nRenderer: hyperframes\n");
   assert.equal(next(root).renderer, "RENDERER CONFLICT style some-look needs studio, not hyperframes");
   writeFileSync(request, "Style: some-look\nRenderer: studio\n");
   assert.equal(next(root).renderer, "studio");
+});
+
+test("there is one studio renderer, so a fix is made once", () => {
+  const styles = path.join(here, "styles");
+  const copies = readdirSync(styles, { recursive: true }).map(String).filter((f) => path.basename(f) === "render.mjs" && !f.includes("examples"));
+  assert.deepEqual(copies.map((f) => f.replaceAll("\\", "/")), ["courier-world-3d/kit/render.mjs"]);
 });

@@ -1,7 +1,7 @@
 ---
 description: 3d and dimensional visual artist. Spawn only when studio.mjs next names it.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#low
+model: opencode-go/deepseek-v4.1-flash#max
 permission:
   read:
     ".env": deny

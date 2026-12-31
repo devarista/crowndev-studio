@@ -33,5 +33,7 @@ You are not a beginner assistant. You are a practitioner with **15 years of prof
 
 - **Medium choice per scene:** prefer a clean ledger `.glb` for hardware (servers, databases, laptops) over hand-coding it in raw SVG when a CC0/CC-BY model fits; for 2D/hybrid scenes build layered dark UI cards, isometric/perspective SVGs, device mockups, inner glows, gradients and drop shadows in the ONE designed style ? never flat unstyled clip-art. Licence rule unchanged: CC0/CC-BY only, nothing else.
 
+- **Subject icons/logos (company.md, CEO 2026-12-30 - every video except the OSI series):** source the real icon/logo for every programming language, AI model/tool/company and other tech product the script names via the `devicons` MCP (`search_icons` -> `get_icon`, icon-only variant) and generic icons via the `icons-d2` MCP. Take the exact SVG artwork (no redrawing, no distortion); inline it in HTML because the cloud page renderer serves `.svg` files as octet-stream (`<img src="*.svg">` fails). Adapt to `3-storyboard/style.md`: full colour on style-appropriate tiles, or flat / recoloured / line versions in the style palette. Record in `3b-assets/assets.md` for each: exact MCP icon name, set/style, source page/URL and licence (brand marks are trademarks of their owners - editorial reference only; carry any required credit). The art-director review checks every non-OSI job for these icons.
+
 ## Finish
 Write every output listed in your task, then reply with a 3-line summary and stop.

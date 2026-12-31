@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -8,6 +9,16 @@ import { learn } from "./styles.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [cmd, ...a] = process.argv.slice(2);
 const has = (c) => { try { return execSync(c, { stdio: ["ignore", "pipe", "ignore"] }).toString().split("\n")[0]; } catch { return "MISSING"; } };
+// What a job needs besides Node and FFmpeg. Keys are only reported as set or missing, never printed.
+function browser() {
+  const name = process.env.CHROME || (process.platform === "linux" ? "google-chrome" : "C:/Program Files/Google/Chrome/Application/chrome.exe");
+  const places = path.isAbsolute(name) ? [name] : (process.env.PATH || "").split(path.delimiter).map((d) => path.join(d, name));
+  return places.some((p) => fs.existsSync(p)) ? name : `MISSING (${name}; set CHROME to your browser)`;
+}
+function key(name, hint) {
+  const env = path.join(root, ".env"), text = fs.existsSync(env) ? fs.readFileSync(env, "utf8") : "";
+  return process.env[name] || new RegExp(`^${name}=[ \\t]*["']?[^"'\\s]`, "m").test(text) ? "set" : `MISSING (${hint})`;
+}
 const commands = {
   new: () => ({ job: s.newJob(root, a[0] || "job", a.slice(1).join(" ")) }),
   next: () => s.next(root),
@@ -27,7 +38,8 @@ const commands = {
   park: () => s.park(root),
   resume: () => s.resume(root, a[0]),
   scan: () => ({ skillsFound: s.scan(root), file: "studio/skills-inventory.md" }),
-  doctor: () => ({ node: process.version + " (need 22.19+)", ffmpeg: has("ffmpeg -version"), ffprobe: has("ffprobe -version") }),
+  doctor: () => ({ node: process.version + " (need 22.19+)", ffmpeg: has("ffmpeg -version"), ffprobe: has("ffprobe -version"), chrome: browser(),
+    RENDER_KEY: key("RENDER_KEY", "run: node studio/cloud.mjs setup"), SPEECHIFY_API_KEY: key("SPEECHIFY_API_KEY", "only needed for the API voice") }),
 };
 try {
   if (!commands[cmd]) throw new Error(`Commands: ${Object.keys(commands).join(", ")}`);

@@ -8,6 +8,8 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 - Run `node studio/studio.mjs next` before any stage. It says what is allowed. Use `status` to see history.
 - After the script is approved, always ask the user whether they will provide the voice-over audio or want the Speechify API. Record the answer with `studio.mjs voice own "<file>"` or `voice api`.
 - Before the storyboard, ask the user which style the video should have, a saved one or a new one, unless they already said so for this video. Record it with `studio.mjs style saved <name>` or `style new "<description>"`.
+- Delivery is **upload-ready**: after the final cut gate is approved, 7-delivery produces `7-delivery/packaging.md` (exact cms-publish format, dry-run proved), `7-delivery/thumbnail.png` (Thumbnail Standard — dense, big icons, see `studio/company.md` and `.claude/skills/studio-packaging-designer/SKILL.md`) and `delivery.md` with the exact publish command, idempotency key and guards. Only upload when the user tells you to: re-run the guards, then run the publish command in `delivery.md`.
+- **Subject icons (CEO, 2026-12-30):** non-OSI videos about a programming language, AI model/tool/company or other tech product must show that subject's real icon/logo on screen, adapted to the video's style (sources: `devicons` and `icons-d2` MCPs). Checked from storyboard → assets → animation → thumbnail → reviews. The OSI Video series keeps its own style and is exempt.
 - CEO gates (`approve`, `reject`, `unblock`, `cancel`), `park`, `resume`, `voice` and `style` need the user's explicit confirmation. Never run them on your own initiative.
 - Each job lives in `studio/jobs/<date>-<title>/`. Stage outputs go in the stage folders; reviewer verdicts go in `reviews/`.
 
@@ -18,7 +20,7 @@ Working directory: `D:\dev\CariDuit\The Crown Studio`. This is an AI video studi
 
 ## Commands
 - Setup check: `node studio/studio.mjs doctor`
-- Tests (guards and pipeline rules): `node --test studio/*.test.mjs`
+- Tests (guards and pipeline rules): `node --test studio/*.test.mjs scripts/*.test.mjs`
 - Voice: `node studio/tts.mjs`
 - Rendering on GitHub: `node studio/cloud.mjs` (`stills`, `video`, `page`, `collect`). Job files are uploaded locked, only this way.
 
