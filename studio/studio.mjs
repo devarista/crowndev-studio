@@ -5,6 +5,7 @@ import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import * as s from "./lib.mjs";
 import { learn } from "./styles.mjs";
+import { createRequire } from "node:module";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [cmd, ...a] = process.argv.slice(2);
@@ -20,7 +21,13 @@ function key(name, hint) {
   return process.env[name] || new RegExp(`^${name}=[ \\t]*["']?[^"'\\s]`, "m").test(text) ? "set" : `MISSING (${hint})`;
 }
 const commands = {
-  new: () => ({ job: s.newJob(root, a[0] || "job", a.slice(1).join(" ")) }),
+  new: () => {
+    const i = a.indexOf("--v2");
+    if (i >= 0) a.splice(i, 1);
+    return { job: s.newJob(root, a[0] || "job", a.slice(1).join(" "), { version: i >= 0 ? "v2" : undefined }) };
+  },
+  run: () => createRequire(import.meta.url)("./v2/steps.mjs").runStep(root),
+  reopen: () => s.reopen(root, a[0], a.slice(1).join(" ")),
   next: () => s.next(root),
   status: () => ({ ...s.next(root), history: s.current(root).state.history.slice(-15) }),
   done: () => s.done(root),

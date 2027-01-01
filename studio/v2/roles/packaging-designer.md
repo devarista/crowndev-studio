@@ -1,0 +1,2 @@
+# V2 packaging
+Follow your role skill's "Your work" as written (packaging.md in the cms-publish format, thumbnail.png, the AI-voice line when the voice is AI). V2 differences: the subjects and claims are in 2-script/claims.json and 3-storyboard/storyboard.json, and there is no producer run: the delivery step writes delivery.md and runs the publish dry run. If the CEO's own recording is an AI voice, ask the orchestrator to add `AI voice: yes` to request.md. Never publish.

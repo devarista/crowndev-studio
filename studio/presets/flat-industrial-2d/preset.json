@@ -1,0 +1,554 @@
+{
+  "id": "flat-industrial-2d",
+  "version": "1.1.0",
+  "look": "studio/styles/flat-industrial-2d/kit",
+  "cameras": {
+    "tour": "close-up on each item as it is said, slow push, back to the wide",
+    "push-in": "slow push on the whole picture",
+    "hold": "still, for reading"
+  },
+  "transitions": {
+    "sheet": "the next subject slides up over the last one",
+    "none": "the scene is there on its first frame"
+  },
+  "motions": [
+    "stamp on the spoken word"
+  ],
+  "templates": {
+    "hook": {
+      "use": "opening headline over one or two plain objects",
+      "data": {
+        "lines": {
+          "list": [
+            1,
+            3
+          ],
+          "chars": 13
+        },
+        "items": {
+          "list": [
+            0,
+            2
+          ],
+          "optional": true,
+          "item": {
+            "label": {
+              "chars": 12
+            },
+            "on": {
+              "cue": true
+            },
+            "icon": {
+              "asset": true
+            },
+            "object": {
+              "choice": [
+                "cabinet",
+                "board",
+                "server",
+                "phone"
+              ],
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "compare": {
+      "use": "two things side by side, equal fills and type",
+      "data": {
+        "left": {
+          "item": {
+            "title": {
+              "chars": 11
+            },
+            "lines": {
+              "list": [
+                1,
+                3
+              ],
+              "chars": 13
+            },
+            "on": {
+              "cue": true
+            },
+            "icon": {
+              "asset": true
+            },
+            "object": {
+              "choice": [
+                "cabinet",
+                "board",
+                "server",
+                "phone"
+              ],
+              "optional": true
+            }
+          }
+        },
+        "right": {
+          "item": {
+            "title": {
+              "chars": 11
+            },
+            "lines": {
+              "list": [
+                1,
+                3
+              ],
+              "chars": 13
+            },
+            "on": {
+              "cue": true
+            },
+            "icon": {
+              "asset": true
+            },
+            "object": {
+              "choice": [
+                "cabinet",
+                "board",
+                "server",
+                "phone"
+              ],
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "flow": {
+      "use": "parts of a system joined by a track, in order",
+      "data": {
+        "nodes": {
+          "list": [
+            2,
+            4
+          ],
+          "item": {
+            "label": {
+              "chars": 14
+            },
+            "note": {
+              "chars": 18,
+              "optional": true
+            },
+            "on": {
+              "cue": true
+            },
+            "icon": {
+              "asset": true
+            }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "use": "what happens, step by step",
+      "data": {
+        "steps": {
+          "list": [
+            2,
+            5
+          ],
+          "item": {
+            "label": {
+              "chars": 20
+            },
+            "on": {
+              "cue": true
+            }
+          }
+        }
+      }
+    },
+    "bars": {
+      "use": "measured values; every bar cites a claim",
+      "data": {
+        "title": {
+          "chars": 20
+        },
+        "unit": {
+          "chars": 6
+        },
+        "bars": {
+          "list": [
+            2,
+            4
+          ],
+          "item": {
+            "label": {
+              "chars": 14
+            },
+            "value": {
+              "number": true
+            },
+            "claim": {
+              "claim": true
+            },
+            "on": {
+              "cue": true
+            }
+          }
+        }
+      }
+    },
+    "code": {
+      "use": "before and after code",
+      "data": {
+        "before": {
+          "item": {
+            "title": {
+              "chars": 14
+            },
+            "lines": {
+              "list": [
+                1,
+                5
+              ],
+              "chars": 24
+            },
+            "on": {
+              "cue": true
+            }
+          }
+        },
+        "after": {
+          "item": {
+            "title": {
+              "chars": 14
+            },
+            "lines": {
+              "list": [
+                1,
+                5
+              ],
+              "chars": 24
+            },
+            "mark": {
+              "number": true,
+              "optional": true
+            },
+            "on": {
+              "cue": true
+            }
+          }
+        }
+      }
+    },
+    "payoff": {
+      "use": "summary sheet that answers the hook",
+      "data": {
+        "lines": {
+          "list": [
+            1,
+            3
+          ],
+          "chars": 18
+        },
+        "plate": {
+          "chars": 18,
+          "optional": true
+        }
+      }
+    },
+    "outro": {
+      "use": "closing question, on a whiteboard when `board` names it, and the channel mark",
+      "data": {
+        "lines": {
+          "list": [
+            1,
+            3
+          ],
+          "chars": 18
+        },
+        "board": {
+          "chars": 8,
+          "optional": true
+        }
+      }
+    },
+    "works": {
+      "use": "the works floor: a cabinet and a whiteboard joined by a track, with a plug and a handset. The story happens as events on spoken words. Use one long works scene for a story, not several",
+      "data": {
+        "left": {
+          "item": {
+            "name": {
+              "chars": 10
+            },
+            "drawers": {
+              "list": [
+                0,
+                3
+              ],
+              "chars": 9
+            }
+          }
+        },
+        "right": {
+          "item": {
+            "name": {
+              "chars": 8
+            },
+            "slot": {
+              "chars": 8,
+              "optional": true
+            },
+            "cells": {
+              "list": [
+                0,
+                3
+              ],
+              "each": {
+                "list": [
+                  2,
+                  2
+                ],
+                "chars": 7
+              },
+              "optional": true
+            }
+          }
+        },
+        "game": {
+          "optional": true,
+          "item": {
+            "label": {
+              "chars": 6
+            },
+            "name": {
+              "chars": 5,
+              "optional": true
+            }
+          }
+        },
+        "events": {
+          "list": [
+            1,
+            40
+          ],
+          "event": {
+            "note": {
+              "text": {
+                "chars": 14
+              }
+            },
+            "mark": {
+              "text": {
+                "chars": 14
+              }
+            },
+            "open": {
+              "drawer": {
+                "choice": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "holds": {
+                "choice": [
+                  "folders",
+                  "record",
+                  "item"
+                ]
+              },
+              "text": {
+                "chars": 6,
+                "optional": true
+              }
+            },
+            "close": {
+              "drawer": {
+                "choice": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            "missing": {},
+            "copy": {
+              "text": {
+                "chars": 5
+              }
+            },
+            "stale": {},
+            "wipe": {},
+            "scores": {
+              "text": {
+                "chars": 14
+              },
+              "rows": {
+                "list": [
+                  1,
+                  3
+                ],
+                "each": {
+                  "list": [
+                    2,
+                    2
+                  ],
+                  "chars": 6
+                }
+              }
+            },
+            "score": {
+              "name": {
+                "chars": 6
+              },
+              "value": {
+                "chars": 6
+              }
+            },
+            "photo": {},
+            "strip": {
+              "items": {
+                "list": [
+                  2,
+                  3
+                ],
+                "chars": 10
+              }
+            },
+            "rename": {
+              "text": {
+                "chars": 5
+              }
+            },
+            "item": {},
+            "send": {
+              "from": {
+                "choice": [
+                  "game",
+                  "left",
+                  "right"
+                ]
+              },
+              "to": {
+                "choice": [
+                  "game",
+                  "left",
+                  "right"
+                ]
+              },
+              "what": {
+                "choice": [
+                  "ask",
+                  "record",
+                  "change",
+                  "item"
+                ]
+              },
+              "text": {
+                "chars": 7,
+                "optional": true
+              }
+            },
+            "saved": {
+              "target": {
+                "choice": [
+                  "left",
+                  "right"
+                ]
+              }
+            },
+            "label": {
+              "target": {
+                "choice": [
+                  "left",
+                  "right",
+                  "notes",
+                  "drawer",
+                  "slot",
+                  "game",
+                  "plug",
+                  "strip",
+                  "photo"
+                ]
+              },
+              "text": {
+                "chars": 22
+              },
+              "key": {
+                "choice": [
+                  true,
+                  false
+                ],
+                "optional": true
+              }
+            },
+            "look": {
+              "target": {
+                "choice": [
+                  "left",
+                  "right",
+                  "notes",
+                  "drawer",
+                  "slot",
+                  "game",
+                  "plug",
+                  "strip",
+                  "photo",
+                  "wide",
+                  "floor"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "use": "the closing comparison on a sheet: both machines drawn, equal size, one plate joining them",
+      "data": {
+        "left": {
+          "item": {
+            "kind": {
+              "choice": [
+                "cabinet",
+                "board"
+              ]
+            },
+            "name": {
+              "chars": 9
+            },
+            "lines": {
+              "list": [
+                1,
+                2
+              ],
+              "chars": 13
+            }
+          }
+        },
+        "right": {
+          "item": {
+            "kind": {
+              "choice": [
+                "cabinet",
+                "board"
+              ]
+            },
+            "name": {
+              "chars": 8
+            },
+            "lines": {
+              "list": [
+                1,
+                2
+              ],
+              "chars": 13
+            }
+          }
+        },
+        "plate": {
+          "chars": 16,
+          "optional": true
+        }
+      }
+    }
+  },
+  "sceneLights": "lights: {off: word, on: word} on any scene is the power cut: lamps out, dark state, the plug falls out and the whiteboard goes blank; on return only what a photo held comes back",
+  "viewsForEvents": "any event may set view: left, right, notes, drawer, slot, game, plug, strip, photo, wide, floor"
+}

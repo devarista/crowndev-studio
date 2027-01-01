@@ -1,0 +1,48 @@
+{
+  "$comment": "Structure of 3-storyboard/storyboard.json. What each template accepts in data is in the preset's preset.json.",
+  "type": "object",
+  "required": ["style", "presetVersion", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "style": { "type": "string" },
+    "presetVersion": { "type": "string" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "licence", "source"],
+        "additionalProperties": false,
+        "properties": { "id": { "type": "string" }, "file": { "type": "string" }, "licence": { "type": "string" }, "source": { "type": "string" }, "use": { "type": "string" } }
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "file"],
+        "additionalProperties": false,
+        "properties": { "at": { "type": "number", "minimum": 0 }, "file": { "type": "string" }, "gainDb": { "type": "number" } }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "template", "start", "end", "camera", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^shot-[0-9]{2}$" },
+          "template": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "camera": { "type": "string" },
+          "transition": { "type": "string" },
+          "data": { "type": "object" },
+          "lights": { "type": "object", "additionalProperties": false, "required": ["off"], "properties": { "off": { "type": "string" }, "on": { "type": "string" } } },
+          "claims": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

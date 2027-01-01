@@ -81,13 +81,19 @@ function submit(task, files, { machines = 1, out, base = "origin/main", demo }) 
     commit = git(["commit-tree", git(["write-tree"], { env }).trim(), "-p", base, "-m", "Locked render job"], { env }).trim();
   } catch (e) { dropScratch(id); throw e; }
   finally { fs.rmSync(index, { force: true }); }
-  const p = { id, commit, kind: task.kind, out: path.resolve(out), ...(demo && { demoKey: k }) };
+  const p = { id, commit, kind: task.kind, out: path.resolve(out), machines, at: Date.now(), ...(demo && { demoKey: k }) };
   fs.mkdirSync(pendingDir, { recursive: true });
   fs.writeFileSync(path.join(pendingDir, `${id}.json`), JSON.stringify(p));
   try { git(["push", "-q", address("--push"), `${commit}:refs/heads/render/${id}`], { env }); }
   catch (e) { fs.rmSync(path.join(pendingDir, `${id}.json`)); dropScratch(id); throw new Error(`Upload failed: ${(e.stderr || e.message).trim()}`); }
   console.log(`Uploaded ${(data.length / 1048576).toFixed(1)} MB, locked. Rendering on ${machines} machine${machines > 1 ? "s" : ""}: ${repoUrl()}/actions`);
   return p;
+}
+
+// One line per finished render in the job folder, for studio/metrics.mjs.
+function measure(p) {
+  try { fs.appendFileSync(path.join(jobOf(p.out), "renders.jsonl"), JSON.stringify({ kind: p.kind, machines: p.machines, ms: Date.now() - p.at }) + "\n"); }
+  catch {} // a test render outside a job folder is not counted
 }
 
 // true: downloaded. false: still rendering. Throws when the render failed.
@@ -119,6 +125,7 @@ function fetchResult(p) {
     fs.writeFileSync(p.out, Buffer.from(result.files[0].data, "base64"));
   }
   clean();
+  measure(p);
   console.log(`${result.log.trim()}\nSaved: ${p.out}`);
   return true;
 }

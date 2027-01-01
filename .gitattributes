@@ -1,0 +1,2 @@
+# Reference-frame tests hash these bytes, so Windows must not convert their line endings.
+studio/presets/*/fixture/** text eol=lf

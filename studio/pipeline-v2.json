@@ -1,0 +1,55 @@
+{
+  "maxRevisions": 3,
+  "stages": [
+    {
+      "id": "2-script",
+      "name": "Research, brief and script",
+      "owners": [{ "role": "scriptwriter", "outputs": ["2-script/script.md", "2-script/claims.json", "2-script/voice-lines.txt"] }],
+      "reviewers": ["fact-checker"],
+      "ceoGate": "Angle, claims, hook and full narration approved",
+      "approves": ["2-script/script.md", "2-script/claims.json", "2-script/voice-lines.txt"]
+    },
+    {
+      "id": "2b-voice",
+      "name": "Voice direction and Voice-over",
+      "owners": [],
+      "run": { "step": "voice", "outputs": ["2b-voice/voice.wav", "2b-voice/voice.json"] },
+      "reviewers": []
+    },
+    {
+      "id": "3-storyboard",
+      "name": "Storyboard, assembly and preview",
+      "owners": [
+        { "role": "storyboard-artist", "outputs": ["3-storyboard/storyboard.json"] },
+        { "role": "motion-designer", "outputs": ["3-storyboard/assembly.md"] }
+      ],
+      "run": { "step": "preview", "outputs": ["4-animatic/animatic.mp4", "4-animatic/preview.md"] },
+      "reviewers": ["art-director"],
+      "ceoGate": "Narration by ear, look, camera and timing approved",
+      "approves": ["3-storyboard/storyboard.json", "2b-voice/voice.wav", "2b-voice/voice.json"]
+    },
+    {
+      "id": "5-animation",
+      "name": "Final render",
+      "owners": [],
+      "run": { "step": "render", "outputs": ["5-animation/animation.mp4"] },
+      "reviewers": []
+    },
+    {
+      "id": "6-post",
+      "name": "Sound, compositing and final check",
+      "owners": [],
+      "run": { "step": "post", "outputs": ["6-post/final.mp4", "6-post/qa.md"] },
+      "reviewers": ["senior-editor"],
+      "ceoGate": "Final cut approved",
+      "approves": ["6-post/final.mp4"]
+    },
+    {
+      "id": "7-delivery",
+      "name": "Delivery and archive",
+      "owners": [{ "role": "packaging-designer", "outputs": ["7-delivery/packaging.md", "7-delivery/thumbnail.png"] }],
+      "run": { "step": "delivery", "outputs": ["7-delivery/delivery.md"] },
+      "reviewers": []
+    }
+  ]
+}

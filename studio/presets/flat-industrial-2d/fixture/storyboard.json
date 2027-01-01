@@ -1,0 +1,370 @@
+{
+ "style": "flat-industrial-2d",
+ "presetVersion": "1.1.0",
+ "assets": [
+  {
+   "id": "box",
+   "file": "icons/box.svg",
+   "licence": "CC0",
+   "source": "https://example.org/box"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "shot-01",
+   "template": "hook",
+   "start": 0,
+   "end": 2.6,
+   "camera": "hold",
+   "data": {
+    "lines": [
+     "Two tools,",
+     "one job"
+    ],
+    "items": [
+     {
+      "label": "Postgres",
+      "on": "tools,",
+      "object": "server"
+     },
+     {
+      "label": "Redis",
+      "on": "job.",
+      "icon": "box"
+     }
+    ]
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-02",
+   "template": "compare",
+   "start": 2.6,
+   "end": 5.5,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "left": {
+     "title": "Cabinet",
+     "lines": [
+      "keeps it",
+      "on disk"
+     ],
+     "object": "cabinet"
+    },
+    "right": {
+     "title": "Board",
+     "lines": [
+      "keeps it",
+      "in memory"
+     ],
+     "object": "board"
+    }
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-03",
+   "template": "flow",
+   "start": 5.5,
+   "end": 10.8,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "nodes": [
+     {
+      "label": "Your app",
+      "on": "app"
+     },
+     {
+      "label": "Server",
+      "note": "does the work",
+      "on": "server,"
+     },
+     {
+      "label": "Data store",
+      "on": "store."
+     }
+    ]
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-04",
+   "template": "timeline",
+   "start": 10.8,
+   "end": 14.5,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "steps": [
+     {
+      "label": "You save",
+      "on": "save,"
+     },
+     {
+      "label": "Power fails",
+      "on": "power"
+     },
+     {
+      "label": "You look again"
+     }
+    ]
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-05",
+   "template": "bars",
+   "start": 14.5,
+   "end": 19,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "title": "Steps to answer",
+    "unit": "steps",
+    "bars": [
+     {
+      "label": "Board",
+      "value": 1,
+      "claim": "F1",
+      "on": "step,"
+     },
+     {
+      "label": "Cabinet",
+      "value": 4,
+      "claim": "F1",
+      "on": "four."
+     }
+    ]
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-06",
+   "template": "code",
+   "start": 19,
+   "end": 22.7,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "before": {
+     "title": "before",
+     "lines": [
+      "score = read()",
+      "show(score)"
+     ]
+    },
+    "after": {
+     "title": "after",
+     "lines": [
+      "score = cache()",
+      "show(score)"
+     ],
+     "mark": 1
+    }
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-07",
+   "template": "payoff",
+   "start": 22.7,
+   "end": 26.4,
+   "camera": "push-in",
+   "transition": "sheet",
+   "data": {
+    "lines": [
+     "Pick the one",
+     "you can trust"
+    ],
+    "plate": "both together"
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-08",
+   "template": "outro",
+   "start": 26.4,
+   "end": 29.3,
+   "camera": "hold",
+   "transition": "sheet",
+   "data": {
+    "lines": [
+     "What would",
+     "you keep",
+     "there?"
+    ]
+   },
+   "claims": [
+    "F1"
+   ]
+  },
+  {
+   "id": "shot-09",
+   "template": "works",
+   "start": 29.3,
+   "end": 55.5,
+   "camera": "tour",
+   "transition": "sheet",
+   "claims": [
+    "F1"
+   ],
+   "lights": {
+    "off": "out.",
+    "on": "back."
+   },
+   "data": {
+    "left": {
+     "name": "Postgres",
+     "drawers": [
+      "games",
+      "items",
+      "profiles"
+     ]
+    },
+    "right": {
+     "name": "Redis",
+     "slot": "profile",
+     "cells": [
+      [
+       "level",
+       "7"
+      ],
+      [
+       "friends",
+       "12"
+      ],
+      [
+       "coins",
+       "340"
+      ]
+     ]
+    },
+    "game": {
+     "label": "game",
+     "name": "Max"
+    },
+    "events": [
+     {
+      "on": "cabinet",
+      "do": "note",
+      "text": "hat"
+     },
+     {
+      "on": "hat.",
+      "do": "open",
+      "drawer": 2,
+      "holds": "item"
+     },
+     {
+      "on": "board",
+      "do": "missing"
+     },
+     {
+      "on": "copies",
+      "do": "send",
+      "from": "left",
+      "to": "right",
+      "what": "record",
+      "text": "Max"
+     },
+     {
+      "on": "name.",
+      "do": "copy",
+      "text": "Max"
+     },
+     {
+      "on": "wipes",
+      "do": "stale"
+     },
+     {
+      "on": "old",
+      "do": "wipe"
+     },
+     {
+      "on": "score",
+      "do": "scores",
+      "text": "high scores",
+      "rows": [
+       [
+        "ACE",
+        "870"
+       ],
+       [
+        "KIT",
+        "640"
+       ]
+      ]
+     },
+     {
+      "on": "photo",
+      "do": "photo"
+     },
+     {
+      "on": "more",
+      "do": "score",
+      "name": "YOU",
+      "value": "980"
+     },
+     {
+      "on": "score.",
+      "do": "label",
+      "target": "right",
+      "text": "default settings"
+     },
+     {
+      "on": "gone.",
+      "do": "strip",
+      "items": [
+       "photo",
+       "you scored",
+       "power cut"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "shot-10",
+   "template": "summary",
+   "start": 55.5,
+   "end": 62.4,
+   "camera": "tour",
+   "transition": "sheet",
+   "data": {
+    "left": {
+     "kind": "cabinet",
+     "name": "Postgres",
+     "lines": [
+      "stuff",
+      "you’d miss"
+     ]
+    },
+    "right": {
+     "kind": "board",
+     "name": "Redis",
+     "lines": [
+      "stuff you",
+      "grab a lot"
+     ]
+    },
+    "plate": "or use both"
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@ async function main() {
   if (!job) throw new Error("No open job.");
   const n = next(root);
   if (n.status === "ASK_VOICE_SOURCE") throw new Error("The CEO has not chosen the voice source yet: their own audio or the API.");
-  if (n.stage !== "Voice direction and Voice-over" || n.task !== "owner")
+  if (n.stage !== "Voice direction and Voice-over" || !["owner", "run"].includes(n.task))
     throw new Error("Voice can only be generated in the voice-over stage, after the script is approved.");
   if (n.voice !== "api") throw new Error("The CEO supplied their own recording for this job, so Speechify is not used.");
   const dir = path.join(job.dir, "2b-voice");
