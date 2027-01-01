@@ -2,6 +2,7 @@
 name: studio-qa-reviewer
 description: Qa reviewer / broadcast qc specialist. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-qa-reviewer
 ---

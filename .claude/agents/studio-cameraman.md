@@ -2,6 +2,7 @@
 name: studio-cameraman
 description: Professional virtual cameraman for 9:16 explainers. Plans motivated camera moves. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-cameraman
 ---

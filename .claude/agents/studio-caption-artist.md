@@ -2,6 +2,7 @@
 name: studio-caption-artist
 description: Caption artist / kinetic typography designer. Spawn only when studio.mjs next names it.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
+model: sonnet
 skills:
   - studio-caption-artist
 ---
