@@ -1,11 +1,13 @@
 /* V2 scene templates of flat-industrial-2d. Data only comes in; the drawing, camera and motion are fixed here.
    World units are screen pixels at zoom 1. Text drawn in the world is 30 or more, so it never falls under 28 px. */
 import {NAVY,ROSE,CREAM,setTheme,lightAt,P} from '../look/theme.js';
+import {clip} from '../look/svg.js';
 import * as works from './works.js';
+import * as factory from './factory.js';
 import {fitted,board as machineBoard} from './objects.js';
 import {G,R,D,T,S,SS,defs,setZoom,resetClips,hatch,shadow,rivet,detail,line} from '../look/svg.js';
 import {viewAt,at} from '../look/camera.js';
-import {backdrop,lowerRoom,deckPlate,plate,sheet,corner,wordmark,track,lamp} from '../look/parts.js';
+import {backdrop,lowerRoom,deckPlate,plate,sheet,corner,wordmark,track,lamp,wallFill} from '../look/parts.js';
 import {beam,buildCaptions,captionAt} from '../look/captions.js';
 import {run,slow,latch,stamp,inOut} from '../look/motion.js';
 
@@ -85,12 +87,16 @@ export function load(story,voice){total=Math.round(voice.seconds*30);caps=buildC
   /* an item appears on its cue word; without one, items spread over the first two thirds of the scene */
   const cue=(it,i,k)=>it.at??(i===0?a:a+Math.round(i*(b-a)*.66/k));
   if(s.template==='works')return{...s,a,b,parts:[],...(s.camera==='tour'?works.plan(s.data.events,s.lights,a,b):plan(s.camera,[],a,b))};
+  if(s.template==='factory')return{...s,a,b,parts:[],...(s.camera==='tour'?factory.plan(s.data.events,a,b):plan(s.camera,[],a,b))};
   const parts=T_[s.template](s.data,cue);
   return{...s,a,b,parts,...plan(s.camera,parts,a,b)};});
  return total;}
 /* lights: the power cut of one scene. */
 const lit=(s,f)=>setTheme(s.lights?lightAt(f,s.lights.off,s.lights.on??Infinity):{});
 function picture_(s,f){lit(s,f);const v=viewAt(f,s.views,'W',s.moves);
+ if(s.template==='factory'){setZoom(v.z,v.p);/* nothing is drawn under the caption beam, so the renderer has no old piece of it to leave there */
+  const world=clip(G(factory.draw(f,s.data,s.data.events),at(v)),0,0,1080,1330);setZoom();
+  return{svg:wallFill()+clip(factory.wall(v),0,0,1080,1330)+world+factory.overlay(f,s.data,s.data.events),v};}
  let svg=backdrop(v,WIDE,[265,755]);setZoom(v.z,v.p);
  if(s.template==='works'){svg+=G(works.draw(f,s.data,s.data.events,s.lights),at(v));setZoom();
   return{svg:svg+works.overlay(f,s.data,s.data.events,s.lights,v),v};}

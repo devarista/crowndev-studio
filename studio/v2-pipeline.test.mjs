@@ -28,7 +28,7 @@ const put = (root, file, text = "content") => {
 };
 const CLAIMS = JSON.stringify({ claims: [{ id: "F1", text: "A fact", url: "https://example.org/a", checked: "2027-01-01" }] });
 const STORY = JSON.stringify({
-  style: "flat-industrial-2d", presetVersion: "1.1.0",
+  style: "flat-industrial-2d", presetVersion: "1.2.0",
   scenes: [{ id: "shot-01", template: "hook", start: 0, end: 4, camera: "hold", data: { lines: ["Two tools,", "one job"] }, claims: ["F1"] }],
 });
 const OUT = {

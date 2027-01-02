@@ -10,6 +10,8 @@ General rules only, for any topic. Add to this list; merge rules that repeat.
 - End on a payoff that answers the hook in the same words, then one spoken call to action.
 - No music unless the CEO asks. Voice and dry mechanical effects only.
 - A question a review leaves for the CEO is asked and written down before the next stage builds on it. Never let a stage silently bake in either choice.
+- A plain picture gets sent back. Every machine view carries the house details: wall, trusses, lamps, pipes, fittings, and parts that move when something happens.
+- Keep the script short. The spoken hook fits in about 3 s.
 
 ## Clear at phone size
 - Check every symbol at 360 px wide. It must read at once. If it takes a second look, redraw its outline, not its details.
@@ -31,6 +33,7 @@ General rules only, for any topic. Add to this list; merge rules that repeat.
 - Stack fields with enough gap that no border sits against a word, and keep a clear gap between a column header and its column rule.
 - An emphasis or "old" pattern never covers the value it exists to show: keep the marked value on a plain halo above the pattern.
 - Give cards inner margins and keep neighbouring cards apart.
+- Screws and fittings on a name plate stay clear of the longest name it will ever show.
 
 ## Labels
 - A label must not hang over the wrong object during a camera move. Take it away before the move and bring it back when its object is in place again.
@@ -53,3 +56,4 @@ General rules only, for any topic. Add to this list; merge rules that repeat.
 - Before the full render, compare the drawings of all frames with the approved version as text. It shows at once if anything else changed.
 - When transforms are nested, measure the resulting stroke weight in the render, not by arithmetic.
 - State the scenery limits (what may sit under the caption shadow strip) in the plan.
+- Check that nothing stray is drawn below the caption beam, on every frame of the video.

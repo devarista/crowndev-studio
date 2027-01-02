@@ -1,7 +1,7 @@
 {
   "_note": "All nine saved looks. v2: approved = CEO approved the V2 renderer; pilot = built, waiting for the CEO's visual approval; v1-only = no V2 renderer yet.",
   "courier-world-3d": { "v2": "v1-only", "reference": "studio/styles/courier-world-3d" },
-  "flat-industrial-2d": { "v2": "pilot", "reference": "studio/styles/flat-industrial-2d", "version": "1.1.0" },
+  "flat-industrial-2d": { "v2": "pilot", "reference": "studio/styles/flat-industrial-2d", "version": "1.2.0" },
   "isometric-dive": { "v2": "v1-only", "reference": "studio/styles/isometric-dive" },
   "editorial-depth": { "v2": "v1-only", "reference": "studio/styles/editorial-depth" },
   "object-lab": { "v2": "v1-only", "reference": "studio/styles/object-lab" },

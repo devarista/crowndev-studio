@@ -4,6 +4,8 @@ import {scene,load} from './topic/scenes.js';
 import story from './topic/story.js';
 const $=id=>document.getElementById(id);
 window.init=async()=>{
+ /* the kit keeps the picture on its own layer; headless Chrome then left old pieces of it in captured frames */
+ $('pic').style.willChange='auto';
  const fonts=['700 20px Inter','800 20px Inter','700 20px Caveat'];
  await Promise.all(fonts.map(f=>document.fonts.load(f)));
  for(const f of fonts)if(!document.fonts.check(f))throw new Error('Font missing: '+f);

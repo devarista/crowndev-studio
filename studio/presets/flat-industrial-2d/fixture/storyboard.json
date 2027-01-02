@@ -1,6 +1,6 @@
 {
  "style": "flat-industrial-2d",
- "presetVersion": "1.1.0",
+ "presetVersion": "1.2.0",
  "assets": [
   {
    "id": "box",
@@ -364,6 +364,108 @@
      ]
     },
     "plate": "or use both"
+   }
+  },
+  {
+   "id": "shot-11",
+   "template": "factory",
+   "start": 62.4,
+   "end": 76.6,
+   "camera": "tour",
+   "transition": "sheet",
+   "claims": [
+    "F1"
+   ],
+   "data": {
+    "events": [
+     {
+      "on": "One",
+      "do": "part"
+     },
+     {
+      "on": "One",
+      "do": "timer",
+      "text": "≈0.2s",
+      "note": "team's figure",
+      "frames": 40
+     },
+     {
+      "on": "change",
+      "do": "mark",
+      "target": "check",
+      "icon": "box"
+     },
+     {
+      "on": "goes",
+      "do": "send",
+      "to": "check"
+     },
+     {
+      "on": "in",
+      "do": "work",
+      "target": "check",
+      "seconds": 2
+     },
+     {
+      "on": "waits.",
+      "do": "queue",
+      "count": 3
+     },
+     {
+      "on": "line",
+      "do": "send",
+      "to": "detector"
+     },
+     {
+      "on": "checks",
+      "do": "detect"
+     },
+     {
+      "on": "changed,",
+      "do": "gate"
+     },
+     {
+      "on": "skips",
+      "do": "send",
+      "to": "tests"
+     },
+     {
+      "on": "rest,",
+      "do": "skip"
+     },
+     {
+      "on": "tests",
+      "do": "work",
+      "target": "tests"
+     },
+     {
+      "on": "it",
+      "do": "build"
+     },
+     {
+      "on": "and",
+      "do": "open"
+     },
+     {
+      "on": "sends",
+      "do": "send",
+      "to": "result"
+     },
+     {
+      "on": "answer",
+      "do": "fault"
+     },
+     {
+      "on": "back",
+      "do": "signal"
+     },
+     {
+      "on": "fast.",
+      "do": "headline",
+      "text": "FASTER FEEDBACK",
+      "key": true
+     }
+    ]
    }
   }
  ]

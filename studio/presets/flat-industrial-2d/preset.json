@@ -1,6 +1,6 @@
 {
   "id": "flat-industrial-2d",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "look": "studio/styles/flat-industrial-2d/kit",
   "cameras": {
     "tour": "close-up on each item as it is said, slow push, back to the wide",
@@ -545,6 +545,141 @@
         "plate": {
           "chars": 16,
           "optional": true
+        }
+      }
+    },
+    "factory": {
+      "use": "one continuous factory line: editor, change detector, check station, test station, result, joined by a conveyor. For stories about a build, check or delivery loop. Use one long factory scene",
+      "data": {
+        "events": {
+          "list": [
+            1,
+            60
+          ],
+          "event": {
+            "part": {},
+            "send": {
+              "to": {
+                "choice": [
+                  "editor",
+                  "detector",
+                  "check",
+                  "tests",
+                  "result"
+                ]
+              },
+              "frames": {
+                "number": true,
+                "optional": true
+              }
+            },
+            "work": {
+              "target": {
+                "choice": [
+                  "check",
+                  "tests"
+                ]
+              },
+              "seconds": {
+                "number": true,
+                "optional": true
+              }
+            },
+            "detect": {},
+            "skip": {},
+            "gate": {},
+            "fault": {},
+            "queue": {
+              "count": {
+                "choice": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            },
+            "build": {},
+            "open": {},
+            "signal": {},
+            "mark": {
+              "target": {
+                "choice": [
+                  "editor",
+                  "detector",
+                  "check",
+                  "tests",
+                  "result"
+                ]
+              },
+              "icon": {
+                "asset": true
+              }
+            },
+            "sign": {
+              "target": {
+                "choice": [
+                  "editor",
+                  "detector",
+                  "check",
+                  "tests",
+                  "result"
+                ]
+              },
+              "text": {
+                "chars": 14
+              }
+            },
+            "headline": {
+              "text": {
+                "chars": 28
+              },
+              "key": {
+                "choice": [
+                  true,
+                  false
+                ],
+                "optional": true
+              },
+              "frames": {
+                "number": true,
+                "optional": true
+              }
+            },
+            "timer": {
+              "text": {
+                "chars": 8
+              },
+              "note": {
+                "chars": 28,
+                "optional": true
+              },
+              "frames": {
+                "number": true,
+                "optional": true
+              },
+              "note2": {
+                "chars": 28,
+                "optional": true
+              }
+            },
+            "look": {
+              "target": {
+                "choice": [
+                  "editor",
+                  "detector",
+                  "check",
+                  "tests",
+                  "result",
+                  "wide",
+                  "detector_close",
+                  "check_close",
+                  "tests_close",
+                  "result_close"
+                ]
+              }
+            }
+          }
         }
       }
     }
